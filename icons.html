@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>uCertify - New Updated Icons V2 (310 Icons)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Link your uCertify New Updated Icons V2 CSS here so the glyphs render:
+  <link href="path/to/ucertify-icons.css" rel="stylesheet">
+  -->
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #f8f9fa;
+      color: #212529;
+    }
+
+    .icon-card {
+      background: #ffffff;
+      border: 1px solid #dee2e6;
+      border-radius: 0.5rem;
+      padding: 1rem 0.75rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .icon-card:hover {
+      border-color: #0d6efd;
+      box-shadow: 0 0.25rem 0.75rem rgba(13, 110, 253, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .icon-preview {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .icon-name {
+      font-size: 0.75rem;
+      font-weight: 500;
+      word-break: break-word;
+      color: #495057;
+    }
+
+    .copied-toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 1080;
+      display: none;
+    }
+
+    /* Fallback size scale if the external icon stylesheet is not loaded */
+    .s1 { font-size: 0.5rem; }
+    .s2 { font-size: 0.625rem; }
+    .s3 { font-size: 0.75rem; }
+    .s4 { font-size: 0.875rem; }
+    .s5 { font-size: 1rem; }
+    .s6 { font-size: 1.125rem; }
+    .s7 { font-size: 1.25rem; }
+    .s8 { font-size: 1.5rem; }
+    .s9 { font-size: 1.75rem; }
+    .s10 { font-size: 2rem; }
+    .s11 { font-size: 2.25rem; }
+    .s12 { font-size: 2.5rem; }
+    .s13 { font-size: 2.75rem; }
+    .s14 { font-size: 3rem; }
+    .s15 { font-size: 3.5rem; }
+    .s16 { font-size: 4rem; }
+  </style>
+</head>
+
+<body>
+  <div class="container py-4">
+    <header class="mb-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div>
+          <h1 class="h3 mb-1">uCertify - New Updated Icons V2</h1>
+          <p class="text-muted small mb-0">
+            Source: <a href="https://www.jigyaasa.info/utils/?util=new_updated_icons" target="_blank" rel="noopener noreferrer">jigyaasa.info/utils/?util=new_updated_icons</a>
+            &middot; Total icons: <span id="totalCount">310</span>
+            &middot; Showing: <span id="visibleCount">310</span>
+          </p>
+        </div>
+        <code class="bg-white border rounded px-2 py-1 small" id="usagePreview">&lt;span class="icons-bar-chart s10 text-danger"&gt;&lt;/span&gt;</code>
+      </div>
+      <div class="alert alert-info small mt-3 mb-0 py-2">
+        Note: Link your uCertify icon font CSS in the <code>&lt;head&gt;</code> (see comment in HTML) to render the icon glyphs. Click any card to copy its <code>&lt;span&gt;</code> markup.
+      </div>
+    </header>
+
+    <div class="row g-3 mb-4">
+      <div class="col-md-6">
+        <label for="searchInput" class="form-label small fw-semibold mb-1">Filter icons</label>
+        <input type="search" id="searchInput" class="form-control" placeholder="Search by icon name (e.g. chart, user, arrow)...">
+      </div>
+      <div class="col-6 col-md-3">
+        <label for="sizeSelect" class="form-label small fw-semibold mb-1">Size class</label>
+        <select id="sizeSelect" class="form-select"></select>
+      </div>
+      <div class="col-6 col-md-3">
+        <label for="colorSelect" class="form-label small fw-semibold mb-1">Color class</label>
+        <select id="colorSelect" class="form-select"></select>
+      </div>
+    </div>
+
+    <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-3" id="iconsGrid"></div>
+  </div>
+
+  <div class="toast align-items-center text-bg-dark border-0 copied-toast show" id="copiedToast" role="status" aria-live="polite">
+    <div class="d-flex">
+      <div class="toast-body small" id="copiedToastBody">Copied!</div>
+    </div>
+  </div>
+
+  <script>
+    const iconData = {
+      source: "uCertify - New Updated Icons V2",
+      url: "https://www.jigyaasa.info/utils/?util=new_updated_icons",
+      total_icons: 310,
+      usage_example: '<span class="icons-bar-chart s10 text-danger"></span>',
+      available_colors: [
+        "text-primary",
+        "text-secondary",
+        "text-success",
+        "text-danger",
+        "text-warning",
+        "text-info",
+        "text-dark",
+        "text-muted"
+      ],
+      available_sizes: [
+        "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8",
+        "s9", "s10", "s11", "s12", "s13", "s14", "s15", "s16"
+      ],
+      icons: [
+        "icons-AiTutor",
+        "icons-Certificate",
+        "icons-CodingLAB",
+        "icons-CyberRange",
+        "icons-Edit",
+        "icons-HardwareSIM",
+        "icons-In-left",
+        "icons-Integration",
+        "icons-LMS",
+        "icons-Lecture",
+        "icons-Post-assessment",
+        "icons-Pre-assignment",
+        "icons-Resource-new",
+        "icons-Resource",
+        "icons-ScenarioSIM",
+        "icons-accessibility",
+        "icons-accordion-down",
+        "icons-accordion-up",
+        "icons-advance-search",
+        "icons-search",
+        "icons-alarm-cancel-fill",
+        "icons-alarm",
+        "icons-android",
+        "icons-archieved",
+        "icons-arrow-down-circle-fill",
+        "icons-arrow-down-circle",
+        "icons-arrow-left-circle-fill",
+        "icons-arrow-left-circle",
+        "icons-arrow-left",
+        "icons-arrow-repeat",
+        "icons-arrow-right-circle-fill",
+        "icons-arrow-right-circle",
+        "icons-arrow-right",
+        "icons-arrow-slide-left",
+        "icons-arrow-slide-right",
+        "icons-arrow-up-circle-fill",
+        "icons-arrow-up-circle",
+        "icons-arrows-move",
+        "icons-assessment-schedule",
+        "icons-assessment",
+        "icons-attachment",
+        "icons-audit-management",
+        "icons-author-lesson",
+        "icons-back",
+        "icons-bar-chart",
+        "icons-bookmark-dot",
+        "icons-bookmark",
+        "icons-brain",
+        "icons-browser-apple",
+        "icons-browser-chrome",
+        "icons-browser-edge",
+        "icons-browser-firefox",
+        "icons-browser-safari",
+        "icons-bug",
+        "icons-cake",
+        "icons-calculator",
+        "icons-calendar",
+        "icons-caret-down-fill",
+        "icons-caret-down",
+        "icons-caret-left-fill",
+        "icons-caret-left",
+        "icons-caret-right-fill",
+        "icons-caret-right",
+        "icons-caret-up-fill",
+        "icons-caret-up",
+        "icons-cart-plus",
+        "icons-cart",
+        "icons-catalog",
+        "icons-chat-card",
+        "icons-chat-dots-bubble-right",
+        "icons-chat-right-square",
+        "icons-checkmark-circle-fill",
+        "icons-checkmark-circle",
+        "icons-checkmark-success-circle",
+        "icons-checkmark-success",
+        "icons-checkmark",
+        "icons-circle-fill",
+        "icons-circle",
+        "icons-clock",
+        "icons-close-X-circle",
+        "icons-close-X-fill",
+        "icons-close-X",
+        "icons-cloud-computing",
+        "icons-cloud-fill",
+        "icons-cloud-upload",
+        "icons-cloud",
+        "icons-code-circle",
+        "icons-code",
+        "icons-comment-chat-right",
+        "icons-copy",
+        "icons-course",
+        "icons-create-edit",
+        "icons-create",
+        "icons-dash-circle",
+        "icons-dashboard-grid",
+        "icons-dashboard-rocket",
+        "icons-data-analytics",
+        "icons-design-circle",
+        "icons-design",
+        "icons-devices",
+        "icons-diagnostic-circle",
+        "icons-diamond",
+        "icons-dice-5",
+        "icons-dice-6",
+        "icons-display",
+        "icons-download-all",
+        "icons-download",
+        "icons-draglist",
+        "icons-dumbbell",
+        "icons-education",
+        "icons-emoji-frown",
+        "icons-emoji-smile",
+        "icons-escape",
+        "icons-escape2",
+        "icons-exam-objectives",
+        "icons-exclamation-circle",
+        "icons-exercise",
+        "icons-exhibit-circle",
+        "icons-exhibit-left",
+        "icons-exit-right",
+        "icons-expand",
+        "icons-expend-exit",
+        "icons-facebook",
+        "icons-file-check",
+        "icons-file-earmark-plus",
+        "icons-file-pdf",
+        "icons-file",
+        "icons-filetype-pdf",
+        "icons-filetype-xls",
+        "icons-film",
+        "icons-filter",
+        "icons-flash-card",
+        "icons-flash-cards",
+        "icons-fonts",
+        "icons-fullscreen",
+        "icons-gift",
+        "icons-glossary",
+        "icons-google-plus",
+        "icons-gradebook",
+        "icons-grid-3x3-gap-fill",
+        "icons-grid-3x3-gap",
+        "icons-hand-index-thumb",
+        "icons-hand-thumbs-down-1",
+        "icons-hand-thumb-up",
+        "icons-hands-On-lab-old",
+        "icons-hands-on-lab-icon",
+        "icons-help-circle",
+        "icons-help-video",
+        "icons-hide",
+        "icons-history",
+        "icons-home",
+        "icons-hourglass",
+        "icons-image",
+        "icons-images",
+        "icons-info-circle",
+        "icons-initial-survey-result",
+        "icons-initial-survey",
+        "icons-items",
+        "icons-journals",
+        "icons-key",
+        "icons-keyboard",
+        "icons-know",
+        "icons-lab",
+        "icons-laptop",
+        "icons-learn",
+        "icons-lesson",
+        "icons-library",
+        "icons-license-enroll",
+        "icons-link-45deg",
+        "icons-link",
+        "icons-linkedin",
+        "icons-live-lab",
+        "icons-lock",
+        "icons-log",
+        "icons-menu-bars",
+        "icons-meter-fast",
+        "icons-meter-slow",
+        "icons-mic",
+        "icons-minus-lg",
+        "icons-mobile-tech-solution",
+        "icons-more-horizontal",
+        "icons-more-vertical",
+        "icons-movie",
+        "icons-multi-chat",
+        "icons-music-note",
+        "icons-networking",
+        "icons-newspaper1",
+        "icons-notification-denied",
+        "icons-notification",
+        "icons-office",
+        "icons-opportunity",
+        "icons-paper-cancel",
+        "icons-pause-circle",
+        "icons-pause-fill",
+        "icons-pencil",
+        "icons-pending-draft",
+        "icons-phone",
+        "icons-photo-camera",
+        "icons-pin-fill",
+        "icons-pin",
+        "icons-play-outline-lg",
+        "icons-plus-circle",
+        "icons-plus-lg",
+        "icons-pre-requisite",
+        "icons-preference",
+        "icons-printer",
+        "icons-procotor",
+        "icons-professor",
+        "icons-publish-send",
+        "icons-publish",
+        "icons-publisher",
+        "icons-qr-code-scan",
+        "icons-quiz-stopwatch",
+        "icons-quiz",
+        "icons-quote-left",
+        "icons-quote-right",
+        "icons-redo",
+        "icons-reset-counterclockwise",
+        "icons-reset",
+        "icons-roster",
+        "icons-save-as",
+        "icons-save",
+        "icons-schedule-date",
+        "icons-security",
+        "icons-setting",
+        "icons-share",
+        "icons-show",
+        "icons-skip",
+        "icons-sliderr",
+        "icons-slideshow",
+        "icons-smart-app",
+        "icons-softwareSIM",
+        "icons-sort-alpha-down-alt",
+        "icons-sort-alpha-down",
+        "icons-sort-down",
+        "icons-sort-up",
+        "icons-square-fill",
+        "icons-square",
+        "icons-stack-star",
+        "icons-stack",
+        "icons-star-fill",
+        "icons-star-half",
+        "icons-star",
+        "icons-stats-up1",
+        "icons-stop-circle",
+        "icons-stop-fill",
+        "icons-student1",
+        "icons-study-plan-weekly",
+        "icons-study-plan",
+        "icons-tag",
+        "icons-tags",
+        "icons-target",
+        "icons-task",
+        "icons-test-history",
+        "icons-testprep",
+        "icons-timer-hourglass",
+        "icons-todo-list",
+        "icons-todo",
+        "icons-track-circle",
+        "icons-trash",
+        "icons-trophy",
+        "icons-twitter-x",
+        "icons-undo",
+        "icons-unlock",
+        "icons-update",
+        "icons-upload",
+        "icons-user-chat",
+        "icons-user-id",
+        "icons-user-setting",
+        "icons-user-video",
+        "icons-user",
+        "icons-users",
+        "icons-verifying",
+        "icons-video-lab",
+        "icons-video",
+        "icons-virtual-lab1",
+        "icons-volume-mute1",
+        "icons-volume-up1",
+        "icons-warning-triangle",
+        "icons-wave",
+        "icons-width-new",
+        "icons-wifi1",
+        "icons-xls-file-fill",
+        "icons-zoom-plus",
+        "icons-play",
+        "icons-inbox",
+        "icons-enroll",
+        "icons-Expired",
+        "icons-Groups",
+        "icons-Association",
+        "icons-exit-left",
+        "icons-layout",
+        "icons-logoff",
+        "icons-bookmark-lg-dot",
+        "icons-bookmark-lg",
+        "icons-bookmark-md",
+        "icons-bookmark-md-dot",
+        "icons-plus-square",
+        "icons-user-activated",
+        "icons-account-activate",
+        "icons-credits",
+        "icons-assessment-assigment",
+        "icons-course-dashboard",
+        "icons-educator-tool",
+        "icons-guided-learning",
+        "icons-review-annotation",
+        "icons-skills-outcome",
+        "icons-user-check",
+        "icons-mortarboard-fill",
+        "icons-gift-fill"
+      ]
+    };
+
+    const searchInput = document.getElementById("searchInput");
+    const sizeSelect = document.getElementById("sizeSelect");
+    const colorSelect = document.getElementById("colorSelect");
+    const iconsGrid = document.getElementById("iconsGrid");
+    const totalCount = document.getElementById("totalCount");
+    const visibleCount = document.getElementById("visibleCount");
+    const usagePreview = document.getElementById("usagePreview");
+    const copiedToast = document.getElementById("copiedToast");
+    const copiedToastBody = document.getElementById("copiedToastBody");
+    let toastTimer = null;
+
+    iconData.available_sizes.forEach((size) => {
+      const option = document.createElement("option");
+      option.value = size;
+      option.textContent = size;
+      if (size === "s10") option.selected = true;
+      sizeSelect.appendChild(option);
+    });
+
+    iconData.available_colors.forEach((color) => {
+      const option = document.createElement("option");
+      option.value = color;
+      option.textContent = color;
+      if (color === "text-dark") option.selected = true;
+      colorSelect.appendChild(option);
+    });
+
+    totalCount.textContent = String(iconData.icons.length);
+
+    function showToast(text) {
+      copiedToastBody.textContent = text;
+      copiedToast.style.display = "block";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        copiedToast.style.display = "none";
+      }, 1800);
+    }
+
+    function renderIcons() {
+      const query = searchInput.value.trim().toLowerCase();
+      const sizeClass = sizeSelect.value;
+      const colorClass = colorSelect.value;
+
+      usagePreview.textContent = `<span class="icons-bar-chart ${sizeClass} ${colorClass}"></span>`;
+
+      const filtered = iconData.icons.filter((name) =>
+        name.toLowerCase().includes(query)
+      );
+
+      visibleCount.textContent = String(filtered.length);
+      iconsGrid.innerHTML = "";
+
+      const fragment = document.createDocumentFragment();
+      filtered.forEach((iconName) => {
+        const col = document.createElement("div");
+        col.className = "col";
+
+        const card = document.createElement("div");
+        card.className = "icon-card";
+        card.title = `Click to copy <span class="${iconName} ${sizeClass} ${colorClass}"></span>`;
+
+        const preview = document.createElement("div");
+        preview.className = "icon-preview";
+
+        const iconSpan = document.createElement("span");
+        iconSpan.className = `${iconName} ${sizeClass} ${colorClass}`;
+        preview.appendChild(iconSpan);
+
+        const label = document.createElement("div");
+        label.className = "icon-name";
+        label.textContent = iconName;
+
+        card.appendChild(preview);
+        card.appendChild(label);
+
+        card.addEventListener("click", async () => {
+          const snippet = `<span class="${iconName} ${sizeClass} ${colorClass}"></span>`;
+          try {
+            await navigator.clipboard.writeText(snippet);
+            showToast(`Copied: ${snippet}`);
+          } catch {
+            showToast(snippet);
+          }
+        });
+
+        col.appendChild(card);
+        fragment.appendChild(col);
+      });
+
+      iconsGrid.appendChild(fragment);
+    }
+
+    searchInput.addEventListener("input", renderIcons);
+    sizeSelect.addEventListener("change", renderIcons);
+    colorSelect.addEventListener("change", renderIcons);
+
+    renderIcons();
+  </script>
+</body>
+
+</html>
