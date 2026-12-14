@@ -15,6 +15,24 @@
   <!-- Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <style>
+    /* Reset selection matrix uses modal data typography, not report-table sizing. */
+    #resetCourseModal .reset-selection-table th {
+      font-size: 16px !important;
+      font-weight: 600 !important;
+    }
+    #resetCourseModal .reset-selection-table td,
+    #resetCourseModal .reset-selection-table td .form-check-label {
+      font-size: 14px !important;
+      font-weight: 400 !important;
+      line-height: 1.4;
+    }
+    #resetCourseModal .reset-selection-table :is(th, td) {
+      height: auto !important;
+      padding: 8px !important;
+    }
+    #resetCourseModal .reset-selection-table td:first-child { width: 58%; }
+    #resetCourseModal .reset-selection-table .form-check-input { font-size: 14px !important; }
+
     /* Shared modal header metadata, independent of body helper text. */
     .modal .modal-header :is(.text-secondary, .small),
     .modal .modal-header :is(.text-secondary, .small) :not(.bi):not(.badge) {
@@ -15261,7 +15279,7 @@
 
   <!-- Reset Course: scope selection and review -->
   <div class="modal fade" id="resetCourseModal" tabindex="-1" aria-labelledby="resetCourseModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content shadow border-0 rounded-1">
         <div class="modal-header p-3 bg-white">
           <div class="flex-grow-1 me-3">
@@ -15273,7 +15291,7 @@
         <div class="modal-body p-3">
           <div id="resetCourseSelection">
             <label for="resetCourseEmail" class="form-label">Learner email addresses</label>
-            <textarea id="resetCourseEmail" class="form-control rounded-1" rows="2" placeholder="Enter learner email addresses" aria-describedby="resetCourseEmailHelp" required oninput="syncResetCourseSelection()"></textarea>
+            <textarea id="resetCourseEmail" class="form-control rounded-1" rows="2" placeholder="Enter learner email addresses" aria-describedby="resetCourseEmailHelp" required oninput="refreshResetCourseRecipients()"></textarea>
             <div id="resetCourseEmailHelp" class="form-text mb-3 ui-helper-text" style="font-size: 12px;">Separate email addresses with commas, semicolons, or new lines.</div>
             <div class="form-check form-switch mb-2">
               <input class="form-check-input" type="checkbox" role="switch" id="resetCourseCustomize" onchange="toggleResetCourseCustomize()" aria-controls="resetCourseGroups" aria-expanded="false">
@@ -16782,57 +16800,98 @@
       document.getElementById('resetCourseNotify').checked = false;
       document.getElementById('resetCourseNotify').disabled = false;
       resetCourseScopeGroups = [
-        {label: 'Pre Assessment', items: ['Pre Assessment']},
+        {label: 'Pre Assessment', items: ['Pre Assessment'], single: true},
+        {label: 'Lessons, Quizzes & Flashcards', matrix: true, items: courseLessonFullTitles.flatMap((title, index) => ['Reading', 'Quiz', 'Flashcards'].map(type => ({title: title + ' — ' + type, lesson: index, type})))},
         {label: 'Labs', items: dedicatedLabsList.map(lab => lab.fullTitle)},
-        {label: 'Post Assessment', items: ['Post Assessment']},
-        {label: 'Others', items: []},
-        {label: 'Assignments', items: []}
+        {label: 'Post Assessment', items: ['Post Assessment'], single: true},
+        {label: 'Others', items: ['PrepEngine', 'Bookmarks & annotations']},
+        {label: 'Assignments', assignments: true, items: []}
       ];
-      const container = document.getElementById('resetCourseGroups');
-      container.replaceChildren();
-      resetCourseScopeGroups.forEach((group, index) => {
-        const card = document.createElement('div');
-        card.className = 'border rounded-1 mb-2';
-        const header = document.createElement('div');
-        header.className = 'd-flex align-items-center gap-2 p-2 bg-light';
-        const checkWrap = document.createElement('div');
-        checkWrap.className = 'form-check mb-0 flex-grow-1';
-        const parent = document.createElement('input');
-        parent.type = 'checkbox'; parent.className = 'form-check-input'; parent.id = 'resetGroup' + index;
-        parent.disabled = !group.items.length;
-        parent.addEventListener('change', () => {
-          card.querySelectorAll('[data-reset-child]').forEach(child => { child.checked = parent.checked; });
-          syncResetCourseSelection();
-        });
-        const label = document.createElement('label');
-        label.className = 'form-check-label fw-semibold'; label.htmlFor = parent.id; label.textContent = group.label;
-        checkWrap.append(parent, label);
-        const expand = document.createElement('button');
-        expand.type = 'button'; expand.className = 'btn btn-sm btn-link text-secondary';
-        expand.setAttribute('data-bs-toggle', 'collapse'); expand.setAttribute('data-bs-target', '#resetItems' + index);
-        expand.setAttribute('aria-controls', 'resetItems' + index); expand.setAttribute('aria-expanded', 'false');
-        expand.setAttribute('aria-label', 'Show or hide ' + group.label + ' options');
-        expand.innerHTML = '<i class="bi bi-chevron-down" aria-hidden="true"></i>';
-        header.append(checkWrap, expand);
-        const body = document.createElement('div'); body.className = 'collapse'; body.id = 'resetItems' + index;
-        const list = document.createElement('div'); list.className = 'p-3 d-grid gap-2';
-        group.items.forEach((title, childIndex) => {
-          const wrap = document.createElement('div'); wrap.className = 'form-check mb-0';
-          const child = document.createElement('input'); child.type = 'checkbox'; child.className = 'form-check-input';
-          child.id = 'resetItem' + index + '-' + childIndex; child.dataset.resetChild = String(index); child.value = title;
-          child.addEventListener('change', syncResetCourseSelection);
-          const childLabel = document.createElement('label'); childLabel.className = 'form-check-label'; childLabel.htmlFor = child.id; childLabel.textContent = title;
-          wrap.append(child, childLabel); list.append(wrap);
-        });
-        if (!group.items.length) {
-          const empty = document.createElement('p'); empty.className = 'small text-secondary mb-0';
-          empty.textContent = 'No reset items are connected for this category yet.'; list.append(empty);
-        }
-        body.append(list); card.append(header, body); container.append(card);
-      });
+      document.getElementById('resetCourseGroups').replaceChildren();
+      renderResetCourseGroups();
       showResetCourseSelection();
       toggleResetCourseCustomize();
       bootstrap.Modal.getOrCreateInstance(document.getElementById('resetCourseModal')).show();
+    }
+
+    function resetSelectionInput(groupIndex, itemIndex, title, extra = '') {
+      return '<input type="checkbox" class="form-check-input" id="resetItem' + groupIndex + '-' + itemIndex + '" data-reset-child="' + groupIndex + '" value="' + escapeHtml(title) + '" ' + extra + ' onchange="syncResetCourseSelection()">';
+    }
+
+    function renderResetCourseGroups() {
+      const container = document.getElementById('resetCourseGroups');
+      const checked = new Set(Array.from(container.querySelectorAll('[data-reset-child]:checked')).map(input => (input.dataset.resetEmail || '') + '|' + input.value));
+      const recipients = getResetCourseRecipients();
+      const assignmentGroup = resetCourseScopeGroups.find(group => group.assignments);
+      // Course integrations can supply real learner-specific assignment records here.
+      const hasAssignmentRecords = Array.isArray(window.resetAssignmentRecords);
+      const records = hasAssignmentRecords ? window.resetAssignmentRecords : recipients.flatMap(email => [
+        {email, title: 'Test 1'},
+        {email, title: 'Test 02'},
+        {email, title: 'CSS Manual Selection'}
+      ]);
+      assignmentGroup.items = [];
+      records.filter(record => recipients.includes(String(record.email || '').toLowerCase())).forEach(record => {
+        const email = String(record.email).toLowerCase();
+        const title = String(record.title || record.label || 'Assignment');
+        if (!assignmentGroup.items.some(item => item.email === email && item.title === title)) {
+          assignmentGroup.items.push({title, email, branches: []});
+        }
+      });
+      let html = '';
+      resetCourseScopeGroups.forEach((group, index) => {
+        const items = group.items;
+        html += '<div class="border rounded-1 mb-2"><div class="d-flex align-items-center gap-2 px-3 py-2 bg-light">';
+        if (group.single) {
+          html += '<div class="form-check mb-0">' + resetSelectionInput(index, 0, items[0]) + '<label class="form-check-label fw-medium fs-6" for="resetItem' + index + '-0">' + escapeHtml(group.label) + '</label></div></div></div>'; return;
+        }
+        html += '<div class="form-check mb-0 flex-grow-1"><input type="checkbox" class="form-check-input" id="resetGroup' + index + '" ' + (!items.length ? 'disabled' : '') + ' onchange="setResetGroup(' + index + ',this.checked)"><label class="form-check-label fw-medium fs-6" for="resetGroup' + index + '">' + escapeHtml(group.label) + '</label></div><span class="small text-secondary" id="resetGroupCount' + index + '"></span><button type="button" class="btn btn-link text-secondary p-1 flex-shrink-0" data-bs-toggle="collapse" data-bs-target="#resetItems' + index + '" aria-controls="resetItems' + index + '" aria-expanded="false" aria-label="Expand ' + escapeHtml(group.label) + '"><i class="bi bi-chevron-down" aria-hidden="true"></i></button></div><div class="collapse" id="resetItems' + index + '"><div class="p-3">';
+        if (group.matrix) {
+          html += '<div class="table-responsive"><table class="table table-sm align-middle mb-0 reset-selection-table"><thead class="table-light text-secondary"><tr><th scope="col" class="fw-semibold">Lesson</th><th scope="col" class="text-center fw-semibold">Reading</th><th scope="col" class="text-center fw-semibold">Quiz</th><th scope="col" class="text-center fw-semibold">Flashcards</th></tr></thead><tbody>';
+          courseLessonFullTitles.forEach((title, lesson) => {
+            html += '<tr><td><div class="form-check mb-0"><input type="checkbox" class="form-check-input" id="resetLesson' + lesson + '" data-reset-branch="' + lesson + '" onchange="setResetLesson(' + lesson + ',this.checked)"><label class="form-check-label small fw-normal" for="resetLesson' + lesson + '">' + escapeHtml(title) + '</label></div></td>';
+            ['Reading','Quiz','Flashcards'].forEach((type, offset) => {
+              html += '<td class="text-center">' + resetSelectionInput(index, lesson * 3 + offset, title + ' — ' + type, 'data-reset-lesson="' + lesson + '" aria-label="' + escapeHtml(title + ': ' + type) + '"') + '</td>';
+            }); html += '</tr>';
+          }); html += '</tbody></table></div>';
+        } else if (group.assignments) {
+          recipients.forEach((email, recipientIndex) => {
+            const own = items.map((item, itemIndex) => ({...item, itemIndex})).filter(item => item.email === email);
+            html += '<div class="mb-3"><p class="small text-secondary text-break mb-2">Learner: ' + escapeHtml(email) + '</p><div class="d-grid gap-2">';
+            if (!own.length) html += '<p class="small text-secondary mb-0">No assignment records available for this learner.</p>';
+            own.filter(item => !item.branches.length).forEach(item => { html += '<div class="form-check mb-0">' + resetSelectionInput(index,item.itemIndex,item.title,'data-reset-email="' + escapeHtml(email) + '"') + '<label class="form-check-label small fw-normal" for="resetItem' + index + '-' + item.itemIndex + '">' + escapeHtml(item.title) + '</label></div>'; });
+            html += '</div></div>';
+          });
+        } else {
+          html += '<div class="d-grid gap-2">';
+          items.forEach((title, childIndex) => { html += '<div class="form-check mb-0">' + resetSelectionInput(index,childIndex,title) + '<label class="form-check-label small fw-normal" for="resetItem' + index + '-' + childIndex + '">' + escapeHtml(title) + '</label></div>'; });
+          html += '</div>';
+        }
+        html += '</div></div></div>';
+      });
+      container.innerHTML = html;
+      container.querySelectorAll('.collapse').forEach(panel => {
+        ['show.bs.collapse', 'hide.bs.collapse'].forEach(eventName => panel.addEventListener(eventName, event => {
+          if (event.target !== panel) return;
+          const icon = container.querySelector('[data-bs-target="#' + panel.id + '"] i');
+          if (icon) icon.className = eventName === 'show.bs.collapse' ? 'bi bi-chevron-up' : 'bi bi-chevron-down';
+        }));
+      });
+      container.querySelectorAll('[data-reset-child]').forEach(input => { input.checked = checked.has((input.dataset.resetEmail || '') + '|' + input.value); });
+    }
+
+    function setResetGroup(index, checked) {
+      document.querySelectorAll('[data-reset-child="' + index + '"]:not(:disabled)').forEach(input => { input.checked = checked; }); syncResetCourseSelection();
+    }
+    function setResetLesson(lesson, checked) {
+      document.querySelectorAll('[data-reset-lesson="' + lesson + '"]:not(:disabled)').forEach(input => { input.checked = checked; }); syncResetCourseSelection();
+    }
+    function setAllResetSelections(checked) {
+      document.querySelectorAll('#resetCourseGroups [data-reset-child]:not(:disabled)').forEach(input => { input.checked = checked; }); syncResetCourseSelection();
+    }
+    function refreshResetCourseRecipients() {
+      if (!resetCourseScopeGroups.length) return;
+      renderResetCourseGroups(); syncResetCourseSelection();
     }
 
     function toggleResetCourseCustomize() {
@@ -16862,9 +16921,19 @@
         const children = Array.from(document.querySelectorAll('[data-reset-child="' + index + '"]'));
         const count = children.filter(child => child.checked).length;
         const parent = document.getElementById('resetGroup' + index);
+        if (parent) {
+          parent.checked = children.length > 0 && count === children.length;
+          parent.indeterminate = count > 0 && count < children.length;
+        }
+        const counter = document.getElementById('resetGroupCount' + index);
+        if (counter) { counter.textContent = children.length ? count + ' / ' + children.length + ' selected' : 'Not available'; counter.hidden = children.length > 0 && count === 0; }
+        selected += count;
+      });
+      document.querySelectorAll('[data-reset-branch]').forEach(parent => {
+        const children = Array.from(document.querySelectorAll('[data-reset-lesson="' + parent.dataset.resetBranch + '"]'));
+        const count = children.filter(child => child.checked).length;
         parent.checked = children.length > 0 && count === children.length;
         parent.indeterminate = count > 0 && count < children.length;
-        selected += count;
       });
       const custom = document.getElementById('resetCourseCustomize').checked;
       const validRecipients = validateResetCourseRecipients();
@@ -16890,8 +16959,19 @@
       const selected = Array.from(document.querySelectorAll('#resetCourseGroups [data-reset-child]:checked'));
       if (custom && !selected.length) return;
       const summary = document.getElementById('resetCourseSummary'); summary.replaceChildren();
-      const entries = custom ? selected.map(child => resetCourseScopeGroups[Number(child.dataset.resetChild)].label + ' — ' + child.value) : ['All course progress and attempts'];
-      entries.forEach(text => { const li = document.createElement('li'); li.className = 'list-group-item small'; li.textContent = text; summary.append(li); });
+      const scope = document.createElement('li'); scope.className = 'list-group-item small text-secondary';
+      scope.textContent = 'Course selections apply to all ' + recipients.length + ' listed learner(s). Assignments apply only to their named learner.'; summary.append(scope);
+      if (!custom) {
+        const li = document.createElement('li'); li.className = 'list-group-item'; li.textContent = 'All course progress and attempts'; summary.append(li);
+      } else resetCourseScopeGroups.forEach((group,index) => {
+        const own = selected.filter(child => Number(child.dataset.resetChild) === index);
+        if (!own.length) return;
+        const li = document.createElement('li'); li.className = 'list-group-item';
+        const title = document.createElement('div'); title.className = 'fw-semibold small'; title.textContent = group.label + ' (' + own.length + ')';
+        const list = document.createElement('ul'); list.className = 'small mb-0 mt-1';
+        own.forEach(child => { const item = document.createElement('li'); item.textContent = (child.dataset.resetEmail ? child.dataset.resetEmail + ' — ' : '') + child.value; list.append(item); });
+        li.append(title,list); summary.append(li);
+      });
       document.getElementById('resetCourseEmailSummary').textContent = document.getElementById('resetCourseNotify').checked
         ? 'Email notifications: ' + recipients.join(', ') : 'Email notification: off';
       document.getElementById('resetCourseSelection').classList.add('d-none');
