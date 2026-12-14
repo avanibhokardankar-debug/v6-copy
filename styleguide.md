@@ -1,0 +1,502 @@
+# Roster UI style guide
+
+Version 1.3 · 14 December 2026 · Source: `index.html` and the latest approved design decisions.
+
+This is the component specification for the Roster screen and its modals. It takes precedence over conflicting Roster examples in `TABLE_DESIGN_SYSTEM.md`. It does not change other reports automatically.
+
+**Status key**
+
+- **Approved / implemented:** explicitly agreed and represented in source.
+- **Current:** measured from source or Bootstrap defaults; not a separate design approval.
+- **Standard / pending:** a fixed recommendation where the prototype lacks a reliable rule. Not implemented by this document.
+
+Dimensions are CSS pixels at a 16px root size, not screenshot pixels. Bootstrap responsive typography, browser zoom and font loading can affect measured rendering. This document is a source audit; a full browser measurement audit has not been completed.
+
+## 1. Framework and typography foundations
+
+| Property | Fixed specification | Implementation |
+| --- | --- | --- |
+| Framework | Bootstrap 5.3.3 | Existing CDN stylesheet and native components |
+| Icons | Bootstrap Icons 1.11.3 | `bi bi-*`; decorative icons use `aria-hidden="true"` |
+| Font | Inter | Loaded weights 400, 500, 600, 700 |
+| Fallback | System sans-serif | `'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif` |
+| Normal | 400 | `fw-normal` |
+| Medium | 500 | `fw-medium` |
+| Semibold | 600 | `fw-semibold` |
+| Body | 16px / 400 / 24px line-height | Default body, `fs-6 fw-normal` |
+| Primary text | `#212529` | `text-dark` / `--bs-body-color` |
+| Secondary text | `#6c757d` | `text-secondary` |
+| Brand/action | `#0d6efd` | `text-primary`, `btn-primary` |
+| Error/destructive | `#dc3545` | `text-danger`, `btn-danger` |
+| Success | `#198754` | `text-success` |
+| Warning emphasis | Bootstrap warning-emphasis token | `text-warning-emphasis` |
+
+Use Bootstrap classes first. Exact 12px, 13px, 29.4px and fixed component dimensions require small, scoped overrides. Bootstrap does not supply exact utilities for all of these. Do not invent classes such as `fs-7`, `p-2.5` or `gap-1.5`.
+
+### Typography by purpose
+
+| Purpose | Size | Weight | Line-height | Classes / exception |
+| --- | ---: | ---: | ---: | --- |
+| Modal title | 20px | 600 | 24px | `fs-5 fw-semibold lh-sm mb-0` |
+| Modal header metadata | 14px | 400 | 17.5px | `small text-secondary lh-sm`; shared header rule forces 14px |
+| Modal section heading | 14px | 600 | 16.8px | `<h6 class="small fw-semibold text-secondary mb-2">` |
+| Modal form label | 16px | 400 | 24px | `form-label fs-6 fw-normal mb-2` |
+| Standard input/select text | 16px | 400 | 24px | `form-control` / `form-select` |
+| Text button / tab | 16px | 400; active tab 600 | 24px | `fs-6`; active `fw-semibold` |
+| Helper/instruction | 12px | 400 | 18px standard | `.ui-helper-text`; existing code fixes size, not every line-height |
+| Table header | 16px | 600 | 24px | `fw-semibold`; existing global header rule |
+| Roster table sub-header | 13px | 400 | 19.5px standard | Scoped header override; not the modal metadata size |
+| Roster primary cell data | 16px | 400 | Dates: 22.4px | Existing scoped date/global table rules |
+| Roster secondary cell data | 13px | 400 | 17.55px | Existing Roster `.small` / `.text-secondary` overrides |
+| Learner name | 16px | **500** | 24px | `fw-medium` + high-specificity Roster rule; supersedes earlier 600 |
+| Row number | **14px** | 400 | 18.9px current | Scoped `.row-number` 14px rule; stale inline sizes removed |
+| Attribute badge | **12px** | 400 current | 12px standard | Scoped `.badges-container .badge`; ancestor rules can affect computed line-height |
+| Never logged in pill | **12px** | 400 current | 16.2px | Scoped `.badge.rounded-pill` rule |
+| KPI title | **16px** | **500** | 24px | `fs-6 fw-medium` |
+| KPI description | **13px** | **400** | 19.5px | `.gb-kpi-description fw-normal` |
+| KPI value | **29.4px** | **600** | 29.4px | `.gb-kpi-value fw-semibold lh-1`; exact CSS, not responsive `fs-2` |
+| Expanded reset options | 14px | 400 | 19.6px in matrix | `small fw-normal`; reset matrix scoped rules |
+| Reset category heading | 16px | 500 | 24px | `form-check-label fw-medium fs-6` |
+
+`small` is relative (0.875em). Never nest `small` merely to get a smaller size: 14px inside a 14px parent becomes 12.25px. Use a role class for exact sizes. Keep size, weight and line-height separate.
+
+## 2. Layout, spacing and borders
+
+| Component rule | Specification | Bootstrap |
+| --- | --- | --- |
+| Desktop workspace | At ≥992px, 60px left and right margins | Existing `.container` override |
+| KPI section top/bottom gap | 16px each | Gradebook/Roster top override; KPI `mb-3` |
+| Form / card column gutter | 16px | `g-3`, `gap-3` |
+| Label to input | 8px | `mb-2` |
+| Section heading to fields | 8px | `mb-2` |
+| Between profile sections | 24px | `mb-4` |
+| Modal header/body/footer padding | 16px each side | `p-3` |
+| Footer action gap | 8px | `gap-2` |
+| Metadata below title | 4px | `mt-1` |
+| Compact option gap | 8px | `gap-2` |
+| Small icon/text gap | 4px or 8px by component | `gap-1`, `gap-2` |
+| Input/card/modal radius | 4px | `rounded-1` |
+| Default form border | 1px `#dee2e6` | `border`, `--bs-border-color` |
+| Report table dividers | 1px `#cbd5e1` current | Existing report separator overrides |
+| Modal dividers | 1px Bootstrap border color | `border-bottom`, `border-top` |
+
+## 3. Navigation and toolbar
+
+- Roster navigation text is **16px** in the prototype. The demo screenshot used 18px; that difference was not approved for implementation.
+- Main navigation: `nav nav-underline gap-2 m-0`.
+- Active: `active text-primary fw-semibold`; inactive: weight 400 and current `#54595e` override.
+- Underline: native `nav-underline`, 2px currentColor. Baseline: surrounding navigation bottom border.
+- Search icon appears immediately **before Roster**. Preserve `searchToggleBtn`, `searchBtnIcon`, `data-bs-toggle="collapse"`, `data-bs-target="#searchFilterBar"`.
+- Analytics stays at the right. Current screen includes Discussions; Assignments visibility differs from the demo.
+- Expanded toolbar order: **Search by email → Advanced Search → Attributes → Clear all when active**.
+- Current toolbar search, Attributes and Advanced Search use 38px height and 16px text.
+- **Implemented:** toolbar controls now use 38px height and 16px text, matching the standard control sizing.
+
+## 4. Roster KPI cards
+
+### Fixed visual specifications
+
+| Property | Value | Class / CSS |
+| --- | --- | --- |
+| Number of cards | 4 | Total learners, No activity, Need attention, Learners on track |
+| Grid | One column <576px; two ≥576px; four ≥1200px | `col-12 col-sm-6 col-xl-3` |
+| Height | **74px border-box** | Existing `.gb-kpi-card` scoped rule |
+| Internal padding | Vertical 8px; horizontal 16px | `py-2 px-3` |
+| Structure | Icon + text left, value right; vertically centered | `d-flex align-items-center justify-content-between gap-2` |
+| Icon tile | **44 × 44px**, 8px radius | `rounded-3 flex-shrink-0` + exact dimensions |
+| Icon glyph | 24px | `fs-4` |
+| Icon-to-text gap | 16px | `gap-3` |
+| Title | 16px / 500 | `fs-6 fw-medium` |
+| Description | 13px / 400 | `.gb-kpi-description fw-normal` |
+| Title-to-description gap | 4px | `mt-1` |
+| Value | **29.4px / 600**, line-height 1 | `.gb-kpi-value fw-semibold lh-1` |
+| Card border | 1px tinted border, 4px radius | `.gb-kpi-card--*` |
+| Selected | Category-colored border plus 1px outer ring | Existing `active-card-*` rules |
+| Hover | Subtle shadow, translateY(-1px) | Existing shared rule |
+| Interaction | Click / Enter / Space filters roster | `role="button" tabindex="0"`; `aria-pressed` updated |
+
+### Palette
+
+All card gradients run at **110deg**, white at 0% to the listed tint at 100%.
+
+| Card | Tint | Border | Icon tile | Value/icon |
+| --- | --- | --- | --- | --- |
+| Total learners | `#f0f6ff` | `#cfe2ff` | `#eff6ff` | Primary blue |
+| No activity | `#fffbea` | `#f6dda0` | `#fffbeb` | Warning emphasis |
+| Need attention | `#fff2f5` | `#f5c2c7` | `#fff1f2` | Danger red |
+| Learners on track | `#effaf3` | `#cce8d8` | `#effaf3` | Success green |
+
+### Labels and current data rules
+
+| Heading | Current description | Implemented filter |
+| --- | --- | --- |
+| Total learners | Enrolled section learners | All section learners |
+| No activity | No activity in 3 days | Recorded `data-inactive-days` is finite and ≥3; shared `hasNoRecentRosterActivity` predicate drives count and filter |
+| Need attention | Target date overdue | Started learner with target date before today |
+| Learners on track | Within target date | Started learner with target date today or later |
+
+No activity is an independent inactivity metric, so it can overlap Need attention or Learners on track. Never-started learners are included when recorded inactivity is ≥3 days, and remain excluded from date-based groups. Missing/invalid inactivity values do not count. Missing/invalid target dates return `unscheduled` and are excluded from the two date-based counts. Card counts are not an additive breakdown of Total learners. Current prototype uses the recorded inactivity dataset, not a live event feed; a production integration must refresh it from the authoritative activity source.
+
+**Overflow rule — implemented:** titles/descriptions are single-line `text-truncate` with full-text title attributes. `.gb-kpi-content` and `.gb-kpi-copy` have `min-width:0`; the text child can shrink without pushing the value outside the 74px card. Browser text-scaling and mobile checks remain outstanding.
+
+## 5. Roster table
+
+| Part | Specification | Classes / current rule |
+| --- | --- | --- |
+| Wrapper | White card, thin border, 4px radius, subtle shadow | `card shadow-sm border rounded-1 ... bg-white overflow-hidden` |
+| Scroll region | Horizontal scrolling on constrained widths | `table-responsive` |
+| Table | Middle vertical alignment, no bottom margin | `table table-hover align-middle mb-0` |
+| Header row | **71px** current fixed height | `#rosterTable thead` rule |
+| Header title | 16px / 600 | `fw-semibold text-dark` |
+| Header sub-text | **13px / 400** | `text-secondary small fw-normal` + scoped override |
+| Header background | Bootstrap secondary background | `bg-body-secondary` |
+| Sort affordance | Muted down caret; active direction primary | `bi-caret-down-fill`; keyboard Enter/Space |
+| Identity column | Sticky left, white background, border at right | `position-sticky start-0 bg-white border-end z-1` |
+| Identity width | 25%, minimum 250px; horizontal padding 16px | Existing first-column CSS |
+| Body rows | Content-driven height; no new fixed height approved | `py-2` cell padding |
+| Learner name | **16px / 500** | `fw-medium`; scoped name rule overrides global table weight |
+| Row number | **14px / 400** | `.row-number`; old inline 16px removed |
+| Primary date | **16px / 400 / 1.4** | Existing date rule |
+| Secondary count / relative login | **13px / 400 / 1.35** | Roster secondary text rules |
+| Date format | **DD-MMM-YY**, uppercase month | `28-OCT-26`; only displayed values formatted |
+| Underlying dates | ISO `YYYY-MM-DD` | `data-*-date` values preserved for filtering/sorting |
+| Readiness dial | 39 × 39px interactive wrapper | `.roster-readiness-trigger` |
+| Attribute badge | **12px**, current weight 400 | `.badges-container .badge` |
+| Never logged in | **12px / 400**, 3px vertical / 10px horizontal padding, pill radius | `.badge.rounded-pill` override |
+| Row actions | Vertical ellipsis, neutral icon, no visible border | `btn btn-sm btn-link ... p-1`; `bi-three-dots-vertical fs-5` |
+
+### Column alignment
+
+- Learner, Enrolled On, Start, Target, Estimated and Last Login: left-aligned.
+- Readiness numeric graphic: centered.
+- Actions: centered.
+- Header and body for the same column use the same alignment.
+- Keep icon/caret with its header title; do not let the caret wrap alone. Current screenshot shows this regression for Readiness/Estimated; fix at layout level, not with smaller fonts.
+
+### Badges and avatars
+
+| Component | Specification | Implementation status |
+| --- | --- | --- |
+| Attribute badge | 12px / 400; 4px radius; tinted status background/border | Implemented 12px/400, line-height 1, padding 3px 6px |
+| Attribute colors | At Risk: danger-subtle; Behind Schedule: warning-subtle; Honors: primary-subtle | Bootstrap `bg-*-subtle text-*-emphasis border border-*-subtle` |
+| Login status | Never logged in: 12px danger pill | Implemented |
+| Roster avatar | **36 × 36px**, circle, initials 13px / 500 | Implemented `.roster-avatar`; content-driven `p-2` removed from all 30 Roster avatars |
+| Profile summary avatar | **48 × 48px**, circle, initials 20px / 500, white on blue | Implemented exact dimensions + `rounded-circle bg-primary text-white fs-5 fw-medium` |
+| Avatar photo | Fill circle with `object-fit-cover`; preserve accessible learner name elsewhere | Standard when photos become available |
+
+Avatar initials are identity content, not status badges. Do not apply the global 12px attribute-badge rule to them.
+
+## 6. Shared modal shell
+
+### Size map
+
+| Modal | Current class | Desktop max-width |
+| --- | --- | ---: |
+| Advanced Search | `modal-lg` | 800px |
+| Add Attribute | Default | 500px |
+| Change Section | Default | 500px |
+| Edit Learner Profile / Change Password | `modal-lg` | 800px |
+| Reset Course | `modal-lg` | 800px |
+| Unlink Learner | Default | 500px |
+| Message Learner | `modal-lg` | 800px |
+| View Section List | `modal-sm` | 300px |
+| Study Planner / Metric Detail | Default current | 500px |
+
+Bootstrap breakpoints matter: `modal-lg` reaches 800px at ≥992px. At 576–991px the default modal max-width is 500px. Below 576px the dialog uses available viewport width with 8px margins. Do not force 800px on mobile.
+
+### Shell specifications
+
+```html
+<div class="modal fade" tabindex="-1" aria-labelledby="exampleTitle" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content shadow border-0 rounded-1">
+      <div class="modal-header p-3 bg-white">
+        <div class="flex-grow-1 me-3">
+          <h5 class="modal-title fs-5 fw-semibold lh-sm mb-0" id="exampleTitle">Modal title</h5>
+          <p class="small text-secondary lh-sm mt-1 mb-0">Learner: …</p>
+        </div>
+        <button type="button"
+          class="btn-close shadow-none align-self-start mx-0 mb-0 mt-1 p-0 flex-shrink-0"
+          data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-3">…</div>
+      <div class="modal-footer p-3 gap-2 bg-white">…</div>
+    </div>
+  </div>
+</div>
+```
+
+- White header/body/footer; 4px outer radius; Bootstrap shadow and backdrop.
+- Title 20px/600; metadata 14px/400 with 4px top gap. Metadata is not 12px helper text.
+- Cross glyph 16px. With a 24px title line, top offset 4px centers it against the title. Remove Bootstrap negative margins explicitly.
+- Long content scrolls **inside body**; header/footer remain visible. Add `pb-3` after the last long-form row to prevent a clipped-looking scroll end.
+- Footer: Cancel left of primary action, action group right-aligned, 8px gaps. Left-side secondary controls use `me-auto`; group right-side buttons in `d-flex ... gap-2 ms-auto m-0`.
+- Retain keyboard focus indication. `shadow-none` must not result in every focus affordance disappearing; custom fields need an equivalent visible state.
+- Preserve Escape dismissal and Bootstrap focus management. Do not nest modal dialogs.
+
+## 7. Buttons and icon actions
+
+| Type | Font | Base classes | Behavior |
+| --- | --- | --- | --- |
+| Primary | 16px / 400 | `btn btn-primary fs-6 rounded-1 px-3` | Main action |
+| Secondary / Cancel | 16px / 400 | `btn btn-outline-primary fs-6 rounded-1 px-3` | Dismiss / secondary action |
+| Destructive | 16px / 400 | `btn btn-danger fs-6 rounded-1 px-3` | Final Reset Course / Unlink Learner |
+| Back / neutral | 16px / 400 | `btn btn-outline-secondary fs-6 rounded-1` | Back to editing |
+| Inline text | 16px / 400 | `btn btn-link fs-6 text-decoration-none p-0` | Optional Cc/Bcc / contextual actions |
+| Icon only | Icon 14–20px by role | `btn ... p-1`, accessible label | Compact control, not a text-button size exception to be copied blindly |
+| Modal cross | 16px | `btn-close p-0` | Dismiss modal |
+| Cc/Bcc row cross | 14px current | `btn-close small p-0 mt-1` | Only dismisses an empty row |
+
+Standard text button height: **38px** = 24px text line + 6px top/bottom padding + 2px borders. `px-3` supplies 16px horizontal padding. This is a baseline, not a forced pixel height: text wrapping and user font scaling must remain possible.
+
+Existing `btn-sm fs-6` combinations retain compact padding while restoring 16px text; they are not equivalent to a standard 38px button. Keep only for intentional compact controls; modal footer buttons should use the standard combination.
+
+States: normal, hover, focus-visible, active and disabled. Use native `disabled` for unavailable buttons. An action that has not connected to a backend must not claim success.
+
+## 8. Inputs and form states
+
+| Input type | Fixed baseline | Classes / details |
+| --- | --- | --- |
+| Text/name/organization | 16px/400, minimum normal height 38px | `form-control rounded-1` |
+| Email | Same; native email validation | `type="email"`, meaningful label |
+| Password | Single outline with integrated eye control | `input-group border border-secondary rounded-1 flex-nowrap`; input `form-control border-0`; eye `btn btn-link text-dark border-0` |
+| Select | Standard 16px/400, about 38px | `form-select rounded-1`; native arrow |
+| Native date | Standard control height; display follows browser locale | `type="date" class="form-control rounded-1"`; stored ISO value |
+| Readiness / duration | Numeric constraints | `type="number" min="0" max="100"` for readiness; duration has its own range |
+| Input with unit | One shared group | `input-group`, `input-group-text` |
+| Read-only reset URL | Selectable, prefilled, with Copy | `form-control readonly` in `input-group` |
+| Multiline emails | Two visible lines current; comma/semicolon/newline parsing | `textarea rows="2" class="form-control rounded-1"` |
+| Message body | Seven visible lines current | `textarea rows="7" class="form-control rounded-1"` |
+| Required field | Red asterisk plus native `required` | `text-danger`, `aria-hidden="true"` on purely visual star |
+| Checkbox | Native Bootstrap, default 1em square | `form-check-input`; actual size follows local font (16px normally, 14px in reset matrix) |
+| Switch | Default about 32 × 16px at 16px font | `form-check form-switch`, checkbox `role="switch"` |
+
+Normal Bootstrap text-input padding is 6px vertical and 12px horizontal; 1px border, 4px radius. Select uses extra right padding for its arrow. Default placeholder color is Bootstrap secondary text, not a manually invented grey.
+
+- Label-to-control gap: 8px; ordinary form gutter: 16px.
+- Error: `is-invalid`, `invalid-feedback`, `aria-invalid`, `aria-describedby`; show field-specific guidance.
+- Password mismatch must block only password update, not Send Link.
+- Date-range From must be ≤ To. Minimum readiness must be ≤ Maximum; values 0–100.
+- Disabled is unavailable; readonly is readable/copyable. Do not substitute one for the other.
+- Native date fields do **not** promise `28-OCT-26` while editing. That approved format belongs to Roster display cells.
+
+## 9. Tabs, collapsed lists and menus
+
+### Modal tabs
+
+- `nav nav-underline flex-nowrap border-bottom mb-3 gap-2`.
+- Tabs use natural widths, left-aligned; **no `nav-fill`, `flex-fill` or `w-100`**.
+- Tab button: `nav-link px-3 py-2`; 16px/400 inactive secondary, 16px/600 active primary.
+- Continuous light baseline; active blue 2px underline. No raised/bordered-tab or pill appearance.
+- Current learner profile has **Personal Info | Change Password**. Default on every open: **Change Password**. Reset Link is a section, not a third tab.
+- Use Bootstrap tab roles, selected states, `aria-controls` and keyboard behavior. Styling and footer action track `shown.bs.tab`, including keyboard and programmatic changes.
+
+### Roster menus
+
+- Trigger: vertical three-dot icon, neutral color, compact hit area, accessible label.
+- Menu: `dropdown-menu dropdown-menu-end shadow border rounded-1`.
+- Standard menu item 16px/400, `dropdown-item py-2 px-3`; icons use muted color, destructive actions danger.
+- Use semantic buttons for actions, disabled states when unavailable, and separators only between meaningful groups.
+- Tooltips explain truncated content, icons or selection scope; do not put essential instructions only in a tooltip.
+
+## 10. Modal-specific specifications
+
+### Advanced Search
+
+- Large shell; title 20px/600; labels 16px/400; standard inputs/buttons 16px.
+- From992px (`col-lg-6`): Search + Tag share a row; Enrollment + Last login share a row; Readiness is a full-width range group; Sort + Test mode share the final row. Below992px these groups stack so two date ranges do not compete inside a500px modal. From/To stay side by side from576px.
+- Date/readiness groups: `fieldset border rounded-1 px-3 pt-1 pb-2`; legend `float-none w-auto fs-6 fw-normal px-1 mb-1`.
+- Sub-labels From/To and Minimum/Maximum: 14px secondary. Nested row `g-2`.
+- Footer: Show first select left; Cancel/Search grouped right, gap 8px.
+- Draft changes apply only on Search. Cancel, close and Escape restore prior filters and sort direction.
+- Search and Tag in the modal synchronize to toolbar fields on commit. Validate date and numeric ranges before committing.
+- Current footer Show first label is 14px secondary; the count select is 16px.
+
+### Add Attribute
+
+- Default 500px shell; learner metadata 14px below title.
+- Attribute label 16px/400; standard select; placeholder Select an option.
+- Cancel outline / Save primary; right aligned. Display saved attributes as 12px Roster badges.
+
+### Change Section
+
+- Default shell; 20px/600 title, 14px learner metadata.
+- Label: **Move learner to section**, 16px/400.
+- Standard select; Cancel / Update Section right-aligned; button text 16px.
+
+### Edit Learner Profile — Personal Info
+
+- Large shell. Profile summary uses 48px circular initials avatar, name 16px/600, email 14px secondary.
+- Basic information, Preferences, Address, Contact and status: section headings **14px/600 muted**, 8px heading gap, 24px between groups.
+- Grid: `row g-3`; fields `col-12 col-sm-6 col-lg-4`; Street `col-12`. One column below576px, two at576–991px, three from992px. The breakpoint follows the actual large-modal expansion, avoiding three squeezed fields inside Bootstrap’s500px tablet shell.
+- Names and email required. Native labels remain 16px/400. No oversized or reduced-font form controls.
+- Name/email in summary represent current context. Do not fabricate section membership or real account data.
+- Last section `mb-0`, form `pb-3`.
+
+### Edit Learner Profile — Change Password
+
+- Top section: Change password; below: Send reset link. Heading 14px/600 secondary, margin 8px.
+- Password fields share `row g-3`, `col-12 col-md-6`.
+- Placeholders: New Password; Re-type New Password. Hidden value uses eye-slash, visible value uses eye; accessible label/pressed state synchronized.
+- Manual section `border-bottom pb-4`; reset section `pt-4`.
+- Reset URL + Copy icon + Send Link button in one responsive row: URL column `col-12 col-sm`; button `col-12 col-sm-auto`.
+- Email explanation below at 14px. Send Link bypasses required password fields.
+- Footer: Cancel / Update Password, or Save Changes when Personal Info is selected.
+- Reset URL precedence: learner `data-reset-link`, configured `window.passwordResetUrl`, then the reference demo reset-page URL. The fallback is **not** a generated learner-token link.
+
+### Reset Course
+
+- Large shell; editable email textarea with 12px separator instructions.
+- Reset All is default. Customize switch exposes selective reset options; default customization has no preselected items.
+- Categories: Pre Assessment; Lessons, Quizzes & Flashcards; Labs; Post Assessment; Others; Assignments.
+- Single-item assessments have one checkbox, no repeated child label or expand arrow.
+- Collapsed header: 16px/500, light background, `px-3 py-2`; separate checkbox and chevron.
+- Expanded content: `p-3`; options 14px/400. Category cards 4px radius, 8px gap.
+- Show selection count only after a selection; zero counters hidden. Expand arrow follows actual expanded state.
+- No Select all / Clear selection links (removed by approval).
+- Lesson matrix: headers 16px/600, rows 14px/400/1.4, 8px cell padding, auto row heights; first column 58%; activity columns centered.
+- Lesson checkbox selects Reading + Quiz + Flashcards; individual activities directly selectable. Parent states checked / unchecked / indeterminate.
+- Others: PrepEngine and Bookmarks & annotations.
+- Assignments: learner email in 14px metadata; only test-name checkboxes. No attempt-history, rubric or response sub-options.
+- Current fallback assignment names: Test 1, Test 02, CSS Manual Selection. Sample badges removed by request; records are still **dummy data** unless integration supplies `window.resetAssignmentRecords`.
+- Email changes refresh learner-scoped assignments; preserve selections using email + option identity. New modal opens clear prior selections.
+- Next disabled for invalid/empty emails, or customization with no leaves selected.
+- Review groups selected leaves by category. Shared selections apply to all recipients; assignments only to their owner. Back preserves selections.
+- Footer: email notification left, Cancel/Next right; review exposes Back and destructive Reset Course.
+
+### Unlink Learner
+
+- Default shell; title and learner metadata follow shared rules.
+- Body explanation 16px/400: consequence is losing progress tracking in the section.
+- Cancel outline; Unlink Learner danger. Never label destructive confirmation merely OK.
+
+### Message Learner
+
+- Large shell, common title/metadata, seven-row body textarea.
+- To/Cc/Bcc share **one** 1px bordered, 4px-radius container. Rows `p-2`; Cc/Bcc separated with `border-top`, hidden by default.
+- Labels To/Cc/Bcc have equal **32px width**, 16px/400.
+- Recipient entry placeholder: Add recipients… for all rows. Entry is borderless, flexible width, wraps naturally with chips.
+- Chip: 14px/400, light background, 1px border, 4px radius, `px-2 py-1`, `gap-2`; removal icon must stay subordinate to modal cross.
+- Cc/Bcc toggles: 16px text, right side of To, no underline. Expanded toggles remain visible, active color primary.
+- Empty optional rows can close via toggle or 14px cross. With recipients/pending text, cross is disabled to prevent silent data loss.
+- Bcc accessible explanation: Recipients are hidden from other recipients.
+- Subject and message: standard bordered `form-control rounded-1`; visible placeholders, visually hidden labels, 16px vertical separation.
+- Footer Cancel / Send, 16px text. Validate recipients and nonempty body; do not report message delivery without backend integration.
+
+### Secondary Roster dialogs
+
+View Section List, Study Planner, Metric Detail and login-history popups can be reached from Roster context. These dialogs now use 20px/600 titles, 16px white shell padding and standard footer buttons. View Section List has no footer; its list-item padding is unchanged. Browser visual certification remains outstanding. Activity/report modals shared by other tabs remain outside the primary scope of this document.
+
+## 11. Responsive and accessibility rules
+
+- Never shrink approved fonts to make a layout fit. Change columns, wrap controls or scroll an actual table.
+- Under 576px: stack grouped action controls when needed; modal dialog uses Bootstrap margins. Keep footer actions together whenever space permits.
+- Profile uses three columns from 768px. KPI uses four from 1200px; implemented truncation handles long titles and descriptions.
+- Modal-lg width is conditional at 992px; validate intermediate widths, not only desktop/mobile extremes.
+- Inputs and buttons require persistent accessible labels. Icon-only buttons require `aria-label`.
+- Use `aria-expanded`, `aria-controls`, `aria-selected`, `aria-pressed`, native disabled and indeterminate states correctly.
+- Color is supplementary: use text, labels, icon and checkbox state as well.
+- Keyboard focus must remain visible; Tab order follows visual/document order. Test Shift+Tab, Enter, Space, Escape and tab arrows.
+- Respect user text scaling; avoid clipping fixed-height content. The 74px KPI decision is an explicit constraint requiring truncation/responsive handling.
+
+## 12. Implementation status and remaining dependencies
+
+The approved UI fixes below have been applied. Remaining product/data dependencies are explicitly separate; browser visual verification is still incomplete.
+
+| Item | Current source | Required next step |
+| --- | --- | --- |
+| KPI overflow | Implemented | Min-width-safe flex layout, truncation, full-text titles |
+| No activity copy vs count | Implemented and tested | Renamed card; count/filter share ≥3-day inactivity predicate; exactly 3 days included; date-based groups unchanged |
+| Roster avatar shape | Implemented | 36px circles, initials13px/500, no content-driven padding |
+| Inline row-number size | Implemented | Removed stale inline16px; scoped14px retained |
+| Global table typography | Implemented for Roster/reset matrix scope | Excluded these tables from the broad report rule; other reports remain unchanged |
+| Attribute badge metrics | Implemented | Font12px/400, line-height1, padding3px6px |
+| Avatar initials weight | Implemented | High-specificity identity role guarantees500 |
+| Header/caret wrapping | Implemented in source | Flex/nowrap header title and non-shrinking caret; visual verification pending |
+| Profile modal tabs | Implemented and unit-tested | shown.bs.tab updates footer action and active colors |
+| Footer button sizing | Implemented in scoped Roster modals | Removed small sizing/custom padding; standard16px text, px-3, rounded-1 |
+| Secondary Roster modals | Implemented | p-3 white shell; standard Close actions |
+| Reset matrix sizing | Implemented | Scoped component typography; inherited report rule removed for this table |
+| Sample/prototype actions | **Backend dependency remains** | Real send/reset/unlink/password services are not present in this repository |
+| Reset URL fallback | **Configuration dependency remains** | Generic demo URL retained; no live token/link invented |
+| Toolbar styling | Implemented | 38px controls, 16px text |
+| Browser verification | **Partial: Roster desktop observed** | Current local Roster screenshot and accessibility tree checked. Modal click/open actions fail with noWindowsAvailable; alternate Chrome access timed out. Computed-font measurements and responsive/modal visual checks remain unverified |
+
+## 13. Reusable implementation tokens
+
+Existing exact-size roles:
+
+```css
+/* Names reflect current implementation; consolidate carefully, not globally. */
+.gb-kpi-card { height: 74px; box-sizing: border-box; }
+.gb-kpi-description { font-size: 13px; font-weight: 400; }
+.gb-kpi-value { font-size: 29.4px; font-weight: 600; line-height: 1; }
+.ui-helper-text { font-size: 12px; }
+```
+
+Scope these to the intended panels/components. Existing high-specificity overrides may still be necessary until global table rules are removed. Do not paste the snippets globally without reviewing the cascade.
+
+**Implemented fixed Roster avatar token:**
+
+```css
+.roster-avatar {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+}
+```
+
+Combine with `rounded-circle d-inline-flex align-items-center justify-content-center bg-light text-secondary border`; content-driven `p-2` has been removed.
+
+## 14. Acceptance checklist
+
+- [ ] Inter loaded; no accidental system-font fallback in fields, buttons or menus.
+- [ ] Roster name 16/500, row number14, date16/400, secondary13/400, attribute badge12, Never logged in12.
+- [ ] Table title16/600 and sub-header13/400; titles/carets stay together.
+- [ ] KPI heading16/500, description13/400, value29.4/600; 74px height without overflow.
+- [ ] KPI counts and filtered rows use exactly the same documented definitions.
+- [ ] Avatar dimensions are equal; initials do not inherit attribute-badge sizing.
+- [ ] Modal title20/600; header metadata14/400; section heading14/600; label/input/button16.
+- [ ] Headers, bodies and footers have16px padding; footer actions gap8px.
+- [ ] Profile tabs are natural-width underline tabs with a continuous baseline.
+- [ ] Password visibility, reset-link copy, recipient chips, optional rows and validation work by keyboard.
+- [ ] Reset category/lesson partial states and learner-specific assignments are preserved through review/back.
+- [ ] All text fits at 375px, 768px, 1024px and desktop widths, with browser font scaling checked.
+- [ ] Browser computed styles and screenshots verified before declaring visual parity.
+
+## 15. Source references
+
+- `index.html`: font imports, Bootstrap imports, first stylesheet, scoped Roster typography and reset-matrix rules.
+- `#mainNavTabs`, `#searchFilterBar`, `#advancedSearchModal`.
+- `#rosterPanel`, `#rosterTable`, `.gb-kpi-card`, `.gb-kpi-description`, `.gb-kpi-value`.
+- `#addAttributeModal`, `#changeSectionModal`, `#changePasswordModal`.
+- `#accountInfoForm`, `#accountSettingsTabs`, `#accountPasswordForm`.
+- `#resetCourseModal`, `renderResetCourseGroups`, `syncResetCourseSelection`, `reviewResetCourse`.
+- `#unlinkLearnerModal`, `#messageLearnersModal`, `renderMessageRecipients`.
+- `getRosterLearnerStatus`, `updatePresetCounts`, `applyAdvanceFilters` for KPI/filter consistency.
+
+This guide documents approved decisions and source behavior. It is not evidence that all pending standards have already been implemented or browser-verified.
+
+## 16. Latest browser verification pass
+
+- Current local Roster page was observed in Chrome: four bounded KPI cards, No activity count12, single-line header/caret pairs, circular identity avatars, compact attribute badges and uppercase DD-MMM-YY dates.
+- Screenshot review confirms visible desktop layout, not exact computed font weights/sizes. Those values are still supported by source-level rules rather than DevTools measurements.
+- Live opening of learner action menus/modals was blocked by the Computer Use server's `noWindowsAvailable` error. The alternate Chrome application timed out. The in-app browser is unavailable in this session.
+- Source-confirmed remaining mismatches fixed in this pass: recipient entry fields now use standard16px inputs; recipient flex rows can shrink; redundant nested Study Planner padding removed; Metric Detail learner metadata normalized to weight400.
+- All inline JavaScript passes `node --check` after these changes.
+- Still required before sign-off: open each modal, inspect computed styles, exercise expanded states and footer alignment, and check narrow/intermediate viewport widths. Backend actions must remain preview-only until connected.
+- Retry on 14-Dec-2026: Personal Info was visible, but accessibility state reported Change Password while the screenshot remained unchanged. Native coordinate interaction again failed with `noWindowsAvailable`; browser connector inventory was empty. This retry does not establish modal or responsive verification, and no visual sign-off is recorded.
+
+
+## 17. Code-level consistency pass — 14-Dec-2026
+
+- All11 Roster-related dialogs use a scoped `.roster-modal` role. Explicit20px/600 titles,16px/400 controls/text buttons,14px secondary text and16px header close icons;12px helper overrides remain intact. Recipient/row close icons stay14px.
+- All11 dialog shells support scrollable bodies for short viewports. Section List uses a scrollable body without adding extra padding.
+- Footer margins are normalized to zero, with8px gaps and right-aligned actions. Below576px the Advanced Search record selector and Reset Course notification occupy their own footer row.
+- Profile fields and Advanced Search groups follow the actual Bootstrap modal-size breakpoint; tabs remain natural-width and scroll horizontally if needed.
+- Roster table has a1240px minimum width inside its existing horizontal-scroll region. Reset lesson matrix has a580px minimum width. Constrained viewports scroll these tables rather than squeezing headers and dates into overlapping columns.
+- Recipient chips wrap long email addresses; inputs can shrink. Reset expanded labels wrap long content; the final assignment group no longer adds a redundant bottom margin. Review reset uses the14px/600 section-heading role.
+- Code validation: inline JavaScript syntax, No activity boundary/count regression, account-tab state regression and reset partial-selection regression passed. Browser/computed-style verification remains pending and is not implied by this source pass.
