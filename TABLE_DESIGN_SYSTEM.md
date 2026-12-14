@@ -32,6 +32,15 @@ textarea,
 }
 ```
 
+### Updated Platform Typography Rules
+
+These rules supersede conflicting sizes in the older examples below:
+
+- Modal titles: 20px, weight 600 (`fs-5 fw-semibold`).
+- Text buttons: 16px (`fs-6`), including compact buttons. Retain existing padding where appropriate. Icon-only controls retain their compact sizing.
+- Helper/instruction text: 12px (`ui-helper-text`). This explicit role does not include learner metadata, table data, or secondary values.
+- Use Bootstrap typography utilities where available. Exact 12px helper text uses the shared minimal CSS override.
+
 ### Font Size & Weight Tokens
 
 | Token / Class | Pixel Equivalent | Font Weight | Typical Use Case |
