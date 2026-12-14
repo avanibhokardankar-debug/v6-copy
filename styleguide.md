@@ -1,8 +1,8 @@
-# Roster UI style guide
+# Platform UI style guide — Roster and Course
 
-Version 1.3 · 14 December 2026 · Source: `index.html` and the latest approved design decisions.
+Version 1.7 · 14 December 2026 · Source: `index.html` and the latest approved design decisions.
 
-This is the component specification for the Roster screen and its modals. It takes precedence over conflicting Roster examples in `TABLE_DESIGN_SYSTEM.md`. It does not change other reports automatically.
+This is the authoritative specification for shared components, Roster and Course. Each component has one current specification; historical decisions are explicitly separated below.
 
 **Status key**
 
@@ -46,9 +46,12 @@ Use Bootstrap classes first. Exact 12px, 13px, 29.4px and fixed component dimens
 | Helper/instruction | 12px | 400 | 18px standard | `.ui-helper-text`; existing code fixes size, not every line-height |
 | Table header | 16px | 600 | 24px | `fw-semibold`; existing global header rule |
 | Roster table sub-header | 13px | 400 | 19.5px standard | Scoped header override; not the modal metadata size |
-| Roster primary cell data | 16px | 400 | Dates: 22.4px | Existing scoped date/global table rules |
+| Course activity sub-header | 14px | 400 | 21px | Sentence case; Course-specific exception |
+| Primary table cell data | 16px | 400 | Dates: 22.4px | Existing scoped date/global table rules |
 | Roster secondary cell data | 13px | 400 | 17.55px | Existing Roster `.small` / `.text-secondary` overrides |
 | Learner name | 16px | **500** | 24px | `fw-medium` + high-specificity Roster rule; supersedes earlier 600 |
+| Circular score value | Existing dial size retained (14px in table SVGs) | **500** | SVG alignment | `.score-dial-value`; static and generated values |
+| Play time / primary text | **16px** | **400** | 24px | `.play-time-value`; includes class-average time |
 | Row number | **14px** | 400 | 18.9px current | Scoped `.row-number` 14px rule; stale inline sizes removed |
 | Attribute badge | **12px** | 400 current | 12px standard | Scoped `.badges-container .badge`; ancestor rules can affect computed line-height |
 | Never logged in pill | **12px** | 400 current | 16.2px | Scoped `.badge.rounded-pill` rule |
@@ -150,7 +153,7 @@ No activity is an independent inactivity metric, so it can overlap Need attentio
 | Header title | 16px / 600 | `fw-semibold text-dark` |
 | Header sub-text | **13px / 400** | `text-secondary small fw-normal` + scoped override |
 | Header background | Bootstrap secondary background | `bg-body-secondary` |
-| Sort affordance | Muted down caret; active direction primary | `bi-caret-down-fill`; keyboard Enter/Space |
+| Sort affordance | Thin12px chevron; active up/down always visible, otherwise hover/focus | Shared sort-chevron specification in section16; Enter/Space |
 | Identity column | Sticky left, white background, border at right | `position-sticky start-0 bg-white border-end z-1` |
 | Identity width | 25%, minimum 250px; horizontal padding 16px | Existing first-column CSS |
 | Body rows | Content-driven height; no new fixed height approved | `py-2` cell padding |
@@ -171,7 +174,8 @@ No activity is an independent inactivity metric, so it can overlap Need attentio
 - Readiness numeric graphic: centered.
 - Actions: centered.
 - Header and body for the same column use the same alignment.
-- Keep icon/caret with its header title; do not let the caret wrap alone. Current screenshot shows this regression for Readiness/Estimated; fix at layout level, not with smaller fonts.
+- Keep title and sort indicator together without wrapping the icon alone. Learner-name label uses a shrinkable flex row with an8px gap and a fixed12px icon **inside the learner column**. Long label text truncates before the icon; the icon must not cross into Readiness.
+- Readiness title, Score % sub-text and dial share the column center; left-aligned date headings align with their body data.
 
 ### Badges and avatars
 
@@ -409,10 +413,10 @@ The approved UI fixes below have been applied. Remaining product/data dependenci
 | No activity copy vs count | Implemented and tested | Renamed card; count/filter share ≥3-day inactivity predicate; exactly 3 days included; date-based groups unchanged |
 | Roster avatar shape | Implemented | 36px circles, initials13px/500, no content-driven padding |
 | Inline row-number size | Implemented | Removed stale inline16px; scoped14px retained |
-| Global table typography | Implemented for Roster/reset matrix scope | Excluded these tables from the broad report rule; other reports remain unchanged |
+| Global table typography | Scoped component roles | Primary16px/400; learner name16px/500; score weight500; secondary text, badges and row numbers retain their own tokens |
 | Attribute badge metrics | Implemented | Font12px/400, line-height1, padding3px6px |
 | Avatar initials weight | Implemented | High-specificity identity role guarantees500 |
-| Header/caret wrapping | Implemented in source | Flex/nowrap header title and non-shrinking caret; visual verification pending |
+| Header/icon containment | Implemented in source | Roster learner-name icon contained in flex label with8px gap; centered labels reserve balanced slots; browser verification pending |
 | Profile modal tabs | Implemented and unit-tested | shown.bs.tab updates footer action and active colors |
 | Footer button sizing | Implemented in scoped Roster modals | Removed small sizing/custom padding; standard16px text, px-3, rounded-1 |
 | Secondary Roster modals | Implemented | p-3 white shell; standard Close actions |
@@ -455,7 +459,12 @@ Combine with `rounded-circle d-inline-flex align-items-center justify-content-ce
 
 - [ ] Inter loaded; no accidental system-font fallback in fields, buttons or menus.
 - [ ] Roster name 16/500, row number14, date16/400, secondary13/400, attribute badge12, Never logged in12.
-- [ ] Table title16/600 and sub-header13/400; titles/carets stay together.
+- [ ] Table title16/600; Roster sub-header13/400; Course sub-header14/400.
+- [ ] Shared primary table text16/400; circular dial values500; learner names16/500.
+- [ ] Sort direction correct on every click; active chevron visible, inactive chevrons appear on hover/focus.
+- [ ] Learner-name chevron remains inside its column with8px gap.
+- [ ] Course learner column300px in all four views; Practice/Play single-row header48px; Lessons/Labs46px per row.
+- [ ] Play Time and all progress circles are display-only; sortable headers remain functional.
 - [ ] KPI heading16/500, description13/400, value29.4/600; 74px height without overflow.
 - [ ] KPI counts and filtered rows use exactly the same documented definitions.
 - [ ] Avatar dimensions are equal; initials do not inherit attribute-badge sizing.
@@ -477,26 +486,100 @@ Combine with `rounded-circle d-inline-flex align-items-center justify-content-ce
 - `#resetCourseModal`, `renderResetCourseGroups`, `syncResetCourseSelection`, `reviewResetCourse`.
 - `#unlinkLearnerModal`, `#messageLearnersModal`, `renderMessageRecipients`.
 - `getRosterLearnerStatus`, `updatePresetCounts`, `applyAdvanceFilters` for KPI/filter consistency.
+- `#coursePanel`, `#courseTable`, `#activityFilterGroup`, `syncCourseTablePresentation`.
+- `renderCourseTable`, `renderLabsMatrixTable`, `renderPracticeMatrixTable`, `renderPlayMatrixTable`.
+- `sortCourseActivity`, `sortCourseStudents`, `sortPracticeStudents`, `sortPlayStudents`, `normalizeHeaderSortChevrons`.
+- `.course-modal`, `.course-report-table`, `.course-sort-label`, `.course-sort-chevron`, `.header-sort-chevron`, `.score-dial-value`.
 
 This guide documents approved decisions and source behavior. It is not evidence that all pending standards have already been implemented or browser-verified.
 
-## 16. Latest browser verification pass
+## 16. Course tab — approved specifications
 
-- Current local Roster page was observed in Chrome: four bounded KPI cards, No activity count12, single-line header/caret pairs, circular identity avatars, compact attribute badges and uppercase DD-MMM-YY dates.
-- Screenshot review confirms visible desktop layout, not exact computed font weights/sizes. Those values are still supported by source-level rules rather than DevTools measurements.
-- Live opening of learner action menus/modals was blocked by the Computer Use server's `noWindowsAvailable` error. The alternate Chrome application timed out. The in-app browser is unavailable in this session.
-- Source-confirmed remaining mismatches fixed in this pass: recipient entry fields now use standard16px inputs; recipient flex rows can shrink; redundant nested Study Planner padding removed; Metric Detail learner metadata normalized to weight400.
-- All inline JavaScript passes `node --check` after these changes.
-- Still required before sign-off: open each modal, inspect computed styles, exercise expanded states and footer alignment, and check narrow/intermediate viewport widths. Backend actions must remain preview-only until connected.
-- Retry on 14-Dec-2026: Personal Info was visible, but accessibility state reported Change Password while the screenshot remained unchanged. Native coordinate interaction again failed with `noWindowsAvailable`; browser connector inventory was empty. This retry does not establish modal or responsive verification, and no visual sign-off is recorded.
+These Course specifications reuse shared Roster typography. The approved Course activity sub-header exception remains14px/400; Roster sub-headers remain13px/400.
+
+| Component | Size / weight | Implementation |
+| --- | --- | --- |
+| Main navigation |16px; inactive400, active600 | Existing main navigation retained |
+| Course sub-tabs | **16px; inactive400, active600** | `#activityFilterGroup .activity-pill`;6px vertical/16px horizontal padding; nowrap horizontal overflow |
+| Lesson/group heading | **16px/600** | `fw-semibold`; bounded title width based on100px activity columns; ellipsis; native full-title tooltip |
+| Activity sub-header | **14px/400** | Sentence case: Reading, Cards, Quiz, Checks, Labs; no uppercase transform or letter-spacing |
+| Learner name | **16px/500** | Same identity typography as Roster; scoped rule overrides report-wide sizing |
+| Row number | **14px/400** | `.row-number` |
+| Avatar | **36×36px**, circle; initials **13px/500**, line-height1 | Same dimensions as Roster; fixed flex basis; no content-driven padding |
+| Class average label | **16px/600** | `class-average-label`;16px left cell inset; score columns centered |
+| Primary cell data |16px/400 | Course-scoped cell role |
+| Table grid |100px minimum activity columns,300px frozen identity column | Existing horizontal-scroll table; sticky learner column retained |
+| Sub-tabs to table |16px | Existing `mb-3` |
+
+### Course modals and expanded states
+
+- Activity Report shell covers Reading, Flashcards, Quiz, Checks and Labs reports. Competency Learners, Question Review, Learners Breakdown and Manual Lab Grading reuse the shared modal roles.
+- Title20px/600/24px; header metadata14px/400; section heading14px/600; labels/inputs/text buttons16px/400; helpers12px. Shared Bootstrap classes and scoped `.course-modal` rules apply.
+- Header/body/footer padding16px; white surfaces;4px shell radius; footer action gap8px, right alignment. Footer metadata stays left and moves to its own row below576px.
+- Close actions use `btn-outline-primary`, standard6px vertical/16px horizontal padding. Header close icon16px; compact auxiliary close icons14px where applicable.
+- All Course modal shells remain `modal-lg modal-dialog-centered modal-dialog-scrollable`; long content scrolls within the body.
+- Quiz attempts table: headers16px/600; primary row details **16px/400**; secondary time **13px/400**; mode badges **12px/400**.600px minimum width inside horizontal-scroll wrapper.
+- Re-test date/duration/action fields stack below576px, use two columns at576–991px and four from992px; standard input/button text16px. Helper copy12px. Existing Result, Review & Feedback, Review and Delete Test menu options preserved; standalone Review buttons remain removed.
+- Flashcard summary values use29.4px/600; report section headings14px/600; legacy bold700 emphasis normalized to600 within Course report templates.
+- Report tables use `.course-report-table` to avoid the broad report descendant typography reset. Intentional report-specific score summaries retain their hierarchy.
+- Practice does not reintroduce a report modal. Existing data, scoring and preview-only service actions are unchanged.
+
+### Difference from the original Roster guide
+
+Course sub-tabs now match the general16px tab baseline (inactive400/active600). Course activity sub-headers retain the explicitly approved14px/400 exception to Roster’s13px secondary headers. Names, row numbers, avatars, badge typography, class-average typography and shared modal tokens reuse the approved system.
 
 
-## 17. Code-level consistency pass — 14-Dec-2026
+### Course table geometry and width purposes
 
-- All11 Roster-related dialogs use a scoped `.roster-modal` role. Explicit20px/600 titles,16px/400 controls/text buttons,14px secondary text and16px header close icons;12px helper overrides remain intact. Recipient/row close icons stay14px.
-- All11 dialog shells support scrollable bodies for short viewports. Section List uses a scrollable body without adding extra padding.
-- Footer margins are normalized to zero, with8px gaps and right-aligned actions. Below576px the Advanced Search record selector and Reset Course notification occupy their own footer row.
-- Profile fields and Advanced Search groups follow the actual Bootstrap modal-size breakpoint; tabs remain natural-width and scroll horizontally if needed.
-- Roster table has a1240px minimum width inside its existing horizontal-scroll region. Reset lesson matrix has a580px minimum width. Constrained viewports scroll these tables rather than squeezing headers and dates into overlapping columns.
-- Recipient chips wrap long email addresses; inputs can shrink. Reset expanded labels wrap long content; the final assignment group no longer adds a redundant bottom margin. Review reset uses the14px/600 section-heading role.
-- Code validation: inline JavaScript syntax, No activity boundary/count regression, account-tab state regression and reset partial-selection regression passed. Browser/computed-style verification remains pending and is not implied by this source pass.
+| Purpose | Current rule |
+| --- | --- |
+| Single-row header: Practice/Play |48px baseline;8px vertical padding;16px/600; centered vertically |
+| Two-row header: Lessons/Labs |46px per row |
+| Roster header |71px retained |
+| Frozen learner column |300px fixed across all four Course views; native full-name tooltip |
+| Activity-column baseline |100px minimum; lower bound, not a forced final width |
+| Content-based sizing |Widest sortable label, balanced icon slots and32px cell padding can increase the baseline; overflow scrolls horizontally |
+| Width implementation |Fixed-layout table, explicit300px learner col, flexible activity cols; action col48px. Matching-specificity overrides prevent legacy100px header widths from expanding the learner col |
+
+### Shared sort-chevron component
+
+| Purpose | Specification |
+| --- | --- |
+| Shape and size |Thin `bi-chevron-down` / `bi-chevron-up`,12px |
+| Active sort |Always visible; up=ascending, down=descending; reflects actual sort state |
+| Unsorted header |Visible on hover/keyboard focus only |
+| Text/icon gap |8px across Roster and Course |
+| Centered Course label |Equal20px side slots:8px gap +12px icon; right icon absolutely positioned; text itself centered over the metric |
+| Course learner label |Only right20px slot reserved; label remains left-aligned |
+| Roster learner-name label |Contained flex label:8px gap,12px non-shrinking icon, static positioning. Text truncates when needed; icon cannot overflow into the next column |
+| Other Roster headings |Chevron8px after title with anchored positioning; Readiness title/sub-text/dial share column center |
+| Menu controls |Bulk-action and dropdown-menu triggers remain separate from sort chevrons |
+
+### Course interaction matrix
+
+| View | Sortable headers | Metric-cell click |
+| --- | --- | --- |
+| Interactive Lessons |Learner name, Reading, Cards, Quiz, Checks, Labs and Overall activity headers |Existing report modals |
+| Labs |Learner name only; Score/group/lab-item headers have no chevrons or sort triggers |Existing lab reports/grading |
+| Practice |Existing test/name sorting |Approved Practice behavior; no report modal reintroduced |
+| Play |Name, Mastered, In Play, Pending, Time and lesson sorting |Display-only: no modal from Time or progress circles; informational tooltips retained |
+
+Activity sorting toggles descending/ascending; missing/unattempted values stay last.
+
+### Circular score/progress values
+
+See the shared typography table in section1 for circular score weight500. This applies to static and generated values, including class averages and modal dials; it does not change KPI typography.
+
+## 17. Decision history — retained, not current duplicate specifications
+
+- **Chevrons removed:** earlier requests removed permanent chevrons from Labs, then Practice/Play. Retained as history.
+- **Hover chevrons:** later approval restored thin hover/focus sort chevrons. The current scope and active-direction visibility are defined in section16; Labs excludes all non-learner sorting.
+- **Original100px width:** retained as the activity-column baseline.
+- **Content-based width:** refines that baseline to accommodate labels/icons/padding; these rules serve different purposes and apply together.
+
+## 18. Browser verification record
+
+- Desktop Course/Interactive Lessons screenshot was obtained from the local prototype on14-Dec-2026. It showed the frozen learner column, lesson groups, score circles and identity rows.
+- Verification could not complete: accessibility click did not switch to Practice; direct coordinate interaction returned `noWindowsAvailable`. Browser connector inventory was empty.
+- Screenshot observation is not a computed-style measurement. Modal, responsive viewport and sort-direction visual checks remain blocked by that automation connection. No visual sign-off is claimed.
+- Source validation: inline JavaScript syntax passed; all five lesson activity sorts, reverse direction, Overall sorting and missing-last behavior passed. Eight ascending/descending indicator-state checks passed across Course sort types. These checks do not establish browser layout parity.
