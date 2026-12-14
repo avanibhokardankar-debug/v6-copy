@@ -15,6 +15,45 @@
   <!-- Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <style>
+    .modal .modal-title { line-height: 1.2 !important; }
+
+    /* Roster component roles: isolate typography from report-wide overrides. */
+    #rosterTable tbody td { font-size: 16px; font-weight: 400; }
+    #rosterPanel #rosterTable .roster-avatar {
+      width: 36px; height: 36px; flex: 0 0 36px;
+      font-size: 13px !important; font-weight: 500 !important; line-height: 1 !important;
+    }
+    #rosterTable .badges-container .badge {
+      font-weight: 400 !important; line-height: 1 !important;
+      padding: 3px 6px;
+    }
+    #rosterTable thead th > .fw-semibold {
+      display: flex; align-items: center; gap: 4px; white-space: nowrap;
+    }
+    #rosterTable thead th [id^="sort-icon-"] { flex-shrink: 0; }
+    :is(#rosterPanel, #gradebookPanel) .gb-kpi-content,
+    :is(#rosterPanel, #gradebookPanel) .gb-kpi-copy { min-width: 0; }
+    :is(#rosterPanel, #gradebookPanel) .gb-kpi-copy { flex: 1 1 auto; }
+    .modal .input-group:focus-within { outline: 2px solid rgba(var(--bs-primary-rgb), .5); outline-offset: 2px; }
+    .modal .btn:focus-visible, .modal .btn-close:focus-visible {
+      outline: 2px solid var(--bs-primary); outline-offset: 2px;
+    }
+
+    /* Compact learner attribute badges in the Roster. */
+    #rosterTable tbody tr > td .badges-container .badge,
+    #rosterTable tbody tr > td .badges-container .badge * {
+      font-size: 12px !important;
+    }
+
+    /* Roster typography matched to the demo reference. */
+    #rosterPanel #rosterTable tbody > tr.student-row > td:first-child a[data-bs-title] {
+      font-weight: 500 !important;
+    }
+    #rosterTable thead th .text-secondary {
+      font-size: 13px !important;
+      font-weight: 400 !important;
+    }
+
     /* Reset selection matrix uses modal data typography, not report-table sizing. */
     #resetCourseModal .reset-selection-table th {
       font-size: 16px !important;
@@ -482,7 +521,7 @@
     /* Balanced padding & typography for status badges in Roster (e.g. Never logged in) */
     #rosterTable tbody>tr>td .badge.rounded-pill {
       padding: 3px 10px !important;
-      font-size: 11.5px !important;
+      font-size: 12px !important;
       line-height: 1.35 !important;
       display: inline-flex !important;
       align-items: center !important;
@@ -586,7 +625,7 @@
     }
 
     #rosterTable tbody tr>td:first-child .row-number {
-      font-size: 16px !important;
+      font-size: 14px !important;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1264,8 +1303,8 @@
       font-weight: 400;
     }
 
-    table:not(.quiz-attempts-table) tbody td,
-    table:not(.quiz-attempts-table) tbody td :not(i):not(svg):not(.class-average-label) {
+    table:not(.quiz-attempts-table):not(#rosterTable):not(.reset-selection-table) tbody td,
+    table:not(.quiz-attempts-table):not(#rosterTable):not(.reset-selection-table) tbody td :not(i):not(svg):not(.class-average-label) {
       font-size: 16px !important;
       font-weight: 400 !important;
     }
@@ -1415,7 +1454,7 @@
 
     /* Exact Gradebook KPI typography; fs-2 is responsive in Bootstrap. */
     :is(#gradebookPanel, #rosterPanel) .gb-kpi-description { font-size: 13px; }
-    :is(#gradebookPanel, #rosterPanel) .gb-kpi-value { font-size: 32px; }
+    :is(#gradebookPanel, #rosterPanel) .gb-kpi-value { font-size: 29.4px; }
 
     /* Shared roster and Gradebook spacing and soft reference gradients. */
     main.container:has(> :is(#gradebookPanel, #rosterPanel):not(.d-none)) { padding-top: 16px !important; }
@@ -1435,6 +1474,47 @@
     #mainNavTabs .nav-link:not(.active),
     #tabAnalytics:not(.active) {
       color: #54595E !important;
+    }
+
+    /* Approved Roster roles, including dialogs opened from this screen. */
+    #rosterTable { min-width: 1240px; }
+    #rosterTable thead th { font-size: 16px; font-weight: 600; }
+    #rosterTable .badge.rounded-pill { font-weight: 400; }
+    #rosterPanel .gb-kpi-card:focus-visible {
+      outline: 2px solid var(--bs-primary); outline-offset: 2px;
+    }
+    .roster-modal .modal-header > div { min-width: 0; }
+    .roster-modal .modal-title { font-size: 20px; font-weight: 600; margin-bottom: 0; }
+    .roster-modal .modal-header .btn-close { font-size: 16px; padding: 0; flex-shrink: 0; }
+    .roster-modal :is(.form-label, .form-control, .form-select, .input-group-text) {
+      font-size: 16px; font-weight: 400; line-height: 1.5;
+    }
+    .roster-modal :is(.form-control, .form-select) { min-width: 0; }
+    .roster-modal :is(.small, small) { font-size: 14px; }
+    .roster-modal .ui-helper-text { line-height: 1.5; }
+    .roster-modal .btn:not(.btn-close) { font-size: 16px; font-weight: 400; }
+    .roster-modal .modal-footer { justify-content: flex-end; gap: 8px; }
+    .roster-modal .modal-footer > * { margin: 0; }
+    #accountSettingsTabs { overflow-x: auto; }
+    #accountSettingsTabs .nav-item { flex: 0 0 auto; }
+    #accountSettingsTabs .nav-link { font-size: 16px; white-space: nowrap; }
+    #accountSettingsTabs .nav-link:not(.active) { font-weight: 400; }
+    #accountProfileInitials { font-size: 20px; line-height: 1; }
+    #messageLearnersModal [data-message-chip] { font-size: 14px; min-width: 0; }
+    #messageLearnersModal [data-message-chip] > span { min-width: 0; overflow-wrap: anywhere; }
+    #messageLearnersModal :is([data-message-chip] .btn-close, #messageCcClose, #messageBccClose) {
+      font-size: 14px;
+    }
+    #messageLearnersModal [id$="-entry"] { min-width: 0; max-width: 100%; }
+    #resetCourseGroups .form-check { min-width: 0; overflow-wrap: anywhere; }
+    #resetCourseGroups .reset-selection-table { min-width: 580px; }
+    #resetCourseGroups [id^="resetGroupCount"] { flex-shrink: 0; }
+    #resetCourseGroups .collapse > .p-3 > .mb-3:last-child { margin-bottom: 0 !important; }
+    @media (max-width: 575.98px) {
+      #accountSettingsTabs .nav-link { padding-inline: 8px !important; }
+      #resetCourseNotifyWrap { flex: 0 0 100%; }
+      #resetCourseModal .modal-footer { flex-wrap: wrap; }
+      #advancedSearchModal .modal-footer > div:first-child { flex: 0 0 100%; }
     }
   </style>
 </head>
@@ -1595,7 +1675,7 @@
         <div class="d-inline-flex align-items-center" style="width: 280px;">
           <div class="position-relative flex-grow-1">
             <input type="text" id="advSearchInput" class="form-control bg-white" placeholder="Search email"
-              style="height: 36px; padding-right: 30px; font-size: 15px; color: #334155; border: 1px solid #94a3b8; border-right: none; border-top-right-radius: 0; border-bottom-right-radius: 0; box-shadow: none;"
+              style="height: 38px; padding-right: 30px; font-size: 16px; color: #334155; border: 1px solid #94a3b8; border-right: none; border-top-right-radius: 0; border-bottom-right-radius: 0; box-shadow: none;"
               oninput="applyAdvanceFilters()"
               onkeydown="if(event.key==='Enter'){event.preventDefault(); applyAdvanceFilters();}">
             <button type="button" id="advClearBtn" class="filter-search-clear-btn d-none"
@@ -1605,7 +1685,7 @@
           </div>
           <button class="btn btn-light d-flex align-items-center justify-content-center p-0 flex-shrink-0" type="button"
             onclick="applyAdvanceFilters()" title="Search"
-            style="width: 44px; height: 36px; border: 1px solid #94a3b8; border-top-left-radius: 0; border-bottom-left-radius: 0; background-color: #f8f9fa; box-shadow: none;">
+            style="width: 44px; height: 38px; border: 1px solid #94a3b8; border-top-left-radius: 0; border-bottom-left-radius: 0; background-color: #f8f9fa; box-shadow: none;">
             <i class="bi bi-search text-dark" style="font-size: 15.5px; -webkit-text-stroke: 0.5px;"></i>
           </button>
         </div>
@@ -1614,7 +1694,7 @@
         <button class="btn btn-outline-secondary d-inline-flex align-items-center gap-1 text-nowrap fs-6" type="button"
           data-bs-toggle="modal" data-bs-target="#advancedSearchModal"
           aria-controls="advancedSearchModal" id="advanceToggleBtn"
-          style="height: 36px; font-size: 14px; border-color: #94a3b8; box-shadow: none;">
+          style="height: 38px; font-size: 16px; border-color: #94a3b8; box-shadow: none;">
           <i class="bi bi-sliders2 text-primary" id="advanceBtnIcon"></i>
           <span class="fw-medium">Advanced Search</span>
           <span class="badge rounded-pill text-bg-primary d-none" id="advanceActiveCount" style="font-size: 10px;">0</span>
@@ -1623,7 +1703,7 @@
         <!-- 2. Attribute Filter Dropdown -->
         <div>
           <select class="form-select" id="advTagSelect" onchange="applyAdvanceFilters()"
-            style="height: 36px; font-size: 14px; border-color: #94a3b8; box-shadow: none;">
+            style="height: 38px; font-size: 16px; border-color: #94a3b8; box-shadow: none;">
             <option value="" selected>All Attributes</option>
             <option value="Excellent">Excellent</option>
             <option value="A Grade">A Grade</option>
@@ -1650,19 +1730,19 @@
   </div>
 
   <!-- Advanced Search modal -->
-  <div class="modal fade" id="advancedSearchModal" tabindex="-1" aria-labelledby="advancedSearchTitle" aria-hidden="true">
+  <div class="modal fade roster-modal" id="advancedSearchModal" tabindex="-1" aria-labelledby="advancedSearchTitle" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content shadow border-0 rounded-1">
-        <div class="modal-header p-3 bg-white"><h5 class="modal-title fs-5 fw-semibold mb-0" id="advancedSearchTitle">Advanced Search</h5><button type="button" class="btn-close shadow-none ms-auto me-0 my-0" data-bs-dismiss="modal" aria-label="Close"></button></div>
-        <div class="modal-body p-3">
+        <div class="modal-header bg-white p-3"><h5 class="modal-title fs-5 fw-semibold mb-0" id="advancedSearchTitle">Advanced Search</h5><button type="button" class="btn-close shadow-none ms-auto me-0 my-0" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body p-3 bg-white">
           <div class="row g-3">
-            <div class="col-12 col-md-6"><label for="advancedSearchQuery" class="form-label fs-6 fw-normal mb-2">Search</label><input id="advancedSearchQuery" class="form-control rounded-1" placeholder="Search by name or email"></div>
-            <div class="col-12 col-md-6"><label for="advancedSearchTag" class="form-label fs-6 fw-normal mb-2">Tag</label><select id="advancedSearchTag" class="form-select rounded-1"></select></div>
-            <div class="col-12 col-md-6"><fieldset class="border rounded-1 px-3 pt-1 pb-2"><legend class="float-none w-auto fs-6 fw-normal px-1 mb-1">Enrollment dates</legend><div class="row g-2"><div class="col-12 col-sm-6"><label class="small text-secondary mb-1" for="advEnrollStart">From</label><input type="date" id="advEnrollStart" class="form-control rounded-1" data-filter="advance"></div><div class="col-12 col-sm-6"><label class="small text-secondary mb-1" for="advEnrollEnd">To</label><input type="date" id="advEnrollEnd" class="form-control rounded-1" data-filter="advance"></div></div></fieldset></div>
-            <div class="col-12 col-md-6"><fieldset class="border rounded-1 px-3 pt-1 pb-2"><legend class="float-none w-auto fs-6 fw-normal px-1 mb-1">Last login dates</legend><div class="row g-2"><div class="col-12 col-sm-6"><label class="small text-secondary mb-1" for="advLoginStart">From</label><input type="date" id="advLoginStart" class="form-control rounded-1" data-filter="advance"></div><div class="col-12 col-sm-6"><label class="small text-secondary mb-1" for="advLoginEnd">To</label><input type="date" id="advLoginEnd" class="form-control rounded-1" data-filter="advance"></div></div></fieldset></div>
+            <div class="col-12 col-lg-6"><label for="advancedSearchQuery" class="form-label fs-6 fw-normal mb-2">Search</label><input id="advancedSearchQuery" class="form-control rounded-1" placeholder="Search by name or email"></div>
+            <div class="col-12 col-lg-6"><label for="advancedSearchTag" class="form-label fs-6 fw-normal mb-2">Tag</label><select id="advancedSearchTag" class="form-select rounded-1"></select></div>
+            <div class="col-12 col-lg-6"><fieldset class="border rounded-1 px-3 pt-1 pb-2"><legend class="float-none w-auto fs-6 fw-normal px-1 mb-1">Enrollment dates</legend><div class="row g-2"><div class="col-12 col-sm-6"><label class="small text-secondary mb-1" for="advEnrollStart">From</label><input type="date" id="advEnrollStart" class="form-control rounded-1" data-filter="advance"></div><div class="col-12 col-sm-6"><label class="small text-secondary mb-1" for="advEnrollEnd">To</label><input type="date" id="advEnrollEnd" class="form-control rounded-1" data-filter="advance"></div></div></fieldset></div>
+            <div class="col-12 col-lg-6"><fieldset class="border rounded-1 px-3 pt-1 pb-2"><legend class="float-none w-auto fs-6 fw-normal px-1 mb-1">Last login dates</legend><div class="row g-2"><div class="col-12 col-sm-6"><label class="small text-secondary mb-1" for="advLoginStart">From</label><input type="date" id="advLoginStart" class="form-control rounded-1" data-filter="advance"></div><div class="col-12 col-sm-6"><label class="small text-secondary mb-1" for="advLoginEnd">To</label><input type="date" id="advLoginEnd" class="form-control rounded-1" data-filter="advance"></div></div></fieldset></div>
             <div class="col-12"><fieldset class="border rounded-1 px-3 pt-1 pb-2"><legend class="float-none w-auto fs-6 fw-normal px-1 mb-1">Readiness score (%)</legend><div class="row g-2"><div class="col-6"><label for="advReadinessMin" class="small text-secondary mb-1">Minimum</label><input id="advReadinessMin" type="number" min="0" max="100" class="form-control rounded-1" placeholder="Minimum"></div><div class="col-6"><label for="advReadinessMax" class="small text-secondary mb-1">Maximum</label><input id="advReadinessMax" type="number" min="0" max="100" class="form-control rounded-1" placeholder="Maximum"></div></div></fieldset></div>
 
-            <div class="col-12 col-md-6"><label for="advSortBySelect" class="form-label fs-6 fw-normal mb-2">Sort by</label><div class="input-group"><select class="form-select rounded-1" id="advSortBySelect">
+            <div class="col-12 col-lg-6"><label for="advSortBySelect" class="form-label fs-6 fw-normal mb-2">Sort by</label><div class="input-group"><select class="form-select rounded-1" id="advSortBySelect">
                   <option value="" selected>Default</option>
                   <option value="name">Name</option>
                   <option value="readiness">Readiness</option>
@@ -1672,12 +1752,12 @@
                   <option value="estimated">Estimated Date</option>
                   <option value="lastLogin">Last Login</option>
                 </select><button type="button" id="sortDirToggleBtn" class="btn btn-outline-secondary" onclick="toggleAdvanceSortDir()" aria-label="Toggle sort direction" title="Toggle sort direction"><i id="sortDirIcon" class="bi bi-sort-down"></i></button></div></div>
-            <div class="col-12 col-md-6"><label for="advTestModeSelect" class="form-label fs-6 fw-normal mb-2">Test mode only</label><select id="advTestModeSelect" class="form-select rounded-1"><option value="all">All learners</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+            <div class="col-12 col-lg-6"><label for="advTestModeSelect" class="form-label fs-6 fw-normal mb-2">Test mode only</label><select id="advTestModeSelect" class="form-select rounded-1"><option value="all">All learners</option><option value="yes">Yes</option><option value="no">No</option></select></div>
 
           </div>
           <p id="advancedSearchError" class="small text-danger mt-3 mb-0" role="alert" hidden></p>
         </div>
-        <div class="modal-footer p-3 gap-2 bg-white">
+        <div class="modal-footer gap-2 bg-white p-3">
           <div class="d-flex align-items-center gap-2 me-auto m-0"><label for="advRecordCountSelect" class="small text-secondary text-nowrap">Show first</label><select class="form-select rounded-1 w-auto" id="advRecordCountSelect">
                 <option value="10">10</option>
                 <option value="25">25</option>
@@ -1687,8 +1767,8 @@
                 <option value="all">All</option>
               </select></div>
           <div class="d-flex align-items-center justify-content-end gap-2 ms-auto my-0 me-0">
-            <button type="button" class="btn btn-outline-primary fs-6 rounded-1 px-3 shadow-none m-0" data-bs-dismiss="modal">Cancel</button>
-            <button type="button" class="btn btn-primary fs-6 rounded-1 px-3 shadow-none m-0" onclick="submitAdvancedSearch()">Search</button>
+            <button type="button" class="btn btn-outline-primary fs-6 rounded-1 shadow-none m-0 px-3" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-primary fs-6 rounded-1 shadow-none m-0 px-3" onclick="submitAdvancedSearch()">Search</button>
           </div>
         </div>
       </div>
@@ -1701,51 +1781,51 @@
     <!-- ========== ROSTER PANEL ========== -->
     <div id="rosterPanel">
 
-      <!-- Roster KPI Cards: mutually exclusive learner status groups -->
+      <!-- Roster KPI Cards: inactivity can overlap target-date status groups -->
       <div class="row g-3 mb-3">
         <div class="col-12 col-sm-6 col-xl-3">
           <div class="gb-kpi-card gb-kpi-card--blue active-card-dark py-2 px-3 d-flex align-items-center justify-content-between gap-2"
             id="kpiCardAll" role="button" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' '){event.preventDefault();this.click();}" onclick="filterByStatusPill('')"
             data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Show all learners">
-            <div class="d-flex align-items-center gap-3 flex-grow-1">
+            <div class="d-flex align-items-center gap-3 flex-grow-1 gb-kpi-content">
               <span class="d-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0" style="width: 44px; height: 44px; background-color: #eff6ff;">
                 <i class="bi bi-people text-primary fs-4"></i>
               </span>
-              <div class="flex-grow-1">
-                <div class="fs-6 fw-medium text-dark text-break">Total learners</div>
-                <div class="gb-kpi-description fw-normal text-secondary text-break mt-1">Enrolled section learners</div>
+              <div class="flex-grow-1 gb-kpi-copy">
+                <div class="fs-6 fw-medium text-dark text-truncate" title="Total learners">Total learners</div>
+                <div class="gb-kpi-description fw-normal text-secondary text-truncate mt-1" title="Enrolled section learners">Enrolled section learners</div>
               </div>
             </div>
             <span class="text-primary gb-kpi-value fw-semibold lh-1 flex-shrink-0" id="kpiCountAll">0</span>
           </div>
         </div>
         <div class="col-12 col-sm-6 col-xl-3">
-          <div class="gb-kpi-card gb-kpi-card--amber py-2 px-3 d-flex align-items-center justify-content-between gap-2" id="kpiCardNotStarted"
-            role="button" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' '){event.preventDefault();this.click();}" onclick="filterByStatusPill('never-started')"
-            data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Learners with no recorded learning activity">
-            <div class="d-flex align-items-center gap-3 flex-grow-1">
+          <div class="gb-kpi-card gb-kpi-card--amber py-2 px-3 d-flex align-items-center justify-content-between gap-2" id="kpiCardNoActivity"
+            role="button" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' '){event.preventDefault();this.click();}" onclick="filterByStatusPill('no-activity')"
+            data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Learners with no recorded activity for 3 or more days">
+            <div class="d-flex align-items-center gap-3 flex-grow-1 gb-kpi-content">
               <span class="d-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0" style="width: 44px; height: 44px; background-color: #fffbeb;">
                 <i class="bi bi-hourglass text-warning-emphasis fs-4"></i>
               </span>
-              <div class="flex-grow-1">
-                <div class="fs-6 fw-medium text-dark text-break">Not started</div>
-                <div class="gb-kpi-description fw-normal text-secondary text-break mt-1">No activity in 3 days</div>
+              <div class="flex-grow-1 gb-kpi-copy">
+                <div class="fs-6 fw-medium text-dark text-truncate" title="No activity">No activity</div>
+                <div class="gb-kpi-description fw-normal text-secondary text-truncate mt-1" title="No activity in 3 days">No activity in 3 days</div>
               </div>
             </div>
-            <span class="text-warning-emphasis gb-kpi-value fw-semibold lh-1 flex-shrink-0" id="kpiCountNotStarted">0</span>
+            <span class="text-warning-emphasis gb-kpi-value fw-semibold lh-1 flex-shrink-0" id="kpiCountNoActivity">0</span>
           </div>
         </div>
         <div class="col-12 col-sm-6 col-xl-3">
           <div class="gb-kpi-card gb-kpi-card--red py-2 px-3 d-flex align-items-center justify-content-between gap-2" id="kpiCardAttention"
             role="button" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' '){event.preventDefault();this.click();}" onclick="filterByStatusPill('attention')"
             data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Started learners whose target date has passed">
-            <div class="d-flex align-items-center gap-3 flex-grow-1">
+            <div class="d-flex align-items-center gap-3 flex-grow-1 gb-kpi-content">
               <span class="d-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0" style="width: 44px; height: 44px; background-color: #fff1f2;">
                 <i class="bi bi-exclamation-triangle text-danger fs-4"></i>
               </span>
-              <div class="flex-grow-1">
-                <div class="fs-6 fw-medium text-dark text-break">Need attention</div>
-                <div class="gb-kpi-description fw-normal text-secondary text-break mt-1">Target date overdue</div>
+              <div class="flex-grow-1 gb-kpi-copy">
+                <div class="fs-6 fw-medium text-dark text-truncate" title="Need attention">Need attention</div>
+                <div class="gb-kpi-description fw-normal text-secondary text-truncate mt-1" title="Target date overdue">Target date overdue</div>
               </div>
             </div>
             <span class="text-danger gb-kpi-value fw-semibold lh-1 flex-shrink-0" id="kpiCountAttention">0</span>
@@ -1755,13 +1835,13 @@
           <div class="gb-kpi-card gb-kpi-card--green py-2 px-3 d-flex align-items-center justify-content-between gap-2" id="kpiCardOnTrack"
             role="button" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' '){event.preventDefault();this.click();}" onclick="filterByStatusPill('on-track')"
             data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Started learners whose target date is today or later">
-            <div class="d-flex align-items-center gap-3 flex-grow-1">
+            <div class="d-flex align-items-center gap-3 flex-grow-1 gb-kpi-content">
               <span class="d-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0" style="width: 44px; height: 44px; background-color: #effaf3;">
                 <i class="bi bi-check-circle text-success fs-4"></i>
               </span>
-              <div class="flex-grow-1">
-                <div class="fs-6 fw-medium text-dark text-break">Learners on track</div>
-                <div class="gb-kpi-description fw-normal text-secondary text-break mt-1">Within target date</div>
+              <div class="flex-grow-1 gb-kpi-copy">
+                <div class="fs-6 fw-medium text-dark text-truncate" title="Learners on track">Learners on track</div>
+                <div class="gb-kpi-description fw-normal text-secondary text-truncate mt-1" title="Within target date">Within target date</div>
               </div>
             </div>
             <span class="text-success gb-kpi-value fw-semibold lh-1 flex-shrink-0" id="kpiCountOnTrack">0</span>
@@ -1923,12 +2003,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">1</span>
+                    <span class="text-secondary row-number fw-normal">1</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">JZ</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">JZ</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="jackie.zhang@example.com">
                         Jackie Zhang
                       </a>
@@ -2033,12 +2113,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">2</span>
+                    <span class="text-secondary row-number fw-normal">2</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">MS</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">MS</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="maria.schneider@example.com">
                         Maria Schneider
                       </a>
@@ -2146,12 +2226,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">3</span>
+                    <span class="text-secondary row-number fw-normal">3</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">TP</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">TP</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="tim.paul@example.com">
                         Tim Paul
                       </a>
@@ -2257,12 +2337,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">4</span>
+                    <span class="text-secondary row-number fw-normal">4</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">PC</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">PC</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="prashant.c@example.com">
                         Prashant Chaudhary
                       </a>
@@ -2370,12 +2450,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">5</span>
+                    <span class="text-secondary row-number fw-normal">5</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">SJ</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">SJ</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="sarah.j@example.com">
                         Sarah Jenkins
                       </a>
@@ -2483,12 +2563,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">6</span>
+                    <span class="text-secondary row-number fw-normal">6</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">DK</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">DK</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="david.kim@example.com">
                         David Kim
                       </a>
@@ -2595,12 +2675,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">7</span>
+                    <span class="text-secondary row-number fw-normal">7</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">EW</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">EW</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="emily.watson@example.com">
                         Emily Watson
                       </a>
@@ -2706,12 +2786,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">8</span>
+                    <span class="text-secondary row-number fw-normal">8</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">MV</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">MV</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="marcus.v@example.com">
                         Marcus Vance
                       </a>
@@ -2818,12 +2898,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">9</span>
+                    <span class="text-secondary row-number fw-normal">9</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">AP</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">AP</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="aisha.patel@example.com">
                         Aisha Patel
                       </a>
@@ -2929,12 +3009,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">10</span>
+                    <span class="text-secondary row-number fw-normal">10</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">CM</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">CM</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="carlos.m@example.com">
                         Carlos Mendez
                       </a>
@@ -3039,12 +3119,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">11</span>
+                    <span class="text-secondary row-number fw-normal">11</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">CD</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">CD</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="chloe.dubois@example.com">
                         Chloe Dubois
                       </a>
@@ -3151,12 +3231,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">12</span>
+                    <span class="text-secondary row-number fw-normal">12</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">BT</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">BT</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="brandon.t@example.com">
                         Brandon Taylor
                       </a>
@@ -3263,12 +3343,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">13</span>
+                    <span class="text-secondary row-number fw-normal">13</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">OB</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">OB</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="olivia.b@example.com">
                         Olivia Brooks
                       </a>
@@ -3373,12 +3453,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">14</span>
+                    <span class="text-secondary row-number fw-normal">14</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">NR</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">NR</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="nathan.r@example.com">
                         Nathan Rivera
                       </a>
@@ -3483,12 +3563,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">15</span>
+                    <span class="text-secondary row-number fw-normal">15</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">SC</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">SC</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="sophia.chen@example.com">
                         Sophia Chen
                       </a>
@@ -3595,12 +3675,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">16</span>
+                    <span class="text-secondary row-number fw-normal">16</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">LO</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">LO</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="liam.oc@example.com">
                         Liam O'Connor
                       </a>
@@ -3705,12 +3785,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">17</span>
+                    <span class="text-secondary row-number fw-normal">17</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">ML</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">ML</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="maya.lin@example.com">
                         Maya Lin
                       </a>
@@ -3817,12 +3897,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">18</span>
+                    <span class="text-secondary row-number fw-normal">18</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">AH</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">AH</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="alex.hayes@example.com">
                         Alexander Hayes
                       </a>
@@ -3928,12 +4008,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">19</span>
+                    <span class="text-secondary row-number fw-normal">19</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">FA</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">FA</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="fatima.m@example.com">
                         Fatima Al-Mansoor
                       </a>
@@ -4039,12 +4119,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">20</span>
+                    <span class="text-secondary row-number fw-normal">20</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">EM</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">EM</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="ethan.m@example.com">
                         Ethan Morales
                       </a>
@@ -4151,12 +4231,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">21</span>
+                    <span class="text-secondary row-number fw-normal">21</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">GK</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">GK</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="grace.kelly@example.com">
                         Grace Kelly
                       </a>
@@ -4262,12 +4342,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">22</span>
+                    <span class="text-secondary row-number fw-normal">22</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">LS</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">LS</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="lucas.silva@example.com">
                         Lucas Silva
                       </a>
@@ -4372,12 +4452,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">23</span>
+                    <span class="text-secondary row-number fw-normal">23</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">HS</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">HS</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="hannah.scott@example.com">
                         Hannah Scott
                       </a>
@@ -4483,12 +4563,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">24</span>
+                    <span class="text-secondary row-number fw-normal">24</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">DV</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">DV</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="daniel.v@example.com">
                         Daniel Verma
                       </a>
@@ -4595,12 +4675,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">25</span>
+                    <span class="text-secondary row-number fw-normal">25</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">ZK</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">ZK</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="zoe.kravitz@example.com">
                         Zoe Kravitz
                       </a>
@@ -4705,12 +4785,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">26</span>
+                    <span class="text-secondary row-number fw-normal">26</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">KZ</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">KZ</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="kevin.zhao@example.com">
                         Kevin Zhao
                       </a>
@@ -4817,12 +4897,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">27</span>
+                    <span class="text-secondary row-number fw-normal">27</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">RA</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">RA</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="rachel.a@example.com">
                         Rachel Adams
                       </a>
@@ -4929,12 +5009,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">28</span>
+                    <span class="text-secondary row-number fw-normal">28</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">ST</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">ST</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="sam.thorne@example.com">
                         Samuel Thorne
                       </a>
@@ -5040,12 +5120,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">29</span>
+                    <span class="text-secondary row-number fw-normal">29</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">IR</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">IR</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="isabella.r@example.com">
                         Isabella Rossi
                       </a>
@@ -5150,12 +5230,12 @@
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
                   <div class="d-flex align-items-center gap-2 text-nowrap">
                     <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal" style="font-size: 16px;">30</span>
+                    <span class="text-secondary row-number fw-normal">30</span>
                     <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">JM</span>
+                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">JM</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="jason.miller@example.com">
                         Jason Miller
                       </a>
@@ -14506,13 +14586,13 @@
         <div class="col-12 col-sm-6 col-lg-3">
           <div class="gb-kpi-card gb-kpi-card--blue active-card py-2 px-3 d-flex align-items-center justify-content-between gap-2" id="gbKpiCardAll"
             role="button" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' '){event.preventDefault();this.click();}" onclick="filterGradebookStatus('')" title="Click to view all graded learners">
-            <div class="d-flex align-items-center gap-3 flex-grow-1">
+            <div class="d-flex align-items-center gap-3 flex-grow-1 gb-kpi-content">
               <span class="d-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0" style="width: 44px; height: 44px; background-color: #eff6ff;">
                 <i class="bi bi-mortarboard text-primary fs-4"></i>
               </span>
-              <div class="flex-grow-1">
-                <div class="text-dark text-break fw-medium class-average-label fs-6">Class average</div>
-                <div class="gb-kpi-description fw-normal text-secondary text-break mt-1">Score summary</div>
+              <div class="flex-grow-1 gb-kpi-copy">
+                <div class="text-dark text-truncate fw-medium class-average-label fs-6" title="Class average">Class average</div>
+                <div class="gb-kpi-description fw-normal text-secondary text-truncate mt-1" title="Score summary">Score summary</div>
               </div>
             </div>
             <span class="text-primary gb-kpi-value fw-semibold lh-1 flex-shrink-0" id="gbKpiClassAvg">146</span>
@@ -14524,13 +14604,13 @@
           <div class="gb-kpi-card gb-kpi-card--red py-2 px-3 d-flex align-items-center justify-content-between gap-2" id="gbKpiCardAttention"
             role="button" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' '){event.preventDefault();this.click();}" onclick="filterGradebookStatus('attention')"
             title="Click to filter by learners needing academic attention">
-            <div class="d-flex align-items-center gap-3 flex-grow-1">
+            <div class="d-flex align-items-center gap-3 flex-grow-1 gb-kpi-content">
               <span class="d-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0" style="width: 44px; height: 44px; background-color: #fff1f2;">
                 <i class="bi bi-exclamation-triangle text-danger fs-4"></i>
               </span>
-              <div class="flex-grow-1">
-                <div class="fs-6 fw-medium text-dark text-break">Need attention</div>
-                <div class="gb-kpi-description fw-normal text-secondary text-break mt-1">Low readiness</div>
+              <div class="flex-grow-1 gb-kpi-copy">
+                <div class="fs-6 fw-medium text-dark text-truncate" title="Need attention">Need attention</div>
+                <div class="gb-kpi-description fw-normal text-secondary text-truncate mt-1" title="Low readiness">Low readiness</div>
               </div>
             </div>
             <span class="text-danger gb-kpi-value fw-semibold lh-1 flex-shrink-0" id="gbKpiAttentionCount">7</span>
@@ -14542,13 +14622,13 @@
           <div class="gb-kpi-card gb-kpi-card--amber py-2 px-3 d-flex align-items-center justify-content-between gap-2" id="gbKpiCardPendingSync"
             role="button" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' '){event.preventDefault();this.click();}" onclick="filterGradebookStatus('pending-sync')"
             title="Click to filter learners with grades pending LMS sync">
-            <div class="d-flex align-items-center gap-3 flex-grow-1">
+            <div class="d-flex align-items-center gap-3 flex-grow-1 gb-kpi-content">
               <span class="d-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0" style="width: 44px; height: 44px; background-color: #fffbeb;">
                 <i class="bi bi-arrow-repeat text-warning-emphasis fs-4"></i>
               </span>
-              <div class="flex-grow-1">
-                <div class="fs-6 fw-medium text-dark text-break">Pending LMS sync</div>
-                <div class="gb-kpi-description fw-normal text-secondary text-break mt-1">Grades not synced</div>
+              <div class="flex-grow-1 gb-kpi-copy">
+                <div class="fs-6 fw-medium text-dark text-truncate" title="Pending LMS sync">Pending LMS sync</div>
+                <div class="gb-kpi-description fw-normal text-secondary text-truncate mt-1" title="Grades not synced">Grades not synced</div>
               </div>
             </div>
             <span class="text-warning-emphasis gb-kpi-value fw-semibold lh-1 flex-shrink-0" id="gbKpiPendingSyncCount">17</span>
@@ -14560,13 +14640,13 @@
           <div class="gb-kpi-card gb-kpi-card--slate py-2 px-3 d-flex align-items-center justify-content-between gap-2" id="gbKpiCardNoSync"
             role="button" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' '){event.preventDefault();this.click();}" onclick="filterGradebookStatus('no-sync')"
             title="Click to view items excluded from LMS passback">
-            <div class="d-flex align-items-center gap-3 flex-grow-1">
+            <div class="d-flex align-items-center gap-3 flex-grow-1 gb-kpi-content">
               <span class="d-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0" style="width: 44px; height: 44px; background-color: #f1f5f9;">
                 <i class="bi bi-slash-lg text-secondary fs-4"></i>
               </span>
-              <div class="flex-grow-1">
-                <div class="fs-6 fw-medium text-dark text-break">Exclude from LMS</div>
-                <div class="gb-kpi-description fw-normal text-secondary text-break mt-1">Activities excluded</div>
+              <div class="flex-grow-1 gb-kpi-copy">
+                <div class="fs-6 fw-medium text-dark text-truncate" title="Exclude from LMS">Exclude from LMS</div>
+                <div class="gb-kpi-description fw-normal text-secondary text-truncate mt-1" title="Activities excluded">Activities excluded</div>
               </div>
             </div>
             <span class="text-secondary gb-kpi-value fw-semibold lh-1 flex-shrink-0" id="gbKpiNoSyncCount">6</span>
@@ -14886,15 +14966,15 @@
   </div>
 
   <!-- Course section list -->
-  <div class="modal fade" id="sectionListModal" tabindex="-1" aria-labelledby="sectionListModalTitle"
+  <div class="modal fade roster-modal" id="sectionListModal" tabindex="-1" aria-labelledby="sectionListModalTitle"
     aria-hidden="true">
-    <div class="modal-dialog modal-sm modal-dialog-centered">
+    <div class="modal-dialog modal-sm modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content shadow border-0 rounded-1">
-        <div class="modal-header border-bottom py-3 px-3">
+        <div class="modal-header border-bottom p-3 bg-white">
           <h5 class="modal-title text-dark fs-5 fw-semibold" id="sectionListModalTitle">View Section List</h5>
-          <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+          <button type="button" class="btn-close shadow-none ms-auto me-0 my-0 p-0 flex-shrink-0" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="list-group list-group-flush" id="sectionListModalItems">
+        <div class="modal-body p-0 list-group list-group-flush" id="sectionListModalItems">
           <button type="button"
             class="list-group-item list-group-item-action border-0 px-3 py-3 d-flex justify-content-between align-items-center"
             data-section-name="Section A (Morning)" onclick="selectSectionFromList('Section A (Morning)', 3)">
@@ -14922,44 +15002,44 @@
   </div>
 
   <!-- 7A. STUDY PLANNER MODAL -->
-  <div class="modal fade" id="studyPlannerModal" tabindex="-1" aria-labelledby="studyPlannerTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+  <div class="modal fade roster-modal" id="studyPlannerModal" tabindex="-1" aria-labelledby="studyPlannerTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content shadow border-0 rounded-1">
-        <div class="modal-header border-bottom py-3 px-4 bg-light rounded-top-1">
+        <div class="modal-header border-bottom rounded-top-1 p-3 bg-white">
           <h5 class="modal-title mb-0 text-dark fs-5 fw-semibold" id="studyPlannerTitle">Study Planner</h5>
-          <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+          <button type="button" class="btn-close shadow-none ms-auto me-0 my-0 p-0 flex-shrink-0" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body p-4 text-center text-secondary" id="studyPlannerBody">
+        <div class="modal-body text-center text-secondary p-3 bg-white" id="studyPlannerBody">
           <p class="mb-0 fs-6">Modal as per the actual study planner</p>
         </div>
-        <div class="modal-footer border-top py-2 px-4 bg-light rounded-bottom-1 d-flex justify-content-end">
-          <button type="button" class="btn btn-sm btn-secondary fs-6" data-bs-dismiss="modal">Close</button>
+        <div class="modal-footer border-top rounded-bottom-1 d-flex justify-content-end p-3 bg-white gap-2">
+          <button type="button" class="btn fs-6 btn-outline-primary px-3 m-0 rounded-1" data-bs-dismiss="modal">Close</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- 7. Metric Drilldown Modal (100% Bootstrap 5.3 Modal) -->
-  <div class="modal fade" id="metricModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+  <div class="modal fade roster-modal" id="metricModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content shadow border-0 rounded-1">
-        <div class="modal-header border-bottom py-3 px-4 bg-light rounded-top-1">
+        <div class="modal-header border-bottom rounded-top-1 p-3 bg-white">
           <div>
             <h5 class="modal-title mb-0 fs-5 fw-semibold" id="metricModalTitle">Metric Detail</h5>
             <div class="text-secondary small">Diagnostic breakdown and progress metrics</div>
           </div>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <button type="button" class="btn-close shadow-none align-self-start ms-auto me-0 mb-0 mt-1 p-0 flex-shrink-0" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body p-4">
-          <p class="text-secondary small mb-2">Learner: <strong id="metricModalStudent" class="text-dark">--</strong>
+        <div class="modal-body p-3 bg-white">
+          <p class="text-secondary small mb-2">Learner: <span id="metricModalStudent" class="text-dark fw-normal">--</span>
           </p>
           <div class="alert alert-primary py-2 px-3 small border mb-3" id="metricModalDescription">--</div>
           <p class="small text-secondary mb-0">
             Detailed breakdown and diagnostic timeline for this specific learner metric.
           </p>
         </div>
-        <div class="modal-footer border-top py-2 px-4 bg-light rounded-bottom-1">
-          <button type="button" class="btn btn-sm btn-secondary fs-6" data-bs-dismiss="modal">Close</button>
+        <div class="modal-footer border-top rounded-bottom-1 p-3 bg-white gap-2">
+          <button type="button" class="btn fs-6 btn-outline-primary px-3 m-0 rounded-1" data-bs-dismiss="modal">Close</button>
         </div>
       </div>
     </div>
@@ -15178,18 +15258,18 @@
   </div>
 
   <!-- 8. Add Attribute Modal (100% Bootstrap 5.3 Modal) -->
-  <div class="modal fade" id="addAttributeModal" tabindex="-1" aria-labelledby="addAttributeModalLabel"
+  <div class="modal fade roster-modal" id="addAttributeModal" tabindex="-1" aria-labelledby="addAttributeModalLabel"
     aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content shadow border-0 rounded-1">
-        <div class="modal-header border-bottom p-3 bg-white rounded-top-1">
+        <div class="modal-header border-bottom bg-white rounded-top-1 p-3">
           <div class="flex-grow-1 me-3" style="min-width: 0;">
             <h5 class="modal-title text-dark mb-0 lh-sm fs-5 fw-semibold" id="addAttributeModalLabel">Add Attribute</h5>
             <p class="small text-secondary mt-1 mb-0 text-break lh-sm">Learner: <span id="addAttributeStudentName">--</span></p>
           </div>
           <button type="button" class="btn-close shadow-none align-self-start mx-0 mb-0 mt-1 flex-shrink-0" style="padding: 0;" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body p-3">
+        <div class="modal-body p-3 bg-white">
           <label for="attrModalSelect" class="form-label fs-6 fw-normal text-dark mb-2">Attribute</label>
           <select class="form-select rounded-1" id="attrModalSelect">
             <option value="" selected disabled>Select an option</option>
@@ -15202,9 +15282,9 @@
             <option value="Fast Track">Fast Track</option>
           </select>
         </div>
-        <div class="modal-footer border-top p-3 gap-2 bg-white rounded-bottom-1">
-          <button type="button" class="btn btn-outline-primary rounded-1 px-3 shadow-none m-0 fs-6" data-bs-dismiss="modal">Cancel</button>
-          <button type="button" class="btn btn-primary rounded-1 px-3 shadow-none m-0 fs-6" onclick="saveAttributesForLearner()"
+        <div class="modal-footer border-top gap-2 bg-white rounded-bottom-1 p-3">
+          <button type="button" class="btn btn-outline-primary rounded-1 shadow-none m-0 fs-6 px-3" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary rounded-1 shadow-none m-0 fs-6 px-3" onclick="saveAttributesForLearner()"
             data-bs-dismiss="modal">Save</button>
         </div>
       </div>
@@ -15212,17 +15292,17 @@
   </div>
 
   <!-- 9. Change Section Modal -->
-  <div class="modal fade" id="changeSectionModal" tabindex="-1" aria-labelledby="changeSectionModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+  <div class="modal fade roster-modal" id="changeSectionModal" tabindex="-1" aria-labelledby="changeSectionModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content shadow border-0 rounded-1">
-        <div class="modal-header border-bottom p-3 bg-white rounded-top-1">
+        <div class="modal-header border-bottom bg-white rounded-top-1 p-3">
           <div class="flex-grow-1 me-3" style="min-width: 0;">
             <h5 class="modal-title text-dark mb-0 lh-sm fs-5 fw-semibold" id="changeSectionModalLabel">Change Section</h5>
             <p class="small text-secondary mt-1 mb-0 text-break lh-sm">Learner: <span id="changeSectionStudentName">--</span></p>
           </div>
           <button type="button" class="btn-close shadow-none align-self-start mx-0 mb-0 mt-1 flex-shrink-0" style="padding: 0;" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body p-3">
+        <div class="modal-body p-3 bg-white">
           <div>
             <label for="targetSectionSelect" class="form-label fs-6 fw-normal text-dark mb-2">Move learner to section</label>
             <select class="form-select rounded-1" id="targetSectionSelect">
@@ -15232,9 +15312,9 @@
             </select>
           </div>
         </div>
-        <div class="modal-footer border-top p-3 gap-2 bg-white rounded-bottom-1">
-          <button type="button" class="btn btn-outline-primary rounded-1 px-3 shadow-none m-0 fs-6" data-bs-dismiss="modal">Cancel</button>
-          <button type="button" class="btn btn-primary rounded-1 px-3 shadow-none m-0 fs-6" onclick="confirmChangeSection()"
+        <div class="modal-footer border-top gap-2 bg-white rounded-bottom-1 p-3">
+          <button type="button" class="btn btn-outline-primary rounded-1 shadow-none m-0 fs-6 px-3" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary rounded-1 shadow-none m-0 fs-6 px-3" onclick="confirmChangeSection()"
             data-bs-dismiss="modal">Update Section</button>
         </div>
       </div>
@@ -15242,17 +15322,17 @@
   </div>
 
   <!-- 10. Change Password Modal -->
-  <div class="modal fade" id="changePasswordModal" tabindex="-1" aria-labelledby="changePasswordModalLabel" aria-hidden="true">
+  <div class="modal fade roster-modal" id="changePasswordModal" tabindex="-1" aria-labelledby="changePasswordModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content shadow border-0 rounded-1">
-        <div class="modal-header border-bottom p-3 bg-white rounded-top-1">
+        <div class="modal-header border-bottom bg-white rounded-top-1 p-3">
           <div class="flex-grow-1 me-3">
             <h5 class="modal-title text-dark mb-0 lh-sm fs-5 fw-semibold" id="changePasswordModalLabel">Edit Learner Profile</h5>
             <p class="small text-secondary mt-1 mb-0 text-break lh-sm">Learner: <span id="changePasswordStudentName">--</span></p>
           </div>
           <button type="button" class="btn-close shadow-none align-self-start mx-0 mb-0 mt-1 flex-shrink-0 p-0" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body p-3">
+        <div class="modal-body p-3 bg-white">
           <ul class="nav nav-underline flex-nowrap border-bottom mb-3 gap-2" id="accountSettingsTabs" role="tablist" aria-label="Learner account settings">
             <li class="nav-item" role="presentation"><button class="nav-link px-3 py-2 text-secondary" id="account-info-tab" data-bs-toggle="pill" data-bs-target="#account-info-pane" type="button" role="tab" aria-controls="account-info-pane" aria-selected="false" onclick="setAccountAction('info')">Personal Info</button></li>
             <li class="nav-item" role="presentation"><button class="nav-link px-3 py-2 active text-primary fw-semibold" id="account-password-tab" data-bs-toggle="pill" data-bs-target="#account-password-pane" type="button" role="tab" aria-controls="account-password-pane" aria-selected="true" onclick="setAccountAction('password')">Change Password</button></li>
@@ -15261,7 +15341,7 @@
             <div class="tab-pane fade" id="account-info-pane" role="tabpanel" aria-labelledby="account-info-tab" tabindex="0"><form class="pb-3" id="accountInfoForm" onsubmit="event.preventDefault(); submitAccountAction();"><div class="d-flex align-items-center gap-3 border-bottom pb-3 mb-4">
               <span class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center fs-5 fw-medium flex-shrink-0" id="accountProfileInitials" style="width: 48px; height: 48px;" aria-hidden="true">--</span>
               <div class="overflow-hidden"><div class="fs-6 fw-semibold text-break" id="accountProfileName"></div><div class="small text-secondary text-break" id="accountProfileEmail"></div></div>
-            </div><section class="mb-4" aria-label="Basic information"><h6 class="small fw-semibold text-secondary mb-2">Basic information</h6><div class="row g-3"><div class="col-12 col-md-4"><label for="accountFirstName" class="form-label mb-2">First name <span class="text-danger" aria-hidden="true">*</span></label><input required type="text" class="form-control rounded-1" id="accountFirstName"></div><div class="col-12 col-md-4"><label for="accountLastName" class="form-label mb-2">Last name <span class="text-danger" aria-hidden="true">*</span></label><input required type="text" class="form-control rounded-1" id="accountLastName"></div><div class="col-12 col-md-4"><label for="accountEmail" class="form-label mb-2">Email <span class="text-danger" aria-hidden="true">*</span></label><input required type="email" class="form-control rounded-1" id="accountEmail"></div></div></section><section class="mb-4" aria-label="Preferences"><h6 class="small fw-semibold text-secondary mb-2">Preferences</h6><div class="row g-3"><div class="col-12 col-md-4"><label for="accountOrganization" class="form-label mb-2">Organization</label><input type="text" class="form-control rounded-1" id="accountOrganization"></div><div class="col-12 col-md-4"><label for="accountTimezone" class="form-label mb-2">Time zone</label><select id="accountTimezone" class="form-select rounded-1"><option value="">Select a time zone</option></select></div><div class="col-12 col-md-4"><label for="accountBirthDate" class="form-label mb-2">Date of birth</label><input type="date" class="form-control rounded-1" id="accountBirthDate"></div></div></section><section class="mb-4" aria-label="Address"><h6 class="small fw-semibold text-secondary mb-2">Address</h6><div class="row g-3"><div class="col-12"><label for="accountStreet" class="form-label mb-2">Street</label><input type="text" class="form-control rounded-1" id="accountStreet"></div><div class="col-12 col-md-4"><label for="accountCity" class="form-label mb-2">City</label><input type="text" class="form-control rounded-1" id="accountCity"></div><div class="col-12 col-md-4"><label for="accountState" class="form-label mb-2">State</label><input type="text" class="form-control rounded-1" id="accountState"></div><div class="col-12 col-md-4"><label for="accountPostalCode" class="form-label mb-2">Postal code</label><input type="text" class="form-control rounded-1" id="accountPostalCode"></div><div class="col-12 col-md-4"><label for="accountCountry" class="form-label mb-2">Country</label><select id="accountCountry" class="form-select rounded-1"><option value="">Select a country</option></select></div></div></section><section class="mb-0" aria-label="Contact and status"><h6 class="small fw-semibold text-secondary mb-2">Contact and status</h6><div class="row g-3"><div class="col-12 col-md-4"><label for="accountPhone" class="form-label mb-2">Phone</label><input type="tel" class="form-control rounded-1" id="accountPhone"></div><div class="col-12 col-md-4"><label for="accountStatus" class="form-label mb-2">User status</label><select id="accountStatus" class="form-select rounded-1"><option value="">Select a status</option><option>Active</option><option>Inactive</option></select></div></div></section></form></div>
+            </div><section class="mb-4" aria-label="Basic information"><h6 class="small fw-semibold text-secondary mb-2">Basic information</h6><div class="row g-3"><div class="col-12 col-sm-6 col-lg-4"><label for="accountFirstName" class="form-label mb-2">First name <span class="text-danger" aria-hidden="true">*</span></label><input required type="text" class="form-control rounded-1" id="accountFirstName"></div><div class="col-12 col-sm-6 col-lg-4"><label for="accountLastName" class="form-label mb-2">Last name <span class="text-danger" aria-hidden="true">*</span></label><input required type="text" class="form-control rounded-1" id="accountLastName"></div><div class="col-12 col-sm-6 col-lg-4"><label for="accountEmail" class="form-label mb-2">Email <span class="text-danger" aria-hidden="true">*</span></label><input required type="email" class="form-control rounded-1" id="accountEmail"></div></div></section><section class="mb-4" aria-label="Preferences"><h6 class="small fw-semibold text-secondary mb-2">Preferences</h6><div class="row g-3"><div class="col-12 col-sm-6 col-lg-4"><label for="accountOrganization" class="form-label mb-2">Organization</label><input type="text" class="form-control rounded-1" id="accountOrganization"></div><div class="col-12 col-sm-6 col-lg-4"><label for="accountTimezone" class="form-label mb-2">Time zone</label><select id="accountTimezone" class="form-select rounded-1"><option value="">Select a time zone</option></select></div><div class="col-12 col-sm-6 col-lg-4"><label for="accountBirthDate" class="form-label mb-2">Date of birth</label><input type="date" class="form-control rounded-1" id="accountBirthDate"></div></div></section><section class="mb-4" aria-label="Address"><h6 class="small fw-semibold text-secondary mb-2">Address</h6><div class="row g-3"><div class="col-12"><label for="accountStreet" class="form-label mb-2">Street</label><input type="text" class="form-control rounded-1" id="accountStreet"></div><div class="col-12 col-sm-6 col-lg-4"><label for="accountCity" class="form-label mb-2">City</label><input type="text" class="form-control rounded-1" id="accountCity"></div><div class="col-12 col-sm-6 col-lg-4"><label for="accountState" class="form-label mb-2">State</label><input type="text" class="form-control rounded-1" id="accountState"></div><div class="col-12 col-sm-6 col-lg-4"><label for="accountPostalCode" class="form-label mb-2">Postal code</label><input type="text" class="form-control rounded-1" id="accountPostalCode"></div><div class="col-12 col-sm-6 col-lg-4"><label for="accountCountry" class="form-label mb-2">Country</label><select id="accountCountry" class="form-select rounded-1"><option value="">Select a country</option></select></div></div></section><section class="mb-0" aria-label="Contact and status"><h6 class="small fw-semibold text-secondary mb-2">Contact and status</h6><div class="row g-3"><div class="col-12 col-sm-6 col-lg-4"><label for="accountPhone" class="form-label mb-2">Phone</label><input type="tel" class="form-control rounded-1" id="accountPhone"></div><div class="col-12 col-sm-6 col-lg-4"><label for="accountStatus" class="form-label mb-2">User status</label><select id="accountStatus" class="form-select rounded-1"><option value="">Select a status</option><option>Active</option><option>Inactive</option></select></div></div></section></form></div>
             <div class="tab-pane fade show active" id="account-password-pane" role="tabpanel" aria-labelledby="account-password-tab" tabindex="0"><section class="border-bottom pb-4" aria-labelledby="accountManualPasswordHeading"><h6 class="small fw-semibold text-secondary mb-2" id="accountManualPasswordHeading">Change password</h6><form id="accountPasswordForm" class="row g-3" onsubmit="event.preventDefault(); submitAccountAction();"><div class="col-12 col-md-6"><label for="tempPasswordInput" class="form-label mb-2">New password <span class="text-danger" aria-hidden="true">*</span></label><div class="input-group border border-secondary rounded-1 flex-nowrap"><input type="password" id="tempPasswordInput" placeholder="New Password" class="form-control border-0 rounded-start-1" autocomplete="new-password" required><button type="button" class="btn btn-link text-dark text-decoration-none border-0 rounded-end-1" onclick="toggleAccountPassword('tempPasswordInput', this)" aria-label="Show new password" aria-pressed="false"><i class="bi bi-eye-slash" aria-hidden="true"></i></button></div></div><div class="col-12 col-md-6"><label for="confirmTempPasswordInput" class="form-label mb-2">Confirm new password <span class="text-danger" aria-hidden="true">*</span></label><div class="input-group border border-secondary rounded-1 flex-nowrap"><input type="password" id="confirmTempPasswordInput" placeholder="Re-type New Password" class="form-control border-0 rounded-start-1" autocomplete="new-password" required><button type="button" class="btn btn-link text-dark text-decoration-none border-0 rounded-end-1" onclick="toggleAccountPassword('confirmTempPasswordInput', this)" aria-label="Show confirm new password" aria-pressed="false"><i class="bi bi-eye-slash" aria-hidden="true"></i></button></div></div></form></section><section class="pt-4" aria-labelledby="accountResetHeading"><h6 class="small fw-semibold text-secondary mb-2" id="accountResetHeading">Send reset link</h6>              <label for="accountResetLink" class="form-label mb-2">Reset link</label>
               <div class="row g-2 align-items-start mb-2"><div class="col-12 col-sm"><div class="input-group"><input id="accountResetLink" class="form-control" readonly><button type="button" id="accountCopyLink" class="btn btn-outline-secondary" onclick="copyAccountResetLink()" aria-label="Copy reset link"><i class="bi bi-copy" aria-hidden="true"></i></button></div></div><div class="col-12 col-sm-auto"><button type="button" class="btn btn-outline-primary fs-6 rounded-1 w-100" onclick="sendAccountResetLink()">Send Link</button></div></div>
               <p class="small text-secondary mb-0 text-break" id="accountResetRecipient"></p></section></div>
@@ -15269,26 +15349,26 @@
           </div>
           <p class="small mt-3 mb-0 text-secondary" id="accountFeedback" role="status" hidden></p>
         </div>
-        <div class="modal-footer border-top p-3 gap-2 bg-white rounded-bottom-1">
-          <button type="button" class="btn btn-outline-primary rounded-1 px-3 shadow-none m-0 fs-6" data-bs-dismiss="modal">Cancel</button>
-          <button type="button" id="accountPrimaryAction" class="btn btn-primary rounded-1 px-3 shadow-none m-0 fs-6" onclick="submitAccountAction()">Update Password</button>
+        <div class="modal-footer border-top gap-2 bg-white rounded-bottom-1 p-3">
+          <button type="button" class="btn btn-outline-primary rounded-1 shadow-none m-0 fs-6 px-3" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" id="accountPrimaryAction" class="btn btn-primary rounded-1 shadow-none m-0 fs-6 px-3" onclick="submitAccountAction()">Update Password</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Reset Course: scope selection and review -->
-  <div class="modal fade" id="resetCourseModal" tabindex="-1" aria-labelledby="resetCourseModalLabel" aria-hidden="true">
+  <div class="modal fade roster-modal" id="resetCourseModal" tabindex="-1" aria-labelledby="resetCourseModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content shadow border-0 rounded-1">
-        <div class="modal-header p-3 bg-white">
+        <div class="modal-header bg-white p-3">
           <div class="flex-grow-1 me-3">
             <h5 class="modal-title lh-sm mb-0 fs-5 fw-semibold" id="resetCourseModalLabel">Reset Course</h5>
             <p class="small text-secondary mt-1 mb-0 lh-sm text-break">Learner: <span id="resetCourseLearner">--</span></p>
           </div>
           <button type="button" class="btn-close align-self-start mx-0 mb-0 mt-1 p-0 flex-shrink-0" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body p-3">
+        <div class="modal-body p-3 bg-white">
           <div id="resetCourseSelection">
             <label for="resetCourseEmail" class="form-label">Learner email addresses</label>
             <textarea id="resetCourseEmail" class="form-control rounded-1" rows="2" placeholder="Enter learner email addresses" aria-describedby="resetCourseEmailHelp" required oninput="refreshResetCourseRecipients()"></textarea>
@@ -15301,7 +15381,7 @@
             <div id="resetCourseGroups" class="mt-3 d-none"></div>
           </div>
           <div id="resetCourseReview" class="d-none">
-            <h6 class="fw-semibold">Review reset</h6>
+            <h6 class="small fw-semibold text-secondary mb-2">Review reset</h6>
             <p class="small text-secondary ui-helper-text">Review the scope before resetting this learner’s progress.</p>
             <p class="small text-break" id="resetCourseRecipientSummary"></p>
             <ul class="list-group mb-3" id="resetCourseSummary"></ul>
@@ -15310,75 +15390,75 @@
           </div>
           <p id="resetCourseFeedback" class="small text-secondary mt-3 mb-0" role="status" hidden></p>
         </div>
-        <div class="modal-footer p-3 gap-2 bg-white">
+        <div class="modal-footer gap-2 bg-white p-3">
           <div class="form-check me-auto my-0" id="resetCourseNotifyWrap">
             <input class="form-check-input" type="checkbox" id="resetCourseNotify">
             <label class="form-check-label small" for="resetCourseNotify">Send email to learner</label>
           </div>
-          <button type="button" id="resetCourseBack" class="btn btn-outline-secondary rounded-1 m-0 d-none fs-6" onclick="showResetCourseSelection()">Back</button>
-          <button type="button" class="btn btn-outline-primary rounded-1 m-0 fs-6" data-bs-dismiss="modal">Cancel</button>
-          <button type="button" id="resetCourseNext" class="btn btn-primary rounded-1 m-0 fs-6" onclick="reviewResetCourse()">Next</button>
-          <button type="button" id="resetCourseConfirm" class="btn btn-danger rounded-1 m-0 d-none fs-6" onclick="confirmResetCourse()">Reset Course</button>
+          <button type="button" id="resetCourseBack" class="btn btn-outline-secondary rounded-1 m-0 d-none fs-6 px-3" onclick="showResetCourseSelection()">Back</button>
+          <button type="button" class="btn btn-outline-primary rounded-1 m-0 fs-6 px-3" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" id="resetCourseNext" class="btn btn-primary rounded-1 m-0 fs-6 px-3" onclick="reviewResetCourse()">Next</button>
+          <button type="button" id="resetCourseConfirm" class="btn btn-danger rounded-1 m-0 d-none fs-6 px-3" onclick="confirmResetCourse()">Reset Course</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Unlink Learner confirmation -->
-  <div class="modal fade" id="unlinkLearnerModal" tabindex="-1" aria-labelledby="unlinkLearnerModalLabel" aria-describedby="unlinkLearnerDescription" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+  <div class="modal fade roster-modal" id="unlinkLearnerModal" tabindex="-1" aria-labelledby="unlinkLearnerModalLabel" aria-describedby="unlinkLearnerDescription" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content shadow border-0 rounded-1">
-        <div class="modal-header p-3 bg-white">
+        <div class="modal-header bg-white p-3">
           <div class="flex-grow-1 me-3">
             <h5 class="modal-title lh-sm mb-0 fs-5 fw-semibold" id="unlinkLearnerModalLabel">Unlink Learner</h5>
             <p class="small text-secondary mt-1 mb-0 lh-sm text-break">Learner: <span id="unlinkLearnerName">--</span></p>
           </div>
           <button type="button" class="btn-close shadow-none align-self-start mx-0 mb-0 mt-1 p-0 flex-shrink-0" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body p-3">
+        <div class="modal-body p-3 bg-white">
           <p id="unlinkLearnerDescription" class="mb-0">Unlink this learner from your section? You will no longer be able to track their progress in this section.</p>
           <p id="unlinkLearnerFeedback" class="small text-secondary mt-3 mb-0" role="status" hidden></p>
         </div>
-        <div class="modal-footer p-3 gap-2 bg-white">
-          <button type="button" class="btn btn-outline-primary rounded-1 px-3 shadow-none m-0 fs-6" data-bs-dismiss="modal">Cancel</button>
-          <button type="button" class="btn btn-danger rounded-1 px-3 shadow-none m-0 fs-6" onclick="confirmUnlinkLearner()">Unlink Learner</button>
+        <div class="modal-footer gap-2 bg-white p-3">
+          <button type="button" class="btn btn-outline-primary rounded-1 shadow-none m-0 fs-6 px-3" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-danger rounded-1 shadow-none m-0 fs-6 px-3" onclick="confirmUnlinkLearner()">Unlink Learner</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- 11. Message Learners Modal -->
-  <div class="modal fade" id="messageLearnersModal" tabindex="-1" aria-labelledby="messageLearnersModalLabel" aria-hidden="true">
+  <div class="modal fade roster-modal" id="messageLearnersModal" tabindex="-1" aria-labelledby="messageLearnersModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content shadow border-0 rounded-1">
-        <div class="modal-header border-bottom p-3 bg-white rounded-top-1">
+        <div class="modal-header border-bottom bg-white rounded-top-1 p-3">
           <div class="flex-grow-1 me-3">
             <h5 class="modal-title lh-sm mb-0 fs-5 fw-semibold" id="messageLearnersModalLabel">Message Learner</h5>
             <p class="small text-secondary mt-1 mb-0 lh-sm text-break">To: <span id="messageLearnerMetadata">--</span></p>
           </div>
           <button type="button" class="btn-close shadow-none align-self-start mx-0 mb-0 mt-1 p-0 flex-shrink-0" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body p-3">
+        <div class="modal-body p-3 bg-white">
           <input type="hidden" id="messageRecipientInput">
           <div class="border rounded-1 mb-3">
           <div class="d-flex align-items-start gap-2 p-2" id="messageToRow">
             <label for="message-to-entry" class="pt-1 mb-0 flex-shrink-0" style="width: 32px;">To</label>
-            <div class="d-flex flex-grow-1 flex-wrap align-items-center gap-2 overflow-hidden" id="message-to-chips">
-              <input type="text" id="message-to-entry" size="12" class="form-control form-control-sm border-0 rounded-0 px-0 w-auto flex-grow-1 shadow-none" placeholder="Add recipients…" aria-label="To email addresses" onkeydown="handleMessageRecipientKey(event, 'to')" onblur="addMessageRecipients('to')">
+            <div class="d-flex flex-grow-1 flex-wrap align-items-center gap-2 overflow-hidden" style="min-width: 0;" id="message-to-chips">
+              <input type="text" id="message-to-entry" size="12" class="form-control border-0 rounded-0 px-0 w-auto flex-grow-1 shadow-none" placeholder="Add recipients…" aria-label="To email addresses" onkeydown="handleMessageRecipientKey(event, 'to')" onblur="addMessageRecipients('to')">
             </div>
             <div class="d-flex align-items-center gap-2 flex-shrink-0"><button type="button" class="btn btn-link btn-sm text-secondary text-decoration-none p-0 fs-6" onclick="showMessageRecipientRow('cc')" aria-controls="messageCcRow" aria-expanded="false" id="messageCcToggle">Cc</button><button type="button" class="btn btn-link btn-sm text-secondary text-decoration-none p-0 fs-6" onclick="showMessageRecipientRow('bcc')" aria-controls="messageBccRow" aria-expanded="false" id="messageBccToggle" title="Recipients are hidden from other recipients.">Bcc</button></div>
           </div>
           <div class="d-flex align-items-start gap-2 p-2 border-top d-none" id="messageCcRow">
             <label for="message-cc-entry" class="pt-1 mb-0 flex-shrink-0" style="width: 32px;">Cc</label>
-            <div class="d-flex flex-grow-1 flex-wrap align-items-center gap-2 overflow-hidden" id="message-cc-chips">
-              <input type="text" id="message-cc-entry" size="12" class="form-control form-control-sm border-0 rounded-0 px-0 w-auto flex-grow-1 shadow-none" placeholder="Add recipients…" aria-label="Cc email addresses" oninput="renderMessageRecipients()" onkeydown="handleMessageRecipientKey(event, 'cc')" onblur="addMessageRecipients('cc')">
+            <div class="d-flex flex-grow-1 flex-wrap align-items-center gap-2 overflow-hidden" style="min-width: 0;" id="message-cc-chips">
+              <input type="text" id="message-cc-entry" size="12" class="form-control border-0 rounded-0 px-0 w-auto flex-grow-1 shadow-none" placeholder="Add recipients…" aria-label="Cc email addresses" oninput="renderMessageRecipients()" onkeydown="handleMessageRecipientKey(event, 'cc')" onblur="addMessageRecipients('cc')">
             </div>
             <button type="button" id="messageCcClose" class="btn-close small p-0 mt-1 flex-shrink-0" onclick="hideMessageRecipientRow('cc')" aria-label="Hide empty Cc row" title="Remove recipients before hiding this row"></button>
           </div>
           <div class="d-flex align-items-start gap-2 p-2 border-top d-none" id="messageBccRow">
             <label for="message-bcc-entry" class="pt-1 mb-0 flex-shrink-0" style="width: 32px;">Bcc</label>
-            <div class="d-flex flex-grow-1 flex-wrap align-items-center gap-2 overflow-hidden" id="message-bcc-chips">
-              <input type="text" id="message-bcc-entry" size="12" class="form-control form-control-sm border-0 rounded-0 px-0 w-auto flex-grow-1 shadow-none" placeholder="Add recipients…" aria-label="Bcc email addresses" aria-describedby="messageBccHelp" oninput="renderMessageRecipients()" onkeydown="handleMessageRecipientKey(event, 'bcc')" onblur="addMessageRecipients('bcc')">
+            <div class="d-flex flex-grow-1 flex-wrap align-items-center gap-2 overflow-hidden" style="min-width: 0;" id="message-bcc-chips">
+              <input type="text" id="message-bcc-entry" size="12" class="form-control border-0 rounded-0 px-0 w-auto flex-grow-1 shadow-none" placeholder="Add recipients…" aria-label="Bcc email addresses" aria-describedby="messageBccHelp" oninput="renderMessageRecipients()" onkeydown="handleMessageRecipientKey(event, 'bcc')" onblur="addMessageRecipients('bcc')">
             </div>
             <button type="button" id="messageBccClose" class="btn-close small p-0 mt-1 flex-shrink-0" onclick="hideMessageRecipientRow('bcc')" aria-label="Hide empty Bcc row" title="Remove recipients before hiding this row"></button>
           </div>
@@ -15390,30 +15470,30 @@
           <textarea class="form-control rounded-1" id="messageBodyInput" rows="7" placeholder="Write your message..."></textarea>
           <p id="messageLearnerFeedback" class="small text-secondary mt-3 mb-0" role="status" hidden></p>
         </div>
-        <div class="modal-footer border-top p-3 gap-2 bg-white rounded-bottom-1">
-          <button type="button" class="btn btn-outline-primary rounded-1 px-3 shadow-none m-0 fs-6" data-bs-dismiss="modal">Cancel</button>
-          <button type="button" class="btn btn-primary rounded-1 px-3 shadow-none m-0 fs-6" onclick="sendMessageToLearner()">Send</button>
+        <div class="modal-footer border-top gap-2 bg-white rounded-bottom-1 p-3">
+          <button type="button" class="btn btn-outline-primary rounded-1 shadow-none m-0 fs-6 px-3" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary rounded-1 shadow-none m-0 fs-6 px-3" onclick="sendMessageToLearner()">Send</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Last Login History Modal -->
-  <div class="modal fade" id="lastLoginModal" tabindex="-1" aria-labelledby="lastLoginModalTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+  <div class="modal fade roster-modal" id="lastLoginModal" tabindex="-1" aria-labelledby="lastLoginModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content shadow border-0 rounded-1">
         <!-- Header -->
-        <div class="modal-header border-bottom py-3 px-4 bg-light rounded-top-1">
+        <div class="modal-header border-bottom rounded-top-1 p-3 bg-white">
           <h5 class="modal-title mb-0 text-dark fs-5 fw-semibold" id="lastLoginModalTitle">Last Login Activity</h5>
-          <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+          <button type="button" class="btn-close shadow-none ms-auto me-0 my-0 p-0 flex-shrink-0" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <!-- Body -->
-        <div class="modal-body p-4 text-center text-secondary" id="lastLoginModalBody">
+        <div class="modal-body text-center text-secondary p-3 bg-white" id="lastLoginModalBody">
           <p class="mb-0 fs-6">Modal as per the actual last login activity</p>
         </div>
         <!-- Footer -->
-        <div class="modal-footer border-top py-2 px-4 bg-light rounded-bottom-1 d-flex justify-content-end">
-          <button type="button" class="btn btn-sm btn-secondary fs-6" data-bs-dismiss="modal">Close</button>
+        <div class="modal-footer border-top rounded-bottom-1 d-flex justify-content-end p-3 bg-white gap-2">
+          <button type="button" class="btn fs-6 btn-outline-primary px-3 m-0 rounded-1" data-bs-dismiss="modal">Close</button>
         </div>
       </div>
     </div>
@@ -16068,6 +16148,14 @@
       });
     }
 
+    // Same predicate drives the No activity KPI count and click filter.
+    function hasNoRecentRosterActivity(row) {
+      const rawDays = row.dataset.inactiveDays;
+      if (rawDays === undefined || rawDays.trim() === '') return false;
+      const inactiveDays = Number(rawDays);
+      return Number.isFinite(inactiveDays) && inactiveDays >= 3;
+    }
+
     // Shared by Roster KPI counts and filters; not-started learners are separate.
     function getRosterLearnerStatus(row, today = new Date()) {
       if (row.dataset.neverStarted === 'yes') return 'never-started';
@@ -16086,10 +16174,12 @@
       let countDelayed = 0;
       let countExamReady = 0;
       let countOnTrack = 0;
+      let countNoActivity = 0;
       const rosterCounts = {'never-started': 0, attention: 0, 'on-track': 0, unscheduled: 0};
 
       rows.forEach(r => {
         rosterCounts[getRosterLearnerStatus(r)]++;
+        if (hasNoRecentRosterActivity(r)) countNoActivity++;
         const readiness = parseInt(r.dataset.readiness || '0', 10);
         const inactiveDays = parseInt(r.dataset.inactiveDays || '0', 10);
         const pace = (r.dataset.pace || '').toLowerCase();
@@ -16112,7 +16202,7 @@
       if (document.getElementById('kpiCountOnTrack')) document.getElementById('kpiCountOnTrack').textContent = rosterCounts['on-track'];
       if (document.getElementById('kpiCountDelayed')) document.getElementById('kpiCountDelayed').textContent = countDelayed;
       if (document.getElementById('kpiCountAttention')) document.getElementById('kpiCountAttention').textContent = rosterCounts.attention;
-      if (document.getElementById('kpiCountNotStarted')) document.getElementById('kpiCountNotStarted').textContent = rosterCounts['never-started'];
+      if (document.getElementById('kpiCountNoActivity')) document.getElementById('kpiCountNoActivity').textContent = countNoActivity;
     }
 
     let advancedSearchDraft = null;
@@ -16200,7 +16290,7 @@
       const cardDelayed = document.getElementById('kpiCardDelayed');
       const cardAttention = document.getElementById('kpiCardAttention');
       const cardAll = document.getElementById('kpiCardAll');
-      const cardNotStarted = document.getElementById('kpiCardNotStarted');
+      const cardNoActivity = document.getElementById('kpiCardNoActivity');
 
       if (cardAll) {
         cardAll.classList.toggle('active-card-dark', !selectedStatus);
@@ -16215,8 +16305,8 @@
         cardAttention.classList.toggle('active-card-danger', selectedStatus === 'attention');
       }
 
-      if (cardNotStarted) cardNotStarted.classList.toggle('active-card-warning', selectedStatus === 'never-started');
-      [cardAll, cardNotStarted, cardAttention, cardOnTrack].forEach(card => {
+      if (cardNoActivity) cardNoActivity.classList.toggle('active-card-warning', selectedStatus === 'no-activity');
+      [cardAll, cardNoActivity, cardAttention, cardOnTrack].forEach(card => {
         if (card) card.setAttribute('aria-pressed', String(card.classList.contains('active-card-dark') || card.classList.contains('active-card-warning') || card.classList.contains('active-card-danger') || card.classList.contains('active-card-success')));
       });
 
@@ -16292,8 +16382,10 @@
           matchesStatus = (pace === 'delayed');
         } else if (selectedStatus === 'inactive') {
           matchesStatus = (inactiveDays > 14 && row.dataset.neverStarted !== 'yes');
+        } else if (selectedStatus === 'no-activity') {
+          matchesStatus = hasNoRecentRosterActivity(row);
         } else if (selectedStatus === 'never-started') {
-          matchesStatus = getRosterLearnerStatus(row) === 'never-started';
+          matchesStatus = row.dataset.neverStarted === 'yes';
         } else if (selectedStatus === 'attention') {
           matchesStatus = getRosterLearnerStatus(row) === 'attention';
         } else if (selectedStatus === 'exam-ready') {
@@ -16691,6 +16783,10 @@
       document.getElementById('accountPrimaryAction').textContent = {info: 'Save Changes', password: 'Update Password', reset: 'Send Reset Link'}[tab];
       document.getElementById('accountFeedback').hidden = true;
     }
+
+    document.getElementById('accountSettingsTabs').addEventListener('shown.bs.tab', event => {
+      setAccountAction(event.target.id === 'account-info-tab' ? 'info' : 'password');
+    });
 
     function openChangePasswordModal(studentName) {
       currentTargetLearner = studentName;
@@ -17704,7 +17800,7 @@
       const body = document.getElementById('studyPlannerBody');
       if (body) {
         body.innerHTML = `
-          <div class="py-4 text-center text-secondary">
+          <div class="text-center text-secondary">
             <p class="mb-0 fs-6">Modal as per the actual study planner</p>
           </div>
         `;
