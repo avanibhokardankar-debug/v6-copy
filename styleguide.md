@@ -341,6 +341,16 @@ textarea::placeholder,
 - Disabled is unavailable; readonly is readable/copyable. Do not substitute one for the other.
 - Native date fields do **not** promise `28-OCT-26` while editing. That approved format belongs to Roster display cells.
 
+### Shared search input — all tabs, reports, modals and popovers
+
+- Use one Bootstrap `input-group app-search rounded-1` with decorative `input-group-text` / `bi bi-search`, native `input type="search" class="form-control"`, and a clear `button type="button"` labelled “Clear search”.
+- Standard height **38px**, 1px **#dee2e6** border, white background, **4px radius**. Input text **16px/400/24px**; padding6px vertical/8px horizontal inside the shared border. Leading icon16px/#6c757d, left inset12px.
+- Placeholder **#909090**, opacity1. Input values#212529. No per-tab placeholder overrides.
+- Bootstrap focus appearance applies to the whole group: #86b7fe border and 0 0 0 .25rem rgba(13,110,253,.25) ring. Clear action has keyboard focus indication and appears only when input has text; its reserved target is32×36px.
+- Width follows its container; mobile fits available width. Do not use `input-group-sm`, `form-control-sm`, local height/padding overrides, or a second trailing search icon. Navigation search-toggle buttons remain separate components.
+- Visible labels in filter forms; otherwise visually hidden label or meaningful `aria-label`. Clear dispatches existing filter input/change events. Preserve original input nodes, IDs, values and filtering handlers.
+- `assets/search-inputs.js` enhances existing and dynamically rendered search fields; `assets/search-inputs.css` owns the shared appearance. Dropdown and popover searches use the same typography and sizing.
+
 ## 9. Tabs, collapsed lists and menus
 
 ### Modal tabs
@@ -352,11 +362,11 @@ textarea::placeholder,
 - Current learner profile has **Personal Info | Change Password**. Default on every open: **Change Password**. Reset Link is a section, not a third tab.
 - Use Bootstrap tab roles, selected states, `aria-controls` and keyboard behavior. Styling and footer action track `shown.bs.tab`, including keyboard and programmatic changes.
 
-### Roster menus
+### Shared three-dot row action menu — Roster baseline
 
-- Trigger: vertical three-dot icon, neutral color, compact hit area, accessible label.
-- Menu: `dropdown-menu dropdown-menu-end shadow border rounded-1`.
-- Standard menu item 16px/400, `dropdown-item py-2 px-3`; icons use muted color, destructive actions danger.
+- All three-dot row action menus, including Learner Activities, reuse the existing Roster menu appearance. Do not introduce a separate 14px menu style or a sideways `dropstart` panel for Activities.
+- Trigger: `bi bi-three-dots-vertical fs-5` (20px), neutral color, 32×32px hit area and meaningful accessible label.
+- Current Roster-compatible shell: `dropdown-menu dropdown-menu-end p-0 shadow-lg border rounded-1 overflow-hidden`; fixed Popper strategy inside scrolling tables. Items use `dropdown-item py-2 px-3`, **16px/400/24px**, 8px vertical /16px horizontal padding. Prepend a role-specific Bootstrap icon with `me-2 text-secondary`; destructive item and icon use `text-danger`. Subsequent row actions use `border-top` to match Roster. Preserve keyboard navigation and Escape dismissal.
 - Use semantic buttons for actions, disabled states when unavailable, and separators only between meaningful groups.
 - Tooltips explain truncated content, icons or selection scope; do not put essential instructions only in a tooltip.
 
@@ -629,9 +639,13 @@ See the shared typography table in section1 for circular score weight500. This a
 
 ## 17. Study Planner — guided layout and approved button exception
 
+- Lessons and Labs column headers share **14px/600**, 21px line-height, light background `#f8f9fa`, text `#212529`, 8px padding and 48px minimum height (allow growth for wrapped labels). Lessons header and body use matching 8px horizontal insets. Labs first-column heading is **#**, not ID.
+
+- Step 1 start and expected-finish dates are **read-only** text fields (`readonly`, no date-picker icon), displayed as DD-MMM-YY. Labels and values16px/400. Shared grid label row aligns both value fields when the longer label wraps; stack below768px. Remove editable-date helper copy.
+
 - Step 4 title: **Labs**. No lesson search/filter inside this section; all labs remain grouped by lesson. Lab-group lesson headings **16px/600/24px**; lab table headers **14px/600/21px**. These rules apply to both modal and Learner tab.
 
-- Preserve all9 steps,29 guidance bullets,21 lesson entries,148 labs,2 practice tests and3 graded assessments from the supplied reference.
+- Roster Study Planner modal preserves all 9 steps. Learner → Study Planner shows steps 1–7 only (through Graded Assessments); its jump menu and PDF also use 7 steps. Both retain all 21 lessons, 148 labs, 2 practice tests and 3 graded assessments. Learner view omits the redundant top Study Planner title / learner metadata block; No bottom action section or Save as PDF button is shown in the Learner view.
 - **Study Planner buttons:14px/400**, including lesson actions, Start, toolbar actions and footer buttons. Scoped to `#studyPlannerModal` and `.study-planner-surface` (Learner tab); **other modal buttons remain16px/400**.
 - Lab-title action links remain primary table content16px/400; they are not styled as compact text buttons. Header close icon retains the shared16px icon role.
 - Repeated lesson actions use compact single-line controls:4px vertical/8px horizontal padding,22px line-height,32px minimum height. No activity/data removed.

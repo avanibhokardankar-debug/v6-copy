@@ -1,0 +1,12 @@
+/* Bootstrap input-group search component. Shared specificity intentionally wins over tab sizing. */
+:root { --app-placeholder-color:#909090; }
+html body .app-search.input-group { flex-wrap:nowrap; width:100%; min-width:0; height:38px; background:#fff; border:1px solid #dee2e6; border-radius:4px !important; overflow:visible; }
+html body .app-search.input-group > .form-control { min-width:0; height:36px !important; min-height:0; padding:6px 8px !important; border:0 !important; border-radius:0 !important; background:#fff; color:#212529; font-size:16px !important; font-weight:400; line-height:24px; box-shadow:none !important; margin:0 !important; }
+html body .app-search.input-group > .form-control::placeholder { color:var(--app-placeholder-color); opacity:1; }
+html body .app-search.input-group > .app-search-icon { display:flex; align-items:center; padding:6px 0 6px 12px; background:transparent; border:0; border-radius:4px 0 0 4px; color:#6c757d; font-size:16px; line-height:24px; }
+html body .app-search .app-search-icon .bi { font-size:16px; }
+html body .app-search.input-group > .app-search-clear { display:flex; align-items:center; justify-content:center; flex:0 0 32px; width:32px; height:36px; padding:0 !important; margin:0 !important; border:0; border-radius:0 4px 4px 0; background:#fff; color:#6c757d; font-size:14px !important; }
+html body .app-search.input-group > .app-search-clear[hidden] { display:none; }
+html body .app-search.input-group:focus-within { border-color:#86b7fe; box-shadow:0 0 0 .25rem rgba(13,110,253,.25); }
+html body .app-search .app-search-clear:focus-visible { outline:2px solid #0d6efd; outline-offset:-4px; }
+html body .app-search input::-webkit-search-cancel-button { -webkit-appearance:none; }

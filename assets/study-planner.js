@@ -4,7 +4,7 @@
   const data = window.studyPlannerReference;
   const plans = new Map();
   const bookmarksByStudent = new Map();
-  function createPlanner(body, prefix='', status=null) {
+  function createPlanner(body, prefix='', status=null, stepCount=9) {
   const namespace = html => html.replace(/\b(id|for|aria-labelledby|aria-describedby|name)="(sp[^"]*)"/g, (_,attr,id)=>`${attr}="${prefix}${id}"`);
   const document = {
     getElementById: id => body.querySelector('#'+prefix+id),
@@ -73,8 +73,7 @@
   const empty = text => `<p class="sp-secondary py-3 text-center mb-0" role="status">${escape(text)}</p>`;
   function lessonMarkup(print=false) {
     const visible = data.lessons.map((title,index)=>({title,index})).filter(item=>matches(item.title,print));
-    return `<p class="sp-secondary mb-2" role="status">${visible.length} of ${data.lessons.length} lessons${!print && state.pending ? ' · Pending activities only' : ''}</p>
-      <div class="sp-lesson-labels" aria-hidden="true"><span>Lessons</span><span>Read</span><span>Cards</span><span>Quiz</span><span>Labs</span><span>Knowledge Check</span></div>
+    return `<div class="sp-lesson-labels" aria-hidden="true"><span>Lessons</span><div class="sp-lesson-column-labels"><span>Read</span><span>Cards</span><span>Quiz</span><span>Labs</span><span>Knowledge Check</span></div></div>
       ${visible.map(({title,index})=>{
         const available = index>=19 ? ['Read'] : index===0 ? ['Read','Cards','Quiz','Knowledge Check'] : ['Read','Cards','Quiz','Labs','Knowledge Check'];
         return `<div class="sp-lesson-row" data-planner-lesson="${index+1}"><div class="sp-lesson-identity"><span class="sp-number">${index+1}</span><div><div class="sp-item-title">${escape(title)}</div><div class="sp-secondary">0 of ${available.length} activities completed</div></div></div>
@@ -86,17 +85,27 @@
     const groups = new Map();
     visible.forEach(lab=>{const chapter=lab.id.split('.')[0];if(!groups.has(chapter))groups.set(chapter,[]);groups.get(chapter).push(lab);});
     return `${Array.from(groups,([chapter,labs])=>`
-      <details open class="sp-lab-group border rounded-1 mb-2" data-sp-group="${chapter}"><summary><span>Lesson ${chapter}: ${escape(data.lessons[Number(chapter)-1])}</span><span class="sp-secondary">${labs.length} labs</span></summary><div class="table-responsive"><table class="table study-planner-table align-middle mb-0 sp-lab-table"><caption class="visually-hidden">Labs for lesson ${chapter}</caption><thead class="table-light"><tr><th scope="col">ID</th><th scope="col">Lab</th><th scope="col" class="text-center">Result</th><th scope="col" class="text-center">Bookmark</th><th scope="col" class="text-end">Time spent</th></tr></thead><tbody>${labs.map(lab=>`<tr data-planner-lab="${lab.id}"><td class="sp-row-number text-nowrap">${lab.id}</td><td><button type="button" class="sp-lab-title btn btn-link text-start p-0 text-decoration-none text-dark" data-sp-launch="${escape(lab.id+' — '+lab.title)}">${escape(lab.title)}</button><div class="mt-1">${badge(lab.level,lab.level==='Beginner'?'success':lab.level==='Advanced'?'primary':'warning')}</div></td><td class="text-center"><span class="sp-secondary" aria-label="Not attempted" title="Not attempted">${icon('eye-slash')}<span class="visually-hidden">Not attempted</span></span></td><td class="text-center"><button class="btn btn-link p-1 text-secondary" type="button" data-sp-bookmark="${lab.id}" aria-pressed="${state.bookmarks.has(lab.id)}" aria-label="${state.bookmarks.has(lab.id)?'Remove bookmark for':'Bookmark'} ${escape(lab.title)}">${icon(state.bookmarks.has(lab.id)?'bookmark-fill':'bookmark')}</button><span class="sp-print-only">${state.bookmarks.has(lab.id)?'Bookmarked':'—'}</span></td><td class="text-end text-nowrap">${escape(lab.time)}</td></tr>`).join('')}</tbody></table></div></details>`).join('')}${visible.length?'':empty('No labs match these filters. Clear search or choose All lessons.')}`;
+      <details open class="sp-lab-group border rounded-1 mb-2" data-sp-group="${chapter}"><summary><span>Lesson ${chapter}: ${escape(data.lessons[Number(chapter)-1])}</span><span class="sp-secondary">${labs.length} labs</span></summary><div class="table-responsive"><table class="table study-planner-table align-middle mb-0 sp-lab-table"><caption class="visually-hidden">Labs for lesson ${chapter}</caption><thead class="table-light"><tr><th scope="col">#</th><th scope="col">Lab</th><th scope="col" class="text-center">Result</th><th scope="col" class="text-center">Bookmark</th><th scope="col" class="text-end">Time spent</th></tr></thead><tbody>${labs.map(lab=>`<tr data-planner-lab="${lab.id}"><td class="sp-row-number text-nowrap">${lab.id}</td><td><button type="button" class="sp-lab-title btn btn-link text-start p-0 text-decoration-none text-dark" data-sp-launch="${escape(lab.id+' — '+lab.title)}">${escape(lab.title)}</button><div class="mt-1">${badge(lab.level,lab.level==='Beginner'?'success':lab.level==='Advanced'?'primary':'warning')}</div></td><td class="text-center"><span class="sp-secondary" aria-label="Not attempted" title="Not attempted">${icon('eye-slash')}<span class="visually-hidden">Not attempted</span></span></td><td class="text-center"><button class="btn btn-link p-1 text-secondary" type="button" data-sp-bookmark="${lab.id}" aria-pressed="${state.bookmarks.has(lab.id)}" aria-label="${state.bookmarks.has(lab.id)?'Remove bookmark for':'Bookmark'} ${escape(lab.title)}">${icon(state.bookmarks.has(lab.id)?'bookmark-fill':'bookmark')}</button><span class="sp-print-only">${state.bookmarks.has(lab.id)?'Bookmarked':'—'}</span></td><td class="text-end text-nowrap">${escape(lab.time)}</td></tr>`).join('')}</tbody></table></div></details>`).join('')}${visible.length?'':empty('No labs match these filters. Clear search or choose All lessons.')}`;
+  }
+  function assessmentResult(item) {
+    const attempts=item.attempts || [];
+    if(!attempts.length)return '<span class="sp-secondary">Not attempted</span>';
+    const latest=attempts[attempts.length-1];
+    return `<div class="sp-assessment-lines"><span class="sp-assessment-score text-nowrap">${latest.score}% (${escape(latest.grade)})</span><span class="sp-secondary">${attempts.length} ${attempts.length===1?'attempt':'attempts'}</span></div>`;
+  }
+  function assessmentActions(item,print) {
+    const index=data.assessments.indexOf(item);
+    return `<div class="sp-assessment-actions">${start(item.name)}<div class="sp-assessment-menu-slot">${!print && item.attempts?.length?`<div class="dropdown dropstart"><button type="button" id="spResultMenu${index}" class="btn btn-link text-secondary sp-assessment-menu" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for ${escape(item.name)}">${icon('three-dots-vertical')}</button><ul class="dropdown-menu rounded-1 shadow-sm"><li><button type="button" class="dropdown-item" data-sp-result="${index}">View result</button></li></ul></div>`:''}</div></div>`;
   }
   function assessmentMarkup(print=false) {
     const visible=data.assessments.filter(item=>matches(item.name,print));
     return `<div class="alert alert-warning sp-secondary mb-3">You are enrolled as instructor. You will be able to start assessments even after the end of section. However, students will only be able to take their assessments during section duration.</div>
-      <div class="table-responsive"><table class="table study-planner-table align-middle mb-0 sp-assessment-table"><caption class="visually-hidden">Graded assessment availability, result and actions</caption><thead class="table-light"><tr><th scope="col">#</th><th scope="col">Name</th><th scope="col">Availability</th><th scope="col">Result</th><th scope="col" class="text-end">Action</th></tr></thead><tbody>${visible.map(item=>`<tr><td class="sp-row-number">${data.assessments.indexOf(item)+1}</td><td><div>${escape(item.name)}</div><div class="d-flex flex-wrap gap-1 mt-1">${badge(item.items+' items','primary')}${item.proctored?badge('Proctored','danger'):''}</div>${item.password?lock('Password protected'):''}</td><td><div class="sp-secondary text-nowrap">From: ${date(item.start)} · 12:00 AM</div><div class="sp-secondary text-nowrap">Due: ${date(item.due)} · 11:45 PM</div></td><td><span class="sp-secondary">Not attempted</span></td><td class="text-end">${start(item.name)}</td></tr>`).join('')}</tbody></table></div>${visible.length?'':empty('No assessments match your search.')}`;
+      <div class="table-responsive"><table class="table study-planner-table align-middle mb-0 sp-assessment-table"><caption class="visually-hidden">Graded assessment availability, result and actions</caption><thead class="table-light"><tr><th scope="col">#</th><th scope="col">Name</th><th scope="col">Availability</th><th scope="col">Result</th><th scope="col" class="sp-assessment-action-heading"><span>Action</span></th></tr></thead><tbody>${visible.map(item=>`<tr><td class="sp-row-number">${data.assessments.indexOf(item)+1}</td><td><div>${escape(item.name)}</div><div class="d-flex align-items-center flex-nowrap gap-2 mt-1 text-nowrap">${badge(item.items+' items','primary')}${item.proctored?badge('Proctored','danger'):''}${item.password?lock('Password protected'):''}</div></td><td><div class="sp-assessment-lines"><div class="sp-secondary text-nowrap">From: ${date(item.start)} · 12:00 AM</div><div class="sp-secondary text-nowrap">Due: ${date(item.due)} · 11:45 PM</div></div></td><td>${assessmentResult(item)}</td><td class="text-end">${assessmentActions(item,print)}</td></tr>`).join('')}</tbody></table></div>${visible.length?'':empty('No assessments match your search.')}<section id="spAttemptResult" class="border rounded-1 p-3 mt-3" aria-label="Assessment result" tabindex="-1" hidden></section>`;
   }
   function stepContent(index,print) {
     const current = plan();
     switch(index) {
-      case 0:return `<div class="row g-3 mt-0"><div class="col-12 col-md-6"><label for="spStartDate" class="form-label">When did you start this course?</label><input id="spStartDate" class="form-control rounded-1" type="date" value="${escape(current.start)}" data-sp-plan="start"></div><div class="col-12 col-md-6"><label for="spTargetDate" class="form-label">When do you expect to finish the course to take your final exam?</label><input id="spTargetDate" class="form-control rounded-1" type="date" value="${escape(current.target)}" data-sp-plan="target" aria-describedby="spTargetHelp" min="${escape(current.start)}"><div class="ui-helper-text text-secondary mt-1" id="spTargetHelp">Don't worry if you don't have an exact date. All we need is a best estimate.</div></div><div class="col-12"><fieldset><legend class="form-label mb-2">Are you already registered for the exam?</legend><div class="d-flex gap-3"><label class="form-check mb-0"><input class="form-check-input" name="spRegistered" type="radio" value="yes" data-sp-plan="registered" ${current.registered?'checked':''}><span class="form-check-label">Yes</span></label><label class="form-check mb-0"><input class="form-check-input" name="spRegistered" type="radio" value="no" data-sp-plan="registered" ${!current.registered?'checked':''}><span class="form-check-label">No</span></label></div></fieldset></div></div>`;
+      case 0:return `<div class="sp-plan-dates"><div class="sp-plan-date"><label for="spStartDate" class="form-label">When did you start this course?</label><input id="spStartDate" class="form-control rounded-1" type="text" value="${date(current.start)}" readonly></div><div class="sp-plan-date"><label for="spTargetDate" class="form-label">When do you expect to finish the course to take your final exam?</label><input id="spTargetDate" class="form-control rounded-1" type="text" value="${date(current.target)}" readonly></div></div><div class="mt-3"><fieldset><legend class="form-label mb-2">Are you already registered for the exam?</legend><div class="d-flex gap-3"><label class="form-check mb-0"><input class="form-check-input" name="spRegistered" type="radio" value="yes" data-sp-plan="registered" ${current.registered?'checked':''}><span class="form-check-label">Yes</span></label><label class="form-check mb-0"><input class="form-check-input" name="spRegistered" type="radio" value="no" data-sp-plan="registered" ${!current.registered?'checked':''}><span class="form-check-label">No</span></label></div></fieldset></div>`;
       case 1:return `<div class="d-flex justify-content-between align-items-center gap-3 flex-wrap mt-3">${lock('Password protected')}${start('Pre Assessment')}</div>`;
       case 2:return `<div id="spLessons">${lessonMarkup(print)}</div>`;
       case 3:return `<div id="spLabs">${labMarkup(print)}</div>`;
@@ -107,7 +116,7 @@
     }
   }
   function renderSteps(print=false) {
-    return steps.map(([title,glyph,hint,instructions],index)=>`<section class="sp-timeline-step${index===0?' sp-current':''}" id="spStep${index+1}" aria-labelledby="spHeading${index+1}"><div class="sp-timeline-node" aria-hidden="true">${icon(glyph)}</div><details open class="sp-step-card border rounded-1 bg-white"><summary><span><span class="sp-step-eyebrow">Step ${index+1}</span><span class="sp-step-title" id="spHeading${index+1}">${escape(title)}</span></span><span class="sp-secondary">${index===0?'Set your goals':index===2?data.lessons.length+' lessons':index===3?data.labs.length+' labs':index===4?'2 tests':index===6?'3 assessments':'View guidance'}</span></summary><div class="sp-step-content p-3">${hint?`<p class="sp-secondary mb-2">${escape(hint)}</p>`:''}${instructions.length?`<ul class="sp-guidance mb-3">${instructions.map(text=>`<li>${escape(text)}</li>`).join('')}</ul>`:''}${stepContent(index,print)}</div></details></section>`).join('');
+    return steps.slice(0,stepCount).map(([title,glyph,hint,instructions],index)=>`<section class="sp-timeline-step${index===0?' sp-current':''}" id="spStep${index+1}" aria-labelledby="spHeading${index+1}"><div class="sp-timeline-node" aria-hidden="true">${icon(glyph)}</div><details open class="sp-step-card border rounded-1 bg-white"><summary><span><span class="sp-step-eyebrow">Step ${index+1}</span><span class="sp-step-title" id="spHeading${index+1}">${escape(title)}</span></span><span class="sp-secondary">${index===0?'Set your goals':index===2?data.lessons.length+' lessons':index===3?data.labs.length+' labs':index===4?'2 tests':index===6?'3 assessments':'View guidance'}</span></summary><div class="sp-step-content p-3">${hint?`<p class="sp-secondary mb-2">${escape(hint)}</p>`:''}${instructions.length?`<ul class="sp-guidance mb-3">${instructions.map(text=>`<li>${escape(text)}</li>`).join('')}</ul>`:''}${stepContent(index,print)}</div></details></section>`).join('');
   }
   function summaryMarkup() {
     const completion = Math.min(100, Math.max(0, Number(data.completion) || 0));
@@ -116,7 +125,7 @@
   function render() {
     return `${summaryMarkup()}<div class="sp-toolbar sp-compact-toolbar border-bottom pb-3 mb-3">
       <div class="sp-search"><label class="visually-hidden" for="spSearch">Search lessons, labs or assessments</label><div class="input-group"><span class="input-group-text bg-white border-end-0 text-secondary">${icon('search')}</span><input class="form-control border-start-0 ps-1 rounded-end-1" type="search" id="spSearch" placeholder="Search planner" value="${escape(state.query)}"></div></div>
-      <div class="sp-jump"><label class="visually-hidden" for="spJump">Go to step</label><select class="form-select rounded-1" id="spJump"><option value="">All 9 steps</option>${steps.map((step,index)=>`<option value="${index+1}">${index+1}. ${escape(step[0])}</option>`).join('')}</select></div>
+      <div class="sp-jump"><label class="visually-hidden" for="spJump">Go to step</label><select class="form-select rounded-1" id="spJump"><option value="">All ${stepCount} steps</option>${steps.slice(0,stepCount).map((step,index)=>`<option value="${index+1}">${index+1}. ${escape(step[0])}</option>`).join('')}</select></div>
       <label class="form-check mb-0 sp-pending"><input class="form-check-input" type="checkbox" id="spPending" ${state.pending?'checked':''}><span class="form-check-label">Pending only</span></label>
 
     </div><div class="sp-timeline">${renderSteps()}</div>`;
@@ -147,12 +156,23 @@
       plans.set(state.student,next);document.getElementById('spTargetDate').min=next.start;
       feedback('Goals updated for this preview session. Estimated pace remains the supplied reference estimate.');
     }
-    if(el.id===prefix+'spPending'){state.pending=el.checked;filterRows();feedback('All reference activities are unattempted, so all remain in the pending view.');}
+    if(el.id===prefix+'spPending'){state.pending=el.checked;filterRows();feedback('Pending view includes assessments that can be attempted again.');}
     if(el.id===prefix+'spLabLesson'){state.labLesson=el.value;filterRows();}
     if(el.id===prefix+'spJump' && el.value){const card=document.getElementById('spStep'+el.value);card.querySelector('details').open=true;card.scrollIntoView({behavior:'smooth',block:'start'});}
   }
   function onClick(event) {
     const button=event.target.closest('button');if(!button)return;
+    if(button.dataset.spResult!==undefined){
+      const index=Number(button.dataset.spResult),item=data.assessments[index],attempt=item?.attempts?.[0];
+      if(!attempt)return;
+      const panel=document.getElementById('spAttemptResult');
+      panel.innerHTML=`<div class="d-flex align-items-start justify-content-between gap-3 mb-2"><div><h3 class="sp-step-title mb-1">${escape(item.name)}</h3><p class="sp-secondary mb-0">First attempt · ${date(attempt.completed)} · Dummy result</p></div><button type="button" class="btn-close" data-sp-result-close="${index}" aria-label="Close result"></button></div><div class="d-flex flex-wrap gap-3"><span>Score: ${attempt.score}% (${escape(attempt.grade)})</span><span>Correct: ${attempt.correct} / ${item.items}</span><span>Time spent: ${escape(attempt.time)}</span></div>`;
+      panel.hidden=false;panel.focus({preventScroll:true});
+    }
+    if(button.dataset.spResultClose!==undefined){
+      document.getElementById('spAttemptResult').hidden=true;
+      document.getElementById('spResultMenu'+button.dataset.spResultClose)?.focus({preventScroll:true});
+    }
     if(button.hasAttribute('data-sp-print'))print();
     if(button.dataset.spLaunch)feedback(`Preview: ${button.dataset.spLaunch}. Activity launch is not connected; no attempt has been started.`);
     if(button.dataset.spBookmark){const id=button.dataset.spBookmark;if(state.bookmarks.has(id))state.bookmarks.delete(id);else state.bookmarks.add(id);filterRows();feedback('Bookmark updated for this preview session.');}
@@ -186,9 +206,10 @@
   }
   function mount(root,student) {
     const status=root.parentElement.querySelector('[data-sp-status]');
-    const instance=createPlanner(root,'learner-',status);
+    const instance=createPlanner(root,'learner-',status,7);
     instance.mount(student);
-    root.parentElement.querySelector('[data-sp-print]').onclick=()=>instance.print();
+    const printButton=root.parentElement.querySelector('[data-sp-print]');
+    if(printButton)printButton.onclick=()=>instance.print();
     return instance;
   }
   window.StudyPlanner={open,mount,print:()=>modalPlanner?.print(),getPrintableMarkup:()=>modalPlanner?.getPrintableMarkup()};

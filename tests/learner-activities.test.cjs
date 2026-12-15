@@ -1,0 +1,14 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const els=new Map();const root={querySelector(key){if(!els.has(key))els.set(key,{innerHTML:'',textContent:'',hidden:true,focus(){}});return els.get(key)}};
+const context={window:{}};vm.createContext(context);vm.runInContext(fs.readFileSync('assets/learner-activities.js','utf8'),context);
+context.window.LearnerActivities.mount(root,'Jackie');
+const count=()=> (root.querySelector('tbody').innerHTML.match(/<tr>/g)||[]).length;
+assert.equal(count(),6);
+root.onchange({target:{id:'laModeTest',value:'Test',checked:false,hasAttribute:key=>key==='data-la-mode'}});assert.equal(count(),2);
+root.oninput({target:{id:'laSearch',value:'Connectivity'}});assert.ok(root.querySelector('tbody').innerHTML.includes('No activities'));
+root.onchange({target:{id:'laModeTest',value:'Test',checked:true,hasAttribute:key=>key==='data-la-mode'}});assert.equal(count(),1);
+const click=button=>root.onclick({target:{closest:()=>button}});
+click({dataset:{laId:'1',laAction:'result'},hasAttribute:()=>false});assert.equal(root.querySelector('.la-detail').hidden,false);
+click({dataset:{laId:'1',laAction:'delete'},hasAttribute:()=>false});assert.ok(root.querySelector('tbody').innerHTML.includes('No activities'));
+click({dataset:{},hasAttribute:key=>key==='data-la-undo'});assert.equal(count(),1);
+console.log('Passed: mode/search filters, result details, reversible preview deletion.');

@@ -1,7 +1,7 @@
 /* Complete reference content transcribed from the supplied Study Planner screenshot.
    Activity/result values are a reference snapshot, not connected learner records. */
 window.studyPlannerReference = {
-  course: 'Complete A+ Guide to IT Hardware and Software (1201/1202)',
+  course: 'ICTv3 CyberSecurity Essentials',
   completion: 0, readiness: 0, targetReadiness: 100,
   pace: '257 months, 1 week, 5 days', estimatedCompletion: '2048-05-27',
   startDate: '2026-09-29', targetDate: '2027-10-06', registered: false,
@@ -171,8 +171,8 @@ window.studyPlannerReference = {
     {name:'Practice Test 220-1202 test',items:90,password:false}
   ],
   assessments: [
-    {name:'TEST Test 1',items:4,start:'2026-09-29',due:'2026-11-17',password:true,proctored:false},
-    {name:'TEST02 test02',items:4,start:'2026-09-29',due:'2027-10-06',password:false,proctored:true},
+    {name:'TEST Test 1',items:4,start:'2026-09-29',due:'2026-11-17',password:true,proctored:false,attempts:[{score:0,grade:'F',completed:'2026-10-12',correct:0,time:'8 min'}]},
+    {name:'TEST02 test02',items:4,start:'2026-09-29',due:'2027-10-06',password:false,proctored:true,attempts:[{score:50,grade:'F',completed:'2026-10-14',correct:2,time:'12 min'},{score:75,grade:'C',completed:'2026-10-16',correct:3,time:'10 min'}]},
     {name:'Test_CSS_Manual_Selection',items:4,start:'2026-09-29',due:'2027-10-06',password:false,proctored:false}
   ]
 };

@@ -1,7 +1,7 @@
 const fs=require('fs'),vm=require('vm'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
 const elements=new Map();
-const get=id=>{if(!elements.has(id))elements.set(id,{open:true,innerHTML:'',textContent:'',value:'',min:'',setCustomValidity(){},querySelector(selector){return get(selector.slice(1))},querySelectorAll(){return []},scrollIntoView(){}});return elements.get(id)};
+const get=id=>{if(!elements.has(id))elements.set(id,{focus(){},open:true,innerHTML:'',textContent:'',value:'',min:'',setCustomValidity(){},querySelector(selector){return get(selector.slice(1))},querySelectorAll(){return []},scrollIntoView(){}});return elements.get(id)};
 const context={window:{},document:{getElementById:get,querySelectorAll:()=>[]},bootstrap:{Modal:{getOrCreateInstance:()=>({show(){}})}}};
 vm.createContext(context);
 for(const file of ['assets/study-planner-data.js','assets/study-planner.js'])vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),context);
@@ -25,14 +25,14 @@ assert.ok(html.includes('visually-hidden" for="spSearch'));
 for(const lab of data.labs){assert.ok(html.includes('data-planner-lab="'+lab.id+'"'),lab.id);assert.ok(['Beginner','Intermediate','Advanced'].includes(lab.level));}
 for(const instruction of ['80%','100%','BEFORE','not be included','limited attempts','forms of ID'])assert.ok(html.includes(instruction),instruction);
 body.oninput({target:{id:'spSearch',value:'DHCP'}});
-assert.ok((get('spLabs').innerHTML.match(/data-planner-lab=/g)||[]).length===1);assert.ok(get('spLessons').innerHTML.includes('0 of 21 lessons'));
+assert.ok((get('spLabs').innerHTML.match(/data-planner-lab=/g)||[]).length===1);assert.ok((get('spLessons').innerHTML.match(/data-planner-lesson=/g)||[]).length===0);
 body.onchange({target:{id:'spLabLesson',value:'13',dataset:{}}});
 let printed=planner.getPrintableMarkup();assert.equal((printed.match(/data-planner-lab=/g)||[]).length,148,'PDF must ignore active filters');assert.equal((printed.match(/data-planner-lesson=/g)||[]).length,21);
 body.onclick({target:{closest:()=>({dataset:{spBookmark:'13.14.1'},hasAttribute:()=>false})}});
 assert.ok(get('spLabs').innerHTML.includes('aria-pressed="true"'));
 body.onchange({target:{dataset:{spPlan:'target'},value:'2028-02-01'}});
-planner.open('Maria Schneider');assert.ok(get('studyPlannerBody').innerHTML.includes('value="2028-02-01"'));assert.ok(get('studyPlannerBody').innerHTML.includes('aria-pressed="true"'));
-planner.open('Jackie Zhang');assert.ok(get('studyPlannerBody').innerHTML.includes('value="2027-10-06"'));assert.ok(!get('studyPlannerBody').innerHTML.includes('aria-pressed="true"'));
+planner.open('Maria Schneider');assert.ok(get('studyPlannerBody').innerHTML.includes('value="01-FEB-28"'));assert.ok(get('studyPlannerBody').innerHTML.includes('aria-pressed="true"'));
+planner.open('Jackie Zhang');assert.ok(get('studyPlannerBody').innerHTML.includes('value="06-OCT-27"'));assert.ok(!get('studyPlannerBody').innerHTML.includes('aria-pressed="true"'));
 console.log('Passed: 9 steps, 29 instructions, 21 lessons, 148 unique labs, all assessment records, search, lesson filter, full unfiltered PDF, per-learner goals/bookmarks.');
 
 
@@ -50,3 +50,18 @@ assert.ok(html.includes('aria-label="Course completion" aria-valuenow="0"'));
 assert.ok(!html.includes('aria-label="Readiness"'),'Readiness must not use a second progress bar');
 assert.equal((html.match(/role="progressbar"/g)||[]).length,1);
 console.log('Passed: prominent course progress and separate readiness metric.');
+
+assert.equal((inline.innerHTML.match(/class="sp-timeline-step/g)||[]).length,7);
+assert.ok(inline.innerHTML.includes('All 7 steps'));
+assert.ok(!inline.innerHTML.includes('The Certification Test'));
+assert.equal((planner.getPrintableMarkup().match(/class="sp-timeline-step/g)||[]).length,9,'Roster modal retains nine steps');
+console.log('Passed: Learner has seven steps; roster modal retains nine.');
+
+assert.equal((inline.innerHTML.match(/data-sp-result=/g)||[]).length,2);
+inline.onclick({target:{closest:()=>({dataset:{spResult:'1'},hasAttribute:()=>false})}});
+assert.ok(get('learner-spAttemptResult').innerHTML.includes('First attempt'));
+assert.ok(get('learner-spAttemptResult').innerHTML.includes('Score: 50%'));
+assert.equal(get('learner-spAttemptResult').hidden,false);
+inline.onclick({target:{closest:()=>({dataset:{spResultClose:'1'},hasAttribute:()=>false})}});
+assert.equal(get('learner-spAttemptResult').hidden,true);
+console.log('Passed: completed-attempt menus, first-attempt result and close behavior.');
