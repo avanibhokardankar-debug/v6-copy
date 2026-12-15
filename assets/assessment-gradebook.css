@@ -1,0 +1,67 @@
+/* Assessments and Gradebook reuse approved Roster identity and table hierarchy. */
+:is(#assessmentsTable,#gradebookTable) { border-color:#dee2e6; }
+:is(#assessmentsTable,#gradebookTable) thead th { font-size:16px !important; font-weight:600 !important; line-height:24px; background:#f8f9fa !important; }
+#assessmentsTable thead > tr,#assessmentsTable thead th { height:48px !important; }
+#gradebookTable thead > tr { height:46px !important; }
+#gradebookTable thead tr:nth-child(2) :is(th,div) { font-size:14px !important; font-weight:400 !important; line-height:21px; letter-spacing:normal; text-transform:none !important; }
+:is(#assessmentsTable,#gradebookTable) td { padding:12px 8px !important; font-size:16px !important; font-weight:400; }
+:is(#assessmentsTable,#gradebookTable) :is(th,td):first-child { width:300px !important; min-width:300px !important; max-width:300px !important; padding-left:16px !important; padding-right:16px !important; }
+:is(#assessmentsTable,#gradebookTable) .ag-name { max-width:190px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:16px !important; font-weight:500 !important; line-height:24px; }
+#assessmentsTable .ag-name { max-width:160px; }
+:is(#assessmentsTable,#gradebookTable) .ag-avatar { width:36px; height:36px; min-width:36px; padding:0 !important; font-size:13px !important; font-weight:500; flex-shrink:0; }
+:is(#assessmentsTable,#gradebookTable) .ag-number { font-size:14px !important; font-weight:400 !important; }
+:is(#assessmentsTable,#gradebookTable) .badge:not(.ag-avatar):not(.rounded-circle) { font-size:12px !important; font-weight:400 !important; }
+:is(#assessmentsTable,#gradebookTable) .table-primary { border-width:1px !important; }
+:is(#assessmentsTable,#gradebookTable) .class-average-label { font-size:16px !important; font-weight:600 !important; }
+#gradebookTable .ag-total { font-size:16px !important; font-weight:400 !important; }
+#gradebookTable .ag-secondary { font-size:13px !important; font-weight:400 !important; }
+.ag-column-title { display:block; max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-inline:auto; }
+#assessmentsTable .ag-sort-button { font-size:16px; font-weight:600; display:inline-flex; align-items:center; gap:8px; white-space:nowrap; }
+#assessmentsTable .ag-sort-chevron { font-size:12px; width:12px; flex-shrink:0; opacity:0; }
+#assessmentsTable th:is(:hover,:focus-within) .ag-sort-chevron,#assessmentsTable th[aria-sort]:not([aria-sort="none"]) .ag-sort-chevron { opacity:1; }
+#assessmentsTable .ag-sort-button:focus-visible { outline:2px solid #0d6efd; outline-offset:4px; }
+.ag-modal .modal-header,.ag-modal .modal-body,.ag-modal .modal-footer { padding:16px !important; background:#fff !important; }
+.ag-modal .modal-title { font-size:20px; font-weight:600; line-height:24px; }
+.ag-modal .modal-header .small { font-size:14px; font-weight:400; line-height:1.4; overflow-wrap:anywhere; }
+.ag-modal .modal-header .btn-close { font-size:16px; padding:0; margin:0 0 0 16px; flex-shrink:0; }
+.ag-modal .modal-header > div { min-width:0; }
+.ag-modal :is(.form-label,.form-control,.form-select,.input-group-text,.form-check-label) { font-size:16px !important; font-weight:400 !important; line-height:24px; }
+.ag-modal :is(.form-control,.form-select) { padding:6px 12px; border-radius:4px; min-width:0; }
+.ag-modal .form-label { margin-bottom:8px !important; }
+.ag-modal .btn:not(.btn-close) { font-size:16px !important; font-weight:400 !important; padding:6px 16px; line-height:24px; border-radius:4px; }
+.ag-modal .modal-footer { gap:8px; }
+.ag-modal .modal-footer > * { margin:0; }
+.ag-modal .modal-body .small { font-size:13px; font-weight:400; }
+.ag-modal .modal-body table th { font-size:16px; font-weight:600; padding:8px; }
+.ag-modal .modal-body table td { font-size:16px !important; font-weight:400; padding:8px; }
+.ag-modal .badge { font-size:12px !important; font-weight:400 !important; }
+.ag-modal .ag-section-title { font-size:14px !important; font-weight:600 !important; }
+@media(max-width:575.98px) {
+  .ag-modal .modal-footer,.ag-modal .modal-footer > div { flex-wrap:wrap; }
+  .ag-modal .modal-footer > div { width:100%; justify-content:flex-end; }
+}
+
+.ag-modal .modal-body h6 { font-size:14px !important; font-weight:600 !important; line-height:21px; }
+.ag-modal .modal-body .fw-bold:not(.form-label):not(.fs-4) { font-weight:600 !important; }
+.ag-modal :is(.form-control,.form-select) { border-color:#dee2e6; }
+.ag-modal :is(.form-control,.form-select):focus { border-color:#86b7fe; box-shadow:0 0 0 .25rem rgba(13,110,253,.25); }
+
+/* Explicit column geometry prevents content-driven expansion. */
+#assessmentsTable,#gradebookTable { table-layout:fixed; width:100%; }
+#assessmentsTable { min-width:1260px; }
+#gradebookTable { min-width:2020px; }
+#assessmentsTable col.ag-identity-col,#gradebookTable col.ag-identity-col { width:300px; }
+#assessmentsTable col.ag-metric-col { width:160px; }
+#gradebookTable col.ag-total-col { width:120px; }
+#gradebookTable col.ag-metric-col { width:100px; }
+:is(#assessmentsTable,#gradebookTable) tbody > tr { height:60px; }
+:is(#assessmentsTable,#gradebookTable) tbody > tr > td { height:60px; padding:8px !important; vertical-align:middle; }
+:is(#assessmentsTable,#gradebookTable) tbody > tr > td:first-child { padding-left:16px !important; padding-right:16px !important; }
+:is(#assessmentsTable,#gradebookTable) tbody > tr.table-primary { height:60px; }
+:is(#assessmentsTable,#gradebookTable) :is(th,td):first-child { box-shadow:none !important; border-right:1px solid #dee2e6 !important; }
+:is(#assessmentsTable,#gradebookTable) :is(th,td) { border-color:#dee2e6; }
+:is(#assessmentsTable,#gradebookTable) .ag-column-title { max-width:100%; }
+#assessmentsTable .ag-sort-button { max-width:100%; }
+#assessmentsTable .ag-sort-button .ag-column-title { min-width:0; }
+#gradebookTable .ag-score-frame { display:inline-flex; align-items:center; justify-content:center; position:relative; padding:7px; }
+#gradebookTable .ag-score-frame .ag-lms-marker { top:3px !important; right:3px !important; }

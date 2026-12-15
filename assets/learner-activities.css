@@ -28,3 +28,14 @@
 
 .learner-activities .la-toolbar { align-items:center; }
 .learner-activities .la-table td .la-secondary { margin-top:4px; }
+
+/* Activities starts directly with compact filters, without duplicate course identity. */
+.learner-activities .la-toolbar { grid-template-columns:minmax(0,280px) minmax(0,200px) auto; justify-content:start; }
+.learner-activities .la-search { width:100%; max-width:280px; }
+@media(max-width:767.98px) {
+  .learner-activities .la-toolbar { grid-template-columns:minmax(0,280px) auto; }
+  .learner-activities .la-search { grid-column:1/-1; }
+}
+@media(max-width:399.98px) {
+  .learner-activities .la-toolbar { grid-template-columns:minmax(0,1fr); }
+}

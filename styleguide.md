@@ -657,6 +657,10 @@ See the shared typography table in section1 for circular score weight500. This a
 
 ## 17. Study Planner — guided layout and approved button exception
 
+- Readiness displays a prominent score with percent (e.g. **50%**) and a smaller **out of 100%** target. Summary columns: three equal-width columns distribute metric groups edge-to-edge: first group anchored left, middle centred, last anchored right. Labels/icons and values align left in the first group, centre in the middle group and right in the last group, with no divider borders; retain centred alignment when stacked on mobile. Long pace values wrap within their column.
+- Lab groups retain a complete1px neutral outer outline including the bottom. Instructor notice uses Bootstrap warning-emphasis text16px/400,not secondary-grey text. Graded assessment columns:#48px,Name flexible,Availability190px,Result90px,Action128px. No nested vertical scroll; natural-height tables, horizontal overflow only at narrow widths.
+- Dashed connector is drawn between section nodes and ends at the final avatar centre: Certification Test in the modal,Graded Assessments in the seven-section Learner view.
+
 - Planner sections are freely accessible, not a sequential wizard. All section icons, labels and card borders use the same neutral styling; do not automatically highlight Step1 as current/active. The vertical dashed connector uses decorative downward chevrons (10×10px,2px stroke,#cbd5e1) centred on the line between section nodes. They are non-interactive and do not indicate required sequential completion.
 
 - Table framing: Lessons and Graded Assessments use one1px #dee2e6 outer frame with4px radius; Labs reuse their existing lesson-group border (no double frame). Light-grey headers and horizontal row separators; no vertical cell borders. Lab groups expand to natural height, with no nested vertical scrollbar; narrow screens may scroll horizontally to retain readable columns. Practice metadata “90 questions” and “Password protected” share one row,13px/400,8px gap, wrapping only when necessary.
@@ -696,3 +700,20 @@ See the shared typography table in section1 for circular score weight500. This a
 - Verification could not complete: accessibility click did not switch to Practice; direct coordinate interaction returned `noWindowsAvailable`. Browser connector inventory was empty.
 - Screenshot observation is not a computed-style measurement. Modal, responsive viewport and sort-direction visual checks remain blocked by that automation connection. No visual sign-off is claimed.
 - Source validation: inline JavaScript syntax passed; all five lesson activity sorts, reverse direction, Overall sorting and missing-last behavior passed. Eight ascending/descending indicator-state checks passed across Course sort types. These checks do not establish browser layout parity.
+
+## Assessments and Gradebook — approved shared report specifications
+
+- Implementation scope: `assets/assessment-gradebook.css` plus both report renderers and the three dedicated Gradebook modals. Shared search/menu rules continue to apply.
+- Primary table data16px/400; learner names16px/500; row numbers14px/400; secondary text13px/400; text badges12px/400. Identity avatars36×36px,initials13px/500. Icon-only LMS status markers retain14px dimensions and role-specific icons.
+- Sticky learner column300px,16px horizontal inset. Truncate names with full-title tooltips; preserve horizontal scrolling for metric columns. Assessment header48px; Gradebook grouped header rows retain46px each. Lesson/assessment headings16px/600,centred,controlled240px title width and full-title tooltip. Gradebook subheaders Cards/Quiz14px/400,sentence case,normal letter-spacing.
+- Class-average row: blue tint,1px separators,label16px/600,centred metric values. Gradebook total-points primary value16px/400; points annotation13px/400. Shared score dial renderer and500-weight values retained.
+- Assessments sort affordance: semantic keyboard button,outline chevron,8px title gap,reserved12px icon space. Unsorted icon appears on hover/focus; active sort direction remains visible and `aria-sort` reports ascending/descending. Bulk-action disclosure is separate from learner-name sorting.
+- Grade Breakdown & Overrides, Define Gradebook Schema and LMS Grade Synchronization use `.ag-modal`: white header/body/footer,16px padding,4px shell radius,title20px/600,header metadata14px/400,section labels14px/600,field labels/inputs/actions16px/400,metadata13px/400,badges12px/400. Inputs have visible labels or accessible names; footer actions wrap on mobile with8px gaps.
+- Course identity uses ICTv3 CyberSecurity Essentials,not CS-101/Section A. Existing1600-point allocation,score calculations,thresholds,override and sync logic remain unchanged. LMS content is prototype data; visual alignment does not establish a backend connection.
+
+
+### Assessments / Gradebook geometry correction
+
+- Both reports use explicit colgroups and fixed table layout: learner identity300px; Assessment metric columns160px each; Gradebook Total120px and activity columns100px each. Horizontal scrolling preserves these widths on narrow screens. Content cannot expand the identity column.
+- Body and class-average rows share60px minimum height and8px vertical padding; retain natural growth for enlarged text. Identity inset16px. Assessments single header48px; Gradebook grouped rows46px each.
+- Headers and scores share the column centre. Truncated titles fill available width with full-title tooltip. Sticky identity cells have one1px neutral boundary,no extra shadow. Gradebook LMS status markers sit in a symmetric7px score wrapper so overlays do not shift the score centre.

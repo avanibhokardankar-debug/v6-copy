@@ -260,3 +260,51 @@
 @media(max-width:575.98px) {
   :is(#studyPlannerModal, .study-planner-surface) .sp-timeline-step:not(:last-child)::after { left:9px; }
 }
+
+/* Overview hierarchy and alignment. */
+:is(#studyPlannerModal, .study-planner-surface) .sp-summary-grid > div:nth-child(2) { text-align:center; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-summary-grid > div:nth-child(3) { text-align:right; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-instructor-notice { color:var(--bs-warning-text-emphasis,#664d03); font-size:16px; font-weight:400; line-height:1.5; }
+/* Preserve one complete lab-group outline, including the final row. */
+:is(#studyPlannerModal, .study-planner-surface) .sp-lab-group { border:1px solid #dee2e6 !important; border-radius:4px; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-lab-table-wrap { border-radius:0 0 4px 4px; }
+/* Assessment tables expand naturally instead of creating nested vertical scroll. */
+:is(#studyPlannerModal, .study-planner-surface) .sp-assessment-wrap { height:auto !important; max-height:none !important; overflow:visible; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-assessment-table { width:100%; min-width:0; table-layout:fixed; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-assessment-table :is(th,td):first-child { width:48px !important; min-width:48px !important; max-width:48px !important; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-assessment-table td:nth-child(2) { overflow-wrap:anywhere; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-assessment-table td:nth-child(2) > .d-flex { flex-wrap:wrap !important; white-space:normal !important; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-assessment-lines .text-nowrap { white-space:normal !important; }
+/* Per-section connector stops at the centre of the final section avatar. */
+:is(#studyPlannerModal, .study-planner-surface) .sp-timeline::before { content:none; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-timeline-step:not(:last-child)::before { content:''; position:absolute; left:21px; top:22px; bottom:-38px; border-left:2px dashed #cbd5e1; pointer-events:none; }
+@media(max-width:767.98px) {
+  :is(#studyPlannerModal, .study-planner-surface) .sp-assessment-wrap { overflow-x:auto; }
+  :is(#studyPlannerModal, .study-planner-surface) .sp-assessment-table { min-width:680px; }
+}
+@media(max-width:575.98px) {
+  :is(#studyPlannerModal, .study-planner-surface) .sp-summary-grid > div:nth-child(n) { text-align:left; }
+  :is(#studyPlannerModal, .study-planner-surface) .sp-timeline-step:not(:last-child)::before { left:13px; top:14px; bottom:-30px; }
+}
+
+/* All overview metrics share one alignment without divider decoration. */
+:is(#studyPlannerModal, .study-planner-surface) .sp-summary-grid > div:nth-child(n) { text-align:center; border:0; padding-left:0; align-items:center; }
+@media(max-width:575.98px) {
+  :is(#studyPlannerModal, .study-planner-surface) .sp-summary-grid > div + div { border:0; padding-top:0; }
+}
+
+:is(#studyPlannerModal, .study-planner-surface) .sp-summary-grid > div dd { max-width:100%; overflow-wrap:break-word; }
+
+/* Distribute metric groups to the content edges while centring each group's text. */
+:is(#studyPlannerModal, .study-planner-surface) .sp-summary-grid > div:first-child { justify-self:start; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-summary-grid > div:nth-child(2) { justify-self:center; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-summary-grid > div:last-child { justify-self:end; }
+@media(max-width:575.98px) {
+  :is(#studyPlannerModal, .study-planner-surface) .sp-summary-grid > div:nth-child(n) { justify-self:center; }
+}
+
+:is(#studyPlannerModal, .study-planner-surface) .sp-summary-grid > div:first-child { text-align:left; align-items:flex-start; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-summary-grid > div:last-child { text-align:right; align-items:flex-end; }
+@media(max-width:575.98px) {
+  :is(#studyPlannerModal, .study-planner-surface) .sp-summary-grid > div:nth-child(n) { text-align:center; align-items:center; }
+}

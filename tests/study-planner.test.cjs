@@ -67,9 +67,9 @@ assert.equal(get('learner-spAttemptResult').hidden,true);
 console.log('Passed: completed-attempt menus, first-attempt result and close behavior.');
 
 planner.open('Jackie Zhang',{readiness:50});
-assert.ok(get('studyPlannerBody').innerHTML.includes('>50<span class="sp-progress-target">/100%</span>'));
+assert.ok(get('studyPlannerBody').innerHTML.includes('>50%</strong><span class="sp-progress-target">out of 100%</span>'));
 planner.mount(inline,'Maria Schneider',{readiness:20});
-assert.ok(inline.innerHTML.includes('>20<span class="sp-progress-target">/100%</span>'));
+assert.ok(inline.innerHTML.includes('>20%</strong><span class="sp-progress-target">out of 100%</span>'));
 console.log('Passed: per-learner readiness in modal and Learner tab.');
 
 planner.open('Jackie Zhang',{readiness:50,completion:40});
