@@ -27108,6 +27108,8 @@
       const ctaBtn = document.getElementById('retestCtaBtn');
       btnRetest?.setAttribute('aria-pressed', String(mode === 'retest'));
       btnNew?.setAttribute('aria-pressed', String(mode !== 'retest'));
+      btnRetest?.setAttribute('aria-selected', String(mode === 'retest'));
+      btnNew?.setAttribute('aria-selected', String(mode !== 'retest'));
 
       if (mode === 'retest') {
         if (btnRetest) btnRetest.classList.add('active');
@@ -27118,7 +27120,7 @@
         if (btnRetest) btnRetest.classList.remove('active');
         if (btnNew) btnNew.classList.add('active');
         if (desc) desc.textContent = 'Grant a brand-new test attempt with fresh randomized items.';
-        if (ctaBtn) ctaBtn.innerHTML = '<i class="bi bi-plus-circle me-1"></i><span>Assign New Test</span>';
+        if (ctaBtn) ctaBtn.innerHTML = '<i class="bi bi-plus-circle me-1"></i><span>New test</span>';
       }
     }
 
@@ -27408,10 +27410,10 @@
 
       // 3. QUIZ REPORT — Polished UI
       else if (subType === 'Quiz') {
-        if (titleEl) titleEl.textContent = 'Quiz Report';
+        const assessment = currentDrilldown.assessmentKey ? courseAssessmentsList.find(item => item.key === currentDrilldown.assessmentKey) : null;
+        if (titleEl) titleEl.textContent = assessment ? assessment.title : 'Quiz Report';
         if (subEl) subEl.textContent = 'Learner: ' + stu.name;
 
-        const assessment = currentDrilldown.assessmentKey ? courseAssessmentsList.find(item => item.key === currentDrilldown.assessmentKey) : null;
         const assessmentScore = assessment ? getStudentAssessmentScore(stu, assessment.key) : null;
         const quizScore = assessment ? assessmentScore : (getQuizScore(lessonData?.quiz, lessonData) ?? 85);
         const quizTitle = assessment ? assessment.title : `Interactive Quiz: ${fullLessonTitle.replace(/^Lesson\s+(\d+):\s*/i, '$1. ')}`;
@@ -27501,9 +27503,9 @@
           <!-- Re-test Form Surface -->
           <div class="border rounded-1 p-3 bg-white">
             <div class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-2">
-              <div class="nav nav-tabs w-100" role="group" aria-label="Test assignment mode">
-                <button type="button" class="nav-link active" aria-pressed="true" id="btnModeRetest" onclick="switchRetestTab('retest')">Re-test</button>
-                <button type="button" class="nav-link" aria-pressed="false" id="btnModeNew" onclick="switchRetestTab('new')">${assessment ? 'New assessment' : 'New Test'}</button>
+              <div class="account-report-tabs w-100" role="tablist" aria-label="Test assignment mode">
+                <button type="button" class="account-report-tab active" role="tab" aria-selected="true" aria-pressed="true" id="btnModeRetest" onclick="switchRetestTab('retest')">Re-test</button>
+                <button type="button" class="account-report-tab" role="tab" aria-selected="false" aria-pressed="false" id="btnModeNew" onclick="switchRetestTab('new')">New test</button>
               </div>
             </div>
             <div class="text-secondary small mb-3 d-flex align-items-center gap-1">

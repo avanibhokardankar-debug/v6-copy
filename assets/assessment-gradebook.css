@@ -66,8 +66,38 @@
 #gradebookTable .ag-score-frame { display:inline-flex; align-items:center; justify-content:center; position:relative; padding:7px; }
 #gradebookTable .ag-score-frame .ag-lms-marker { top:3px !important; right:3px !important; }
 
+/* Gradebook score columns read as one continuous matrix; keep only the identity boundary. */
+#gradebookTable thead tr:nth-child(2) th:not(.border-start),
+#gradebookTable tbody td:not(.border-start) { border-left:0 !important; }
+
+/* Cards are the first half of each lesson pair; their internal right edge stays open. */
+#gradebookTable thead tr:nth-child(2) th:nth-child(2n+1),
+#gradebookTable tbody td:nth-child(2n+1) { border-right:0 !important; }
+#gradebookTable thead tr:nth-child(2) th:nth-child(-n+12) > div::after { content:'(100)'; display:block; font-size:11px; font-weight:400; line-height:14px; }
+
 /* Shared report score trigger focus. */
 .ag-report-trigger:focus-visible { outline:2px solid #0d6efd; outline-offset:4px; border-radius:50%; }
 #activityDrilldownModal .modal-header { align-items:flex-start; }
 #activityDrilldownModal .modal-header .btn-close { margin:4px 0 0 !important; padding:0 !important; flex-shrink:0; }
 #activityDrilldownModal .quiz-attempts-table th { font-size:14px !important; font-weight:600 !important; }
+
+/* Report assignment tabs follow the underlined account-tab pattern. */
+#activityDrilldownModal .account-report-tabs { display:flex; align-items:flex-end; gap:24px; border-bottom:1px solid #dee2e6; }
+#activityDrilldownModal .account-report-tab { appearance:none; border:0; border-bottom:3px solid transparent; background:transparent; color:#6c757d; padding:10px 0 9px; margin-bottom:-1px; font-size:16px; font-weight:400; line-height:24px; }
+#activityDrilldownModal .account-report-tab:hover { color:#0d6efd; }
+#activityDrilldownModal .account-report-tab.active,
+#activityDrilldownModal .account-report-tab[aria-selected="true"] { color:#0d6efd; border-bottom-color:#0d6efd; font-weight:600; }
+#activityDrilldownModal .account-report-tab:focus-visible { outline:2px solid #0d6efd; outline-offset:2px; }
+#activityDrilldownModal #retestCtaBtn { white-space:nowrap; min-width:132px; }
+#activityDrilldownModal #retestStart,
+#activityDrilldownModal #retestDue,
+#activityDrilldownModal #retestDuration,
+#activityDrilldownModal #retestDuration ~ .input-group-text { height:38px; font-size:16px; font-weight:400; }
+#activityDrilldownModal label[for="retestStart"],
+#activityDrilldownModal label[for="retestDue"],
+#activityDrilldownModal label[for="retestDuration"] { display:block; margin-bottom:8px !important; font-size:16px; font-weight:400; line-height:24px; }
+#activityDrilldownModal #retestCtaBtn { min-height:38px; height:38px; font-size:16px; font-weight:400 !important; }
+@media (max-width:575.98px) {
+  #activityDrilldownModal .account-report-tabs { gap:20px; }
+  #activityDrilldownModal .account-report-tab { font-size:14px; line-height:21px; }
+}
