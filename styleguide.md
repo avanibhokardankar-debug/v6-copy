@@ -717,3 +717,9 @@ See the shared typography table in section1 for circular score weight500. This a
 - Both reports use explicit colgroups and fixed table layout: learner identity300px; Assessment metric columns160px each; Gradebook Total120px and activity columns100px each. Horizontal scrolling preserves these widths on narrow screens. Content cannot expand the identity column.
 - Body and class-average rows share60px minimum height and8px vertical padding; retain natural growth for enlarged text. Identity inset16px. Assessments single header48px; Gradebook grouped rows46px each.
 - Headers and scores share the column centre. Truncated titles fill available width with full-title tooltip. Sticky identity cells have one1px neutral boundary,no extra shadow. Gradebook LMS status markers sit in a symmetric7px score wrapper so overlays do not shift the score centre.
+
+### Assessment attempt report
+- Assessment score circles reuse the existing Quiz Report (`activityDrilldownModal`) and renderer. Do not create a separate assessment modal. Class averages remain non-interactive.
+- Keep the shared Attempts history, Date & Time, Detail, Items, Performance and Actions table, existing three-dot menus, Re-test / New assessment tabs, dates, duration and Close footer.
+- Bind learner, assessment title and score to the clicked circle. Unattempted assessments show an empty history and disable Re-test; course quizzes retain their own context.
+- Shared modal title20px/600, learner metadata14px/400, table headers14px/600, content16px/400, secondary text13px/400 and buttons16px/400. Close is top-aligned inside the header inset.

@@ -27033,6 +27033,7 @@
     };
 
     function openActivityDrilldown(subType, lessonIdx, studentIdx, targetLabId) {
+      currentDrilldown.assessmentKey = null;
       currentDrilldown.subType = subType;
       currentDrilldown.lessonIdx = lessonIdx;
       currentDrilldown.studentIdx = studentIdx;
@@ -27410,8 +27411,10 @@
         if (titleEl) titleEl.textContent = 'Quiz Report';
         if (subEl) subEl.textContent = 'Learner: ' + stu.name;
 
-        const quizScore = getQuizScore(lessonData?.quiz, lessonData) ?? 85;
-        const quizTitle = `Interactive Quiz: ${fullLessonTitle.replace(/^Lesson\s+(\d+):\s*/i, '$1. ')}`;
+        const assessment = currentDrilldown.assessmentKey ? courseAssessmentsList.find(item => item.key === currentDrilldown.assessmentKey) : null;
+        const assessmentScore = assessment ? getStudentAssessmentScore(stu, assessment.key) : null;
+        const quizScore = assessment ? assessmentScore : (getQuizScore(lessonData?.quiz, lessonData) ?? 85);
+        const quizTitle = assessment ? assessment.title : `Interactive Quiz: ${fullLessonTitle.replace(/^Lesson\s+(\d+):\s*/i, '$1. ')}`;
 
         let html = `
           <!-- Attempts Summary Header -->
@@ -27428,7 +27431,7 @@
                   <th class="py-2 ps-3 text-nowrap fw-semibold text-secondary">Date &amp; Time</th>
                   <th class="py-2 fw-semibold text-secondary">Detail</th>
                   <th class="py-2 text-center text-nowrap fw-semibold text-secondary">Items</th>
-                  <th class="py-2 text-center text-nowrap fw-semibold text-secondary">Score</th>
+                  <th class="py-2 text-center text-nowrap fw-semibold text-secondary">Performance</th>
                   <th class="py-2 text-center px-3 text-nowrap fw-semibold text-secondary">Actions</th>
                 </tr>
               </thead>
@@ -27439,7 +27442,7 @@
                     <div class="text-secondary" style="font-size: 13px;">03:06 PM CST</div>
                   </td>
                   <td class="py-2">
-                    <div class="fw-medium text-dark" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="${escapeHtml(quizTitle)}" tabindex="0">Interactive Quiz</div>
+                    <div class="fw-medium text-dark" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="${escapeHtml(quizTitle)}" tabindex="0">${escapeHtml(assessment ? assessment.title : 'Interactive Quiz')}</div>
                     <span class="badge bg-danger-subtle text-danger-emphasis border border-danger-subtle rounded-1 small fw-normal mt-1">TEST MODE</span>
                   </td>
                   <td class="py-2 text-center fw-medium">20</td>
@@ -27468,7 +27471,7 @@
                     <div class="text-secondary" style="font-size: 13px;">03:17 PM CST</div>
                   </td>
                   <td class="py-2">
-                    <div class="fw-medium text-dark" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="${escapeHtml(quizTitle)}" tabindex="0">Interactive Quiz</div>
+                    <div class="fw-medium text-dark" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="${escapeHtml(quizTitle)}" tabindex="0">${escapeHtml(assessment ? assessment.title : 'Interactive Quiz')}</div>
                     <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle rounded-1 small fw-normal mt-1">LEARN MODE</span>
                   </td>
                   <td class="py-2 text-center fw-medium">20</td>
@@ -27500,7 +27503,7 @@
             <div class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-2">
               <div class="nav nav-tabs w-100" role="group" aria-label="Test assignment mode">
                 <button type="button" class="nav-link active" aria-pressed="true" id="btnModeRetest" onclick="switchRetestTab('retest')">Re-test</button>
-                <button type="button" class="nav-link" aria-pressed="false" id="btnModeNew" onclick="switchRetestTab('new')">New Test</button>
+                <button type="button" class="nav-link" aria-pressed="false" id="btnModeNew" onclick="switchRetestTab('new')">${assessment ? 'New assessment' : 'New Test'}</button>
               </div>
             </div>
             <div class="text-secondary small mb-3 d-flex align-items-center gap-1">
@@ -27536,6 +27539,12 @@
 
         if (bodyEl) {
           bodyEl.innerHTML = html;
+          if (assessment && assessmentScore == null) {
+            bodyEl.querySelector('.quiz-attempts-table tbody').innerHTML = '<tr><td colspan="5" class="text-center text-secondary py-3">No completed attempts yet.</td></tr>';
+            bodyEl.querySelector('.badge.rounded-pill').textContent = '0 Attempts';
+            document.getElementById('btnModeRetest').disabled = true;
+            switchRetestTab('new');
+          }
           bindBootstrapTooltipsWithin(bodyEl);
         }
       }
@@ -30753,11 +30762,12 @@
           const safeScoreTooltip = escapeHtml(scoreTooltip);
           row += `
             <td class="py-2 px-3 text-center border-start align-middle text-nowrap">
-              <span class="d-inline-flex align-items-center justify-content-center"
+              <button type="button" class="btn border-0 p-0 d-inline-flex align-items-center justify-content-center ag-report-trigger"
+                    onclick="openAssessmentReport(${si}, '${test.key}')"
                     data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="${safeScoreTooltip}"
-                    tabindex="0" role="img" aria-label="${safeScoreTooltip}">
+                    aria-label="${escapeHtml(test.title)} report for ${escapeHtml(stu.name)}: ${safeScoreTooltip}">
                 ${makeMetricDonut(score)}
-              </span>
+              </button>
             </td>`;
         });
 
@@ -30877,6 +30887,7 @@
     });
   </script>
 
+  <script src="assets/assessment-report.js"></script>
 </body>
 
 </html>
