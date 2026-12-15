@@ -1,6 +1,6 @@
 # Platform UI style guide — Roster and Course
 
-Version 1.7 · 14 December 2026 · Source: `index.html` and the latest approved design decisions.
+Version 1.8 · 15 December 2026 · Source: `index.html` and the latest approved design decisions.
 
 This is the authoritative specification for shared components, Roster and Course. Each component has one current specification; historical decisions are explicitly separated below.
 
@@ -42,7 +42,8 @@ Use Bootstrap classes first. Exact 12px, 13px, 29.4px and fixed component dimens
 | Modal section heading | 14px | 600 | 16.8px | `<h6 class="small fw-semibold text-secondary mb-2">` |
 | Modal form label | 16px | 400 | 24px | `form-label fs-6 fw-normal mb-2` |
 | Standard input/select text | 16px | 400 | 24px | `form-control` / `form-select` |
-| Text button / tab | 16px | 400; active tab 600 | 24px | `fs-6`; active `fw-semibold` |
+| Secondary text button | 14px | 400 | 21px | `btn btn-link`; scoped 14px rule, e.g. + Add email |
+| Tab | 16px | 400; active tab 600 | 24px | `fs-6`; active `fw-semibold` |
 | Helper/instruction | 12px | 400 | 18px standard | `.ui-helper-text`; existing code fixes size, not every line-height |
 | Table header | 16px | 600 | 24px | `fw-semibold`; existing global header rule |
 | Roster table sub-header | 13px | 400 | 19.5px standard | Scoped header override; not the modal metadata size |
@@ -246,7 +247,7 @@ Bootstrap breakpoints matter: `modal-lg` reaches 800px at ≥992px. At 576–991
 | Secondary / Cancel | 16px / 400 | `btn btn-outline-primary fs-6 rounded-1 px-3` | Dismiss / secondary action |
 | Destructive | 16px / 400 | `btn btn-danger fs-6 rounded-1 px-3` | Final Reset Course / Unlink Learner |
 | Back / neutral | 16px / 400 | `btn btn-outline-secondary fs-6 rounded-1` | Back to editing |
-| Inline text | 16px / 400 | `btn btn-link fs-6 text-decoration-none p-0` | Optional Cc/Bcc / contextual actions |
+| Secondary inline text | **14px / 400** | `btn btn-link text-decoration-none p-0`; scoped font-size 14px, no `fs-6` | Contextual text actions such as + Add email. Other modal buttons remain 16px / 400. |
 | Icon only | Icon 14–20px by role | `btn ... p-1`, accessible label | Compact control, not a text-button size exception to be copied blindly |
 | Modal cross | 16px | `btn-close p-0` | Dismiss modal |
 | Cc/Bcc row cross | 14px current | `btn-close small p-0 mt-1` | Only dismisses an empty row |
@@ -256,6 +257,52 @@ Standard text button height: **38px** = 24px text line + 6px top/bottom padding 
 Existing `btn-sm fs-6` combinations retain compact padding while restoring 16px text; they are not equivalent to a standard 38px button. Keep only for intentional compact controls; modal footer buttons should use the standard combination.
 
 States: normal, hover, focus-visible, active and disabled. Use native `disabled` for unavailable buttons. An action that has not connected to a backend must not claim success.
+
+### Selection status chip — reusable component
+
+**Purpose:** Display whether a related item is included through its parent selection. For example, selecting a lesson includes its Quiz and Cards. The chip reports state; it is not a button, checkbox, or independently selectable control.
+
+| Property | Exact specification | Bootstrap classes / implementation |
+| --- | --- | --- |
+| Element | Non-interactive `span` | No `btn`, `role="button"`, `tabindex`, or click handler |
+| Typography | **12px / 400**, line-height **18px (1.5)** | Component CSS below; avoid `.badge` default bold weight and line-height |
+| Layout | Inline flex, vertically centered; no text wrapping | `d-inline-flex align-items-center text-nowrap` |
+| Padding | **4px vertical / 8px horizontal** | `py-1 px-2` |
+| Border | **1px solid** | `border` |
+| Radius | **4px** | `rounded-1` |
+| Icon | **12px**, decorative | Bootstrap Icons; `aria-hidden="true"` |
+| Icon–label gap | **4px** | `gap-1` |
+| Adjacent chips gap | **8px** | Parent `d-flex gap-2`; use `flex-wrap` where needed |
+| Selected | Check icon; text **#0d6efd**, background **#cfe2ff**, border **#9ec5fe** | `bi-check-lg`, `text-primary bg-primary-subtle border-primary-subtle` |
+| Unselected | Dash icon; text **#6c757d**, white background, border **#dee2e6** | `bi-dash`, `text-secondary bg-white border-secondary-subtle` |
+| Height | **28px natural height**: 18px line + 8px padding + 2px border | Do not force a fixed height or width |
+| Interaction | Default cursor; no hover, focus, pressed, or disabled styling | Do not use `aria-pressed`, `aria-checked`, or `disabled` |
+| Accessible state | Include state in readable text | Append `visually-hidden` text: “selected with lesson” / “not selected” |
+
+```css
+.selection-status-chip {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+```
+
+```html
+<div class="d-flex flex-wrap gap-2">
+  <!-- Selected through the parent lesson -->
+  <span class="selection-status-chip d-inline-flex align-items-center text-nowrap gap-1 border rounded-1 px-2 py-1 text-primary bg-primary-subtle border-primary-subtle">
+    <i class="bi bi-check-lg" aria-hidden="true"></i>
+    <span>Quiz</span><span class="visually-hidden"> selected with lesson</span>
+  </span>
+  <!-- Not included -->
+  <span class="selection-status-chip d-inline-flex align-items-center text-nowrap gap-1 border rounded-1 px-2 py-1 text-secondary bg-white border-secondary-subtle">
+    <i class="bi bi-dash" aria-hidden="true"></i>
+    <span>Cards</span><span class="visually-hidden"> not selected</span>
+  </span>
+</div>
+```
+
+Update the icon, state classes, and accessible state text together whenever the parent selection changes. Both Quiz and Cards follow their lesson state in Reset Course. Do not add separate chip interactions or an explanatory paragraph. These metrics are separate from attribute badges and from the 14px secondary text-button rule. The current Reset Course implementation uses `.reset-included-state` for this component; `.selection-status-chip` is the reusable class name for new usage.
 
 ## 8. Inputs and form states
 
@@ -275,7 +322,17 @@ States: normal, hover, focus-visible, active and disabled. Use native `disabled`
 | Checkbox | Native Bootstrap, default 1em square | `form-check-input`; actual size follows local font (16px normally, 14px in reset matrix) |
 | Switch | Default about 32 × 16px at 16px font | `form-check form-switch`, checkbox `role="switch"` |
 
-Normal Bootstrap text-input padding is 6px vertical and 12px horizontal; 1px border, 4px radius. Select uses extra right padding for its arrow. Default placeholder color is Bootstrap secondary text, not a manually invented grey.
+Normal Bootstrap text-input padding is 6px vertical and 12px horizontal; 1px border, 4px radius. Select uses extra right padding for its arrow. Placeholder text is **#909090 at opacity 1** across all tabs and modals, including search, password, email, number inputs and textareas. This is a fixed shared rule: individual tabs, modals and components must not override the placeholder color or opacity. Use the shared application token `--app-placeholder-color`; Bootstrap has no utility class that targets `::placeholder`. Entered values retain the normal body text color. Native date-format hints and select options are not CSS placeholders.
+
+```css
+:root { --app-placeholder-color: #909090; }
+input::placeholder,
+textarea::placeholder,
+.form-control::placeholder {
+  color: var(--app-placeholder-color);
+  opacity: 1;
+}
+```
 
 - Label-to-control gap: 8px; ordinary form gutter: 16px.
 - Error: `is-invalid`, `invalid-feedback`, `aria-invalid`, `aria-describedby`; show field-specific guidance.
@@ -358,8 +415,8 @@ Normal Bootstrap text-input padding is 6px vertical and 12px horizontal; 1px bor
 - Expanded content: `p-3`; options 14px/400. Category cards 4px radius, 8px gap.
 - Show selection count only after a selection; zero counters hidden. Expand arrow follows actual expanded state.
 - No Select all / Clear selection links (removed by approval).
-- Lesson matrix: headers 16px/600, rows 14px/400/1.4, 8px cell padding, auto row heights; first column 58%; activity columns centered.
-- Lesson checkbox selects Reading + Quiz + Flashcards; individual activities directly selectable. Parent states checked / unchecked / indeterminate.
+- Expanded lessons: a compact checkbox list, 14px/400, with one checkbox per lesson. No Reading column or separate Quiz/Flashcards controls. Each row shows non-interactive Quiz and Cards indicators (12px/400): a muted dash when unselected, blue checked indicators when the lesson is selected. Do not require an explanatory paragraph to communicate inclusion.
+- A lesson is one bundled selection: its quiz and flashcards are included automatically and cannot be selected independently. Counts and review list count lessons, not separate activities. Category checkbox supports checked / unchecked / indeterminate states.
 - Others: PrepEngine and Bookmarks & annotations.
 - Assignments: learner email in 14px metadata; only test-name checkboxes. No attempt-history, rubric or response sub-options.
 - Current fallback assignment names: Test 1, Test 02, CSS Manual Selection. Sample badges removed by request; records are still **dummy data** unless integration supplies `window.resetAssignmentRecords`.
@@ -501,7 +558,7 @@ These Course specifications reuse shared Roster typography. The approved Course 
 | --- | --- | --- |
 | Main navigation |16px; inactive400, active600 | Existing main navigation retained |
 | Course sub-tabs | **16px; inactive400, active600** | `#activityFilterGroup .activity-pill`;6px vertical/16px horizontal padding; nowrap horizontal overflow |
-| Lesson/group heading | **16px/600** | `fw-semibold`; bounded title width based on100px activity columns; ellipsis; native full-title tooltip |
+| Lesson/group heading | **16px/600** | `fw-semibold`; bounded title block centered across the full lesson group using `margin-inline:auto` and `text-align:center`; ellipsis and native full-title tooltip retained. Width baseline follows the activity-column rules below |
 | Activity sub-header | **14px/400** | Sentence case: Reading, Cards, Quiz, Checks, Labs; no uppercase transform or letter-spacing |
 | Learner name | **16px/500** | Same identity typography as Roster; scoped rule overrides report-wide sizing |
 | Row number | **14px/400** | `.row-number` |
@@ -570,14 +627,30 @@ Activity sorting toggles descending/ascending; missing/unattempted values stay l
 
 See the shared typography table in section1 for circular score weight500. This applies to static and generated values, including class averages and modal dials; it does not change KPI typography.
 
-## 17. Decision history — retained, not current duplicate specifications
+## 17. Study Planner — guided layout and approved button exception
+
+- Step 4 title: **Labs**. No lesson search/filter inside this section; all labs remain grouped by lesson. Lab-group lesson headings **16px/600/24px**; lab table headers **14px/600/21px**. These rules apply to both modal and Learner tab.
+
+- Preserve all9 steps,29 guidance bullets,21 lesson entries,148 labs,2 practice tests and3 graded assessments from the supplied reference.
+- **Study Planner buttons:14px/400**, including lesson actions, Start, toolbar actions and footer buttons. Scoped to `#studyPlannerModal` and `.study-planner-surface` (Learner tab); **other modal buttons remain16px/400**.
+- Lab-title action links remain primary table content16px/400; they are not styled as compact text buttons. Header close icon retains the shared16px icon role.
+- Repeated lesson actions use compact single-line controls:4px vertical/8px horizontal padding,22px line-height,32px minimum height. No activity/data removed.
+- Modal title20px/600; learner metadata14px/400; all nine step headings **16px/600/24px**; guidance bullet points **14px/400/21px**; primary content16px/400; secondary metadata13px/400; badges12px/400; standard fields16px/400.
+- Step-heading and guidance typography is an approved Study Planner-specific exception, shared by the modal, Learner → Study Planner and PDF output. Other modal section headings keep their existing rules. Form labels and inputs remain **16px/400/24px**; step-number labels12px/400 and supporting descriptions13px/400 remain unchanged.
+- Guided layout: connected left timeline, white bordered4px-radius cards,16px card padding/gaps; all steps and lab groups initially expanded.
+- Summary shows course, completion, readiness/target, estimated completion and pace **once**. No “Reference snapshot” label or duplicate narrative alert.
+- Compact toolbar: Search planner, step selector, Pending only and View options share one desktop row. Accessible labels remain; Expand all, Collapse all and Clear filters are available in View options. On mobile controls wrap with search on its own row.
+- Search and lab-lesson filtering do not remove source records. Save as PDF prints all steps/rows regardless of screen filtering/collapse state.
+- Goal edits/bookmarks are session-local; launch actions remain previews until a service is connected.
+
+## 18. Decision history — retained, not current duplicate specifications
 
 - **Chevrons removed:** earlier requests removed permanent chevrons from Labs, then Practice/Play. Retained as history.
 - **Hover chevrons:** later approval restored thin hover/focus sort chevrons. The current scope and active-direction visibility are defined in section16; Labs excludes all non-learner sorting.
 - **Original100px width:** retained as the activity-column baseline.
 - **Content-based width:** refines that baseline to accommodate labels/icons/padding; these rules serve different purposes and apply together.
 
-## 18. Browser verification record
+## 19. Browser verification record
 
 - Desktop Course/Interactive Lessons screenshot was obtained from the local prototype on14-Dec-2026. It showed the frozen learner column, lesson groups, score circles and identity rows.
 - Verification could not complete: accessibility click did not switch to Practice; direct coordinate interaction returned `noWindowsAvailable`. Browser connector inventory was empty.

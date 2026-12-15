@@ -1311,7 +1311,7 @@
       font-weight: 400;
     }
 
-    table:not(.quiz-attempts-table):not(#rosterTable):not(#courseTable):not(.reset-selection-table):not(.course-report-table) tbody td {
+    table:not(.quiz-attempts-table):not(#rosterTable):not(#courseTable):not(.reset-selection-table):not(.course-report-table):not(.study-planner-table) tbody td {
       font-size: 16px !important;
       font-weight: 400 !important;
     }
@@ -1502,6 +1502,18 @@
     :is(.roster-modal, .course-modal) .btn:not(.btn-close) { font-size: 16px; font-weight: 400; }
     :is(.roster-modal, .course-modal) .modal-footer { justify-content: flex-end; gap: 8px; }
     :is(.roster-modal, .course-modal) .modal-footer > * { margin: 0; }
+    /* Shared placeholder token for every tab, modal and dynamically rendered field. */
+    :root { --app-placeholder-color: #909090; }
+    input::placeholder,
+    textarea::placeholder,
+    .form-control::placeholder {
+      color: var(--app-placeholder-color);
+      opacity: 1;
+    }
+    #changePasswordModal button[aria-controls="manageEmailModal"] {
+      font-size: 14px;
+      font-weight: 400;
+    }
     #accountSettingsTabs { overflow-x: auto; }
     #accountSettingsTabs .nav-item { flex: 0 0 auto; }
     #accountSettingsTabs .nav-link { font-size: 16px; white-space: nowrap; }
@@ -1536,7 +1548,7 @@
       letter-spacing: normal; text-transform: none !important;
     }
     #courseTable thead tr:first-child th { font-size: 16px !important; font-weight: 600; }
-    #courseTable .course-column-title { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #courseTable .course-column-title { max-width: 100%; margin-inline: auto; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     #courseTable tbody td { font-size: 16px; font-weight: 400; }
     #courseTable tbody td:first-child a[data-bs-title] { font-size: 16px !important; font-weight: 500 !important; }
     #courseTable tbody td:first-child .row-number { font-size: 14px !important; font-weight: 400 !important; }
@@ -1703,6 +1715,7 @@
     }
     .test-analysis-report th.text-start .test-analysis-sort-label { padding-left: 0; }
   </style>
+  <link rel="stylesheet" href="assets/study-planner.css">
 </head>
 
 <body class="bg-white text-dark">
@@ -15188,18 +15201,18 @@
   </div>
 
   <!-- 7A. STUDY PLANNER MODAL -->
-  <div class="modal fade roster-modal" id="studyPlannerModal" tabindex="-1" aria-labelledby="studyPlannerTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+  <div class="modal fade roster-modal study-planner-surface" id="studyPlannerModal" tabindex="-1" aria-labelledby="studyPlannerTitle" aria-describedby="studyPlannerLearner" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content shadow border-0 rounded-1">
-        <div class="modal-header border-bottom rounded-top-1 p-3 bg-white">
-          <h5 class="modal-title mb-0 text-dark fs-5 fw-semibold" id="studyPlannerTitle">Study Planner</h5>
-          <button type="button" class="btn-close shadow-none ms-auto me-0 my-0 p-0 flex-shrink-0" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-header border-bottom p-3 bg-white">
+          <div class="flex-grow-1 me-3"><h5 class="modal-title mb-0 fs-5 fw-semibold" id="studyPlannerTitle">Study Planner</h5><p class="small text-secondary mt-1 mb-0" id="studyPlannerLearner"></p></div>
+          <button type="button" class="btn-close shadow-none align-self-start mt-1 m-0 p-0" data-bs-dismiss="modal" aria-label="Close Study Planner"></button>
         </div>
-        <div class="modal-body text-center text-secondary p-3 bg-white" id="studyPlannerBody">
-          <p class="mb-0 fs-6">Modal as per the actual study planner</p>
-        </div>
-        <div class="modal-footer border-top rounded-bottom-1 d-flex justify-content-end p-3 bg-white gap-2">
-          <button type="button" class="btn fs-6 btn-outline-primary px-3 m-0 rounded-1" data-bs-dismiss="modal">Close</button>
+        <div class="modal-body p-3 bg-white" id="studyPlannerBody"></div>
+        <div class="modal-footer border-top p-3 bg-white gap-2">
+          <p id="spFeedback" class="text-secondary mb-0" role="status" aria-live="polite"></p>
+          <button type="button" class="btn btn-outline-primary fs-6 rounded-1 px-3 m-0" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary fs-6 rounded-1 px-3 m-0" onclick="StudyPlanner.print()"><i class="bi bi-file-earmark-pdf me-1" aria-hidden="true"></i>Save as PDF</button>
         </div>
       </div>
     </div>
@@ -15522,14 +15535,15 @@
           <ul class="nav nav-underline flex-nowrap border-bottom mb-3 gap-2" id="accountSettingsTabs" role="tablist" aria-label="Learner account settings">
             <li class="nav-item" role="presentation"><button class="nav-link px-3 py-2 text-secondary" id="account-info-tab" data-bs-toggle="pill" data-bs-target="#account-info-pane" type="button" role="tab" aria-controls="account-info-pane" aria-selected="false" onclick="setAccountAction('info')">Personal Info</button></li>
             <li class="nav-item" role="presentation"><button class="nav-link px-3 py-2 active text-primary fw-semibold" id="account-password-tab" data-bs-toggle="pill" data-bs-target="#account-password-pane" type="button" role="tab" aria-controls="account-password-pane" aria-selected="true" onclick="setAccountAction('password')">Change Password</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link px-3 py-2 text-secondary" id="account-reset-tab" data-bs-toggle="pill" data-bs-target="#account-reset-pane" type="button" role="tab" aria-controls="account-reset-pane" aria-selected="false" onclick="setAccountAction('reset')">Reset Password Link</button></li>
           </ul>
           <div class="tab-content">
             <div class="tab-pane fade" id="account-info-pane" role="tabpanel" aria-labelledby="account-info-tab" tabindex="0"><form class="pb-3" id="accountInfoForm" onsubmit="event.preventDefault(); submitAccountAction();"><div class="d-flex align-items-center gap-3 border-bottom pb-3 mb-4">
               <span class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center fs-5 fw-medium flex-shrink-0" id="accountProfileInitials" style="width: 48px; height: 48px;" aria-hidden="true">--</span>
               <div class="overflow-hidden"><div class="fs-6 fw-semibold text-break" id="accountProfileName"></div><div class="small text-secondary text-break" id="accountProfileEmail"></div></div>
-            </div><section class="mb-4" aria-label="Basic information"><h6 class="small fw-semibold text-secondary mb-2">Basic information</h6><div class="row g-3"><div class="col-12 col-sm-6 col-lg-4"><label for="accountFirstName" class="form-label mb-2">First name <span class="text-danger" aria-hidden="true">*</span></label><input required type="text" class="form-control rounded-1" id="accountFirstName"></div><div class="col-12 col-sm-6 col-lg-4"><label for="accountLastName" class="form-label mb-2">Last name <span class="text-danger" aria-hidden="true">*</span></label><input required type="text" class="form-control rounded-1" id="accountLastName"></div><div class="col-12 col-sm-6 col-lg-4"><label for="accountEmail" class="form-label mb-2">Email <span class="text-danger" aria-hidden="true">*</span></label><input required type="email" class="form-control rounded-1" id="accountEmail"></div></div></section><section class="mb-4" aria-label="Preferences"><h6 class="small fw-semibold text-secondary mb-2">Preferences</h6><div class="row g-3"><div class="col-12 col-sm-6 col-lg-4"><label for="accountOrganization" class="form-label mb-2">Organization</label><input type="text" class="form-control rounded-1" id="accountOrganization"></div><div class="col-12 col-sm-6 col-lg-4"><label for="accountTimezone" class="form-label mb-2">Time zone</label><select id="accountTimezone" class="form-select rounded-1"><option value="">Select a time zone</option></select></div><div class="col-12 col-sm-6 col-lg-4"><label for="accountBirthDate" class="form-label mb-2">Date of birth</label><input type="date" class="form-control rounded-1" id="accountBirthDate"></div></div></section><section class="mb-4" aria-label="Address"><h6 class="small fw-semibold text-secondary mb-2">Address</h6><div class="row g-3"><div class="col-12"><label for="accountStreet" class="form-label mb-2">Street</label><input type="text" class="form-control rounded-1" id="accountStreet"></div><div class="col-12 col-sm-6 col-lg-4"><label for="accountCity" class="form-label mb-2">City</label><input type="text" class="form-control rounded-1" id="accountCity"></div><div class="col-12 col-sm-6 col-lg-4"><label for="accountState" class="form-label mb-2">State</label><input type="text" class="form-control rounded-1" id="accountState"></div><div class="col-12 col-sm-6 col-lg-4"><label for="accountPostalCode" class="form-label mb-2">Postal code</label><input type="text" class="form-control rounded-1" id="accountPostalCode"></div><div class="col-12 col-sm-6 col-lg-4"><label for="accountCountry" class="form-label mb-2">Country</label><select id="accountCountry" class="form-select rounded-1"><option value="">Select a country</option></select></div></div></section><section class="mb-0" aria-label="Contact and status"><h6 class="small fw-semibold text-secondary mb-2">Contact and status</h6><div class="row g-3"><div class="col-12 col-sm-6 col-lg-4"><label for="accountPhone" class="form-label mb-2">Phone</label><input type="tel" class="form-control rounded-1" id="accountPhone"></div><div class="col-12 col-sm-6 col-lg-4"><label for="accountStatus" class="form-label mb-2">User status</label><select id="accountStatus" class="form-select rounded-1"><option value="">Select a status</option><option>Active</option><option>Inactive</option></select></div></div></section></form></div>
-            <div class="tab-pane fade show active" id="account-password-pane" role="tabpanel" aria-labelledby="account-password-tab" tabindex="0"><section class="border-bottom pb-4" aria-labelledby="accountManualPasswordHeading"><h6 class="small fw-semibold text-secondary mb-2" id="accountManualPasswordHeading">Change password</h6><form id="accountPasswordForm" class="row g-3" onsubmit="event.preventDefault(); submitAccountAction();"><div class="col-12 col-md-6"><label for="tempPasswordInput" class="form-label mb-2">New password <span class="text-danger" aria-hidden="true">*</span></label><div class="input-group border border-secondary rounded-1 flex-nowrap"><input type="password" id="tempPasswordInput" placeholder="New Password" class="form-control border-0 rounded-start-1" autocomplete="new-password" required><button type="button" class="btn btn-link text-dark text-decoration-none border-0 rounded-end-1" onclick="toggleAccountPassword('tempPasswordInput', this)" aria-label="Show new password" aria-pressed="false"><i class="bi bi-eye-slash" aria-hidden="true"></i></button></div></div><div class="col-12 col-md-6"><label for="confirmTempPasswordInput" class="form-label mb-2">Confirm new password <span class="text-danger" aria-hidden="true">*</span></label><div class="input-group border border-secondary rounded-1 flex-nowrap"><input type="password" id="confirmTempPasswordInput" placeholder="Re-type New Password" class="form-control border-0 rounded-start-1" autocomplete="new-password" required><button type="button" class="btn btn-link text-dark text-decoration-none border-0 rounded-end-1" onclick="toggleAccountPassword('confirmTempPasswordInput', this)" aria-label="Show confirm new password" aria-pressed="false"><i class="bi bi-eye-slash" aria-hidden="true"></i></button></div></div></form></section><section class="pt-4" aria-labelledby="accountResetHeading"><h6 class="small fw-semibold text-secondary mb-2" id="accountResetHeading">Send reset link</h6>              <label for="accountResetLink" class="form-label mb-2">Reset link</label>
-              <div class="row g-2 align-items-start mb-2"><div class="col-12 col-sm"><div class="input-group"><input id="accountResetLink" class="form-control" readonly><button type="button" id="accountCopyLink" class="btn btn-outline-secondary" onclick="copyAccountResetLink()" aria-label="Copy reset link"><i class="bi bi-copy" aria-hidden="true"></i></button></div></div><div class="col-12 col-sm-auto"><button type="button" class="btn btn-outline-primary fs-6 rounded-1 w-100" onclick="sendAccountResetLink()">Send Link</button></div></div>
+            </div><section class="mb-4" aria-label="Basic information"><h6 class="small fw-semibold text-secondary mb-2">Basic information</h6><div class="row g-3"><div class="col-12 col-sm-6 col-lg-4"><label for="accountFirstName" class="form-label mb-2">First name <span class="text-danger" aria-hidden="true">*</span></label><input required type="text" class="form-control rounded-1" id="accountFirstName" placeholder="Enter first name"></div><div class="col-12 col-sm-6 col-lg-4"><label for="accountLastName" class="form-label mb-2">Last name <span class="text-danger" aria-hidden="true">*</span></label><input required type="text" class="form-control rounded-1" id="accountLastName" placeholder="Enter last name"></div><div class="col-12 col-sm-6 col-lg-4"><div class="d-flex align-items-baseline justify-content-between gap-2 mb-2"><label for="accountEmail" class="form-label mb-0">Email <span class="text-danger" aria-hidden="true">*</span></label><button type="button" class="btn btn-link p-0 border-0 text-nowrap text-decoration-none" onclick="openManageEmailModal()" aria-haspopup="dialog" aria-controls="manageEmailModal">+ Add email</button></div><input required type="email" class="form-control rounded-1" id="accountEmail" placeholder="Enter email address"></div></div></section><section class="mb-4" aria-label="Preferences"><div class="row g-3"><div class="col-12 col-sm-6 col-lg-4"><label for="accountOrganization" class="form-label mb-2">Organization</label><input type="text" class="form-control rounded-1" id="accountOrganization" placeholder="Enter organization"></div><div class="col-12 col-sm-6 col-lg-4"><label for="accountTimezone" class="form-label mb-2">Time zone</label><select id="accountTimezone" class="form-select rounded-1"><option value="">Select a time zone</option></select></div><div class="col-12 col-sm-6 col-lg-4"><label for="accountBirthDate" class="form-label mb-2">Date of birth</label><input type="date" class="form-control rounded-1" id="accountBirthDate"></div></div></section><section class="mb-4" aria-label="Address"><div class="row g-3"><div class="col-12"><label for="accountStreet" class="form-label mb-2">Street</label><input type="text" class="form-control rounded-1" id="accountStreet" placeholder="Enter street address"></div><div class="col-12 col-sm-6 col-lg-4"><label for="accountCity" class="form-label mb-2">City</label><input type="text" class="form-control rounded-1" id="accountCity" placeholder="Enter city"></div><div class="col-12 col-sm-6 col-lg-4"><label for="accountState" class="form-label mb-2">State</label><input type="text" class="form-control rounded-1" id="accountState" placeholder="Enter state"></div><div class="col-12 col-sm-6 col-lg-4"><label for="accountPostalCode" class="form-label mb-2">Postal code</label><input type="text" class="form-control rounded-1" id="accountPostalCode" placeholder="Enter postal code"></div><div class="col-12 col-sm-6 col-lg-4"><label for="accountCountry" class="form-label mb-2">Country</label><select id="accountCountry" class="form-select rounded-1"><option value="">Select a country</option></select></div></div></section><section class="mb-0" aria-label="Contact and status"><div class="row g-3"><div class="col-12 col-sm-6 col-lg-4"><label for="accountPhone" class="form-label mb-2">Phone</label><input type="tel" class="form-control rounded-1" id="accountPhone" placeholder="Enter phone number"></div><div class="col-12 col-sm-6 col-lg-4"><label for="accountStatus" class="form-label mb-2">User status</label><select id="accountStatus" class="form-select rounded-1"><option value="">Select a status</option><option>Active</option><option>Inactive</option></select></div></div></section></form></div>
+            <div class="tab-pane fade show active" id="account-password-pane" role="tabpanel" aria-labelledby="account-password-tab" tabindex="0"><section aria-label="Change password"><form id="accountPasswordForm" class="row g-3" onsubmit="event.preventDefault(); submitAccountAction();"><div class="col-12 col-md-6"><label for="tempPasswordInput" class="form-label mb-2">New password <span class="text-danger" aria-hidden="true">*</span></label><div class="input-group border border-secondary rounded-1 flex-nowrap"><input type="password" id="tempPasswordInput" placeholder="New Password" class="form-control border-0 rounded-start-1" autocomplete="new-password" required><button type="button" class="btn btn-link text-dark text-decoration-none border-0 rounded-end-1" onclick="toggleAccountPassword('tempPasswordInput', this)" aria-label="Show new password" aria-pressed="false"><i class="bi bi-eye-slash" aria-hidden="true"></i></button></div></div><div class="col-12 col-md-6"><label for="confirmTempPasswordInput" class="form-label mb-2">Confirm new password <span class="text-danger" aria-hidden="true">*</span></label><div class="input-group border border-secondary rounded-1 flex-nowrap"><input type="password" id="confirmTempPasswordInput" placeholder="Re-type New Password" class="form-control border-0 rounded-start-1" autocomplete="new-password" required><button type="button" class="btn btn-link text-dark text-decoration-none border-0 rounded-end-1" onclick="toggleAccountPassword('confirmTempPasswordInput', this)" aria-label="Show confirm new password" aria-pressed="false"><i class="bi bi-eye-slash" aria-hidden="true"></i></button></div></div></form></section></div><div class="tab-pane fade" id="account-reset-pane" role="tabpanel" aria-labelledby="account-reset-tab" tabindex="0"><section aria-label="Send reset link">              <label for="accountResetLink" class="form-label mb-2">Reset link</label>
+              <div class="row g-2 align-items-start mb-2"><div class="col-12 col-sm"><div class="input-group"><input id="accountResetLink" class="form-control" readonly><button type="button" id="accountCopyLink" class="btn btn-outline-secondary" onclick="copyAccountResetLink()" aria-label="Copy reset link"><i class="bi bi-copy" aria-hidden="true"></i></button></div></div></div>
               <p class="small text-secondary mb-0 text-break" id="accountResetRecipient"></p></section></div>
 
           </div>
@@ -15538,6 +15552,33 @@
         <div class="modal-footer border-top gap-2 bg-white rounded-bottom-1 p-3">
           <button type="button" class="btn btn-outline-primary rounded-1 shadow-none m-0 fs-6 px-3" data-bs-dismiss="modal">Cancel</button>
           <button type="button" id="accountPrimaryAction" class="btn btn-primary rounded-1 shadow-none m-0 fs-6 px-3" onclick="submitAccountAction()">Update Password</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alternate email preview: the flow intentionally stops at this dialog. -->
+  <div class="modal fade roster-modal" id="manageEmailModal" tabindex="-1" aria-labelledby="manageEmailModalLabel" aria-describedby="manageEmailDescription" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content shadow border-0 rounded-1">
+        <div class="modal-header p-3 bg-white align-items-start">
+          <div class="me-3">
+            <h5 class="modal-title fs-5 fw-semibold lh-sm mb-2" id="manageEmailModalLabel">Manage Email Addresses</h5>
+            <p class="text-secondary mb-0" id="manageEmailDescription" style="font-size:14px;font-weight:400">Add an alternate email to keep your account secure and receive important updates.</p>
+          </div>
+          <button type="button" class="btn-close shadow-none flex-shrink-0 m-0" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-3 bg-white">
+          <div class="border rounded-1 p-3 mb-3">
+            <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle rounded-1 mb-2" style="font-size:12px;font-weight:400">Primary</span>
+            <div id="manageEmailPrimary" class="text-break" style="font-size:16px;font-weight:400"></div>
+          </div>
+          <label for="alternateEmailInput" class="form-label">Email</label>
+          <input type="email" id="alternateEmailInput" class="form-control rounded-1" placeholder="Enter an alternate email address" autocomplete="off">
+        </div>
+        <div class="modal-footer p-3 gap-2 bg-white">
+          <button type="button" class="btn btn-outline-primary rounded-1 fs-6 m-0" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary rounded-1 fs-6 m-0" disabled title="Email submission is not connected in this preview">Add Email</button>
         </div>
       </div>
     </div>
@@ -15858,6 +15899,8 @@
 
   <!-- Bootstrap 5.3 JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/study-planner-data.js"></script>
+  <script src="assets/study-planner.js"></script>
 
   <script>
     function formatDateUS(value) {
@@ -16960,7 +17003,7 @@
 
     function setAccountAction(tab) {
       accountActiveTab = tab;
-      ['info', 'password'].forEach(key => {
+      ['info', 'password', 'reset'].forEach(key => {
         const button = document.getElementById('account-' + key + '-tab');
         button.classList.toggle('text-primary', key === tab);
         button.classList.toggle('fw-semibold', key === tab);
@@ -16971,7 +17014,7 @@
     }
 
     document.getElementById('accountSettingsTabs').addEventListener('shown.bs.tab', event => {
-      setAccountAction(event.target.id === 'account-info-tab' ? 'info' : 'password');
+      setAccountAction(event.target.id.replace('account-', '').replace('-tab', ''));
     });
 
     function openChangePasswordModal(studentName) {
@@ -17019,6 +17062,23 @@
       bootstrap.Tab.getOrCreateInstance(document.getElementById('account-password-tab')).show();
       setAccountAction('password');
       bootstrap.Modal.getOrCreateInstance(document.getElementById('changePasswordModal')).show();
+    }
+
+    function openManageEmailModal() {
+      const parent = document.getElementById('changePasswordModal');
+      const dialog = document.getElementById('manageEmailModal');
+      document.getElementById('manageEmailPrimary').textContent = document.getElementById('accountEmail').value || 'Email not available';
+      document.getElementById('alternateEmailInput').value = '';
+      parent.addEventListener('hidden.bs.modal', () => {
+        dialog.addEventListener('hidden.bs.modal', () => {
+          parent.addEventListener('shown.bs.modal', () => {
+            parent.querySelector('[aria-controls="manageEmailModal"]').focus();
+          }, {once:true});
+          bootstrap.Modal.getOrCreateInstance(parent).show();
+        }, {once:true});
+        bootstrap.Modal.getOrCreateInstance(dialog).show();
+      }, {once:true});
+      bootstrap.Modal.getOrCreateInstance(parent).hide();
     }
 
     function toggleAccountPassword(id, button) {
@@ -17083,7 +17143,7 @@
       document.getElementById('resetCourseNotify').disabled = false;
       resetCourseScopeGroups = [
         {label: 'Pre Assessment', items: ['Pre Assessment'], single: true},
-        {label: 'Lessons, Quizzes & Flashcards', matrix: true, items: courseLessonFullTitles.flatMap((title, index) => ['Reading', 'Quiz', 'Flashcards'].map(type => ({title: title + ' — ' + type, lesson: index, type})))},
+        {label: 'Lessons, Quizzes & Flashcards', lessons: true, items: courseLessonFullTitles.map(title => title + ' — includes Quiz and Flashcards')},
         {label: 'Labs', items: dedicatedLabsList.map(lab => lab.fullTitle)},
         {label: 'Post Assessment', items: ['Post Assessment'], single: true},
         {label: 'Others', items: ['PrepEngine', 'Bookmarks & annotations']},
@@ -17128,14 +17188,12 @@
           html += '<div class="form-check mb-0">' + resetSelectionInput(index, 0, items[0]) + '<label class="form-check-label fw-medium fs-6" for="resetItem' + index + '-0">' + escapeHtml(group.label) + '</label></div></div></div>'; return;
         }
         html += '<div class="form-check mb-0 flex-grow-1"><input type="checkbox" class="form-check-input" id="resetGroup' + index + '" ' + (!items.length ? 'disabled' : '') + ' onchange="setResetGroup(' + index + ',this.checked)"><label class="form-check-label fw-medium fs-6" for="resetGroup' + index + '">' + escapeHtml(group.label) + '</label></div><span class="small text-secondary" id="resetGroupCount' + index + '"></span><button type="button" class="btn btn-link text-secondary p-1 flex-shrink-0" data-bs-toggle="collapse" data-bs-target="#resetItems' + index + '" aria-controls="resetItems' + index + '" aria-expanded="false" aria-label="Expand ' + escapeHtml(group.label) + '"><i class="bi bi-chevron-down" aria-hidden="true"></i></button></div><div class="collapse" id="resetItems' + index + '"><div class="p-3">';
-        if (group.matrix) {
-          html += '<div class="table-responsive"><table class="table table-sm align-middle mb-0 reset-selection-table"><thead class="table-light text-secondary"><tr><th scope="col" class="fw-semibold">Lesson</th><th scope="col" class="text-center fw-semibold">Reading</th><th scope="col" class="text-center fw-semibold">Quiz</th><th scope="col" class="text-center fw-semibold">Flashcards</th></tr></thead><tbody>';
+        if (group.lessons) {
+          html += '<div class="d-grid gap-2">';
           courseLessonFullTitles.forEach((title, lesson) => {
-            html += '<tr><td><div class="form-check mb-0"><input type="checkbox" class="form-check-input" id="resetLesson' + lesson + '" data-reset-branch="' + lesson + '" onchange="setResetLesson(' + lesson + ',this.checked)"><label class="form-check-label small fw-normal" for="resetLesson' + lesson + '">' + escapeHtml(title) + '</label></div></td>';
-            ['Reading','Quiz','Flashcards'].forEach((type, offset) => {
-              html += '<td class="text-center">' + resetSelectionInput(index, lesson * 3 + offset, title + ' — ' + type, 'data-reset-lesson="' + lesson + '" aria-label="' + escapeHtml(title + ': ' + type) + '"') + '</td>';
-            }); html += '</tr>';
-          }); html += '</tbody></table></div>';
+            html += '<div class="d-flex align-items-center justify-content-between flex-wrap gap-2 py-1"><div class="form-check mb-0 flex-grow-1">' + resetSelectionInput(index, lesson, group.items[lesson]) + '<label class="form-check-label small fw-normal" for="resetItem' + index + '-' + lesson + '">' + escapeHtml(title) + '</label></div><div class="d-flex gap-2 flex-shrink-0" data-reset-included="resetItem' + index + '-' + lesson + '">' + ['Quiz', 'Cards'].map(type => '<span class="reset-included-state d-inline-flex align-items-center gap-1 border rounded-1 px-2 py-1 text-secondary" style="font-size:12px;font-weight:400"><i class="bi bi-dash" aria-hidden="true"></i><span>' + type + '</span><span class="visually-hidden" data-reset-state> not selected</span></span>').join('') + '</div></div>';
+          });
+          html += '</div>';
         } else if (group.assignments) {
           recipients.forEach((email, recipientIndex) => {
             const own = items.map((item, itemIndex) => ({...item, itemIndex})).filter(item => item.email === email);
@@ -17164,9 +17222,6 @@
 
     function setResetGroup(index, checked) {
       document.querySelectorAll('[data-reset-child="' + index + '"]:not(:disabled)').forEach(input => { input.checked = checked; }); syncResetCourseSelection();
-    }
-    function setResetLesson(lesson, checked) {
-      document.querySelectorAll('[data-reset-lesson="' + lesson + '"]:not(:disabled)').forEach(input => { input.checked = checked; }); syncResetCourseSelection();
     }
     function setAllResetSelections(checked) {
       document.querySelectorAll('#resetCourseGroups [data-reset-child]:not(:disabled)').forEach(input => { input.checked = checked; }); syncResetCourseSelection();
@@ -17211,11 +17266,16 @@
         if (counter) { counter.textContent = children.length ? count + ' / ' + children.length + ' selected' : 'Not available'; counter.hidden = children.length > 0 && count === 0; }
         selected += count;
       });
-      document.querySelectorAll('[data-reset-branch]').forEach(parent => {
-        const children = Array.from(document.querySelectorAll('[data-reset-lesson="' + parent.dataset.resetBranch + '"]'));
-        const count = children.filter(child => child.checked).length;
-        parent.checked = children.length > 0 && count === children.length;
-        parent.indeterminate = count > 0 && count < children.length;
+      document.querySelectorAll('[data-reset-included]').forEach(indicators => {
+        const selected = document.getElementById(indicators.dataset.resetIncluded).checked;
+        indicators.querySelectorAll('.reset-included-state').forEach(indicator => {
+          indicator.classList.toggle('text-primary', selected);
+          indicator.classList.toggle('bg-primary-subtle', selected);
+          indicator.classList.toggle('border-primary-subtle', selected);
+          indicator.classList.toggle('text-secondary', !selected);
+          indicator.querySelector('i').className = selected ? 'bi bi-check-lg' : 'bi bi-dash';
+          indicator.querySelector('[data-reset-state]').textContent = selected ? ' selected with lesson' : ' not selected';
+        });
       });
       const custom = document.getElementById('resetCourseCustomize').checked;
       const validRecipients = validateResetCourseRecipients();
@@ -17702,114 +17762,15 @@
         </div>
       `;
 
+      if (currentLearnerSubTab === 'study-planner') window.StudyPlanner.mount(document.getElementById('learnerStudyPlannerBody'),curr.name);
       bindBootstrapTooltipsWithin(container);
     }
 
-    // Sub-view: Study Planner (Faithfully matching user reference image)
+    // Shared guided planner used by both Learner and the roster modal.
     function renderLearnerStudyPlannerContent(curr) {
-      const lessonRowsHtml = curr.lessons.map(l => `
-        <tr>
-          <td class="py-2.5 text-center text-secondary fw-semibold">${l.num}</td>
-          <td class="py-2.5 ps-3 text-start text-dark fw-medium">${escapeHtml(l.title)}</td>
-          <td class="py-2.5 text-center">${l.read === '✓' ? '<span class="text-success fw-bold fs-6">✓</span>' : (l.read === '-' ? '<span class="text-muted">-</span>' : `<span class="badge bg-primary-subtle text-primary border border-primary-subtle">${l.read}</span>`)}</td>
-          <td class="py-2.5 text-center text-dark">${l.flash}</td>
-          <td class="py-2.5 text-center">${l.quiz === '-' ? '<span class="text-muted">-</span>' : `<span class="fw-semibold ${parseInt(l.quiz) >= 80 ? 'text-success' : 'text-primary'}">${l.quiz}</span>`}</td>
-          <td class="py-2.5 text-center">${l.labs === '-' ? '<span class="text-muted">-</span>' : `<span class="badge bg-success-subtle text-success-emphasis border border-success-subtle">${l.labs}</span>`}</td>
-          <td class="py-2.5 text-center">${l.checks === '-' ? '<span class="text-muted">-</span>' : `<span class="fw-semibold text-dark">${l.checks}</span>`}</td>
-        </tr>
-      `).join('');
-
-      return `
-        <!-- Study Planner Title -->
-        <h4 class="text-center fw-bold text-dark mb-3">Study Planner</h4>
-
-        <!-- Full-width 0% Completed Progress Bar -->
-        <div class="progress mb-3 bg-secondary-subtle position-relative overflow-hidden" style="height: 26px; border-radius: 4px;">
-          <div class="progress-bar bg-primary" role="progressbar" style="width: ${curr.completed}%;"></div>
-          <span class="position-absolute start-50 top-50 translate-middle small fw-semibold text-dark" style="z-index: 2;">${curr.completed}% Completed</span>
-        </div>
-
-        <!-- Cyan Status Banner -->
-        <div class="p-3 mb-4 rounded-2" style="background-color: #d8f3fe; border: 1px solid #b6effb; color: #055160; font-size: 14.5px; line-height: 1.5;">
-          Your readiness score is ${curr.readiness} %. At this pace, you will complete this course in ${curr.paceMonths} months to achieve a readiness score of 100%. Your estimated completion date is ${curr.estimatedDate}.
-        </div>
-
-        <!-- Step 1: The Plan -->
-        <div class="mb-4 pb-1">
-          <div class="d-flex align-items-center gap-2 mb-1">
-            <span class="rounded-circle border border-dark d-inline-flex align-items-center justify-content-center text-dark" style="width: 26px; height: 26px; font-size: 14px;"><i class="bi bi-calendar3"></i></span>
-            <h5 class="fw-bold text-dark mb-0">Step 1: The Plan</h5>
-          </div>
-          <div class="text-secondary fst-italic small mb-3 ps-1 ui-helper-text">Understand what to expect and set your goals</div>
-          
-          <div class="border rounded-2 bg-white overflow-hidden shadow-2xs">
-            <!-- Row 1 -->
-            <div class="d-flex align-items-center justify-content-between px-3 py-3 border-bottom">
-              <span class="fw-semibold text-dark" style="font-size: 14.5px;">When did you start this course?</span>
-              <input type="text" class="form-control form-control-sm text-center bg-light text-dark fw-medium border" style="width: 140px; height: 34px;" value="${curr.startDate}" readonly>
-            </div>
-            <!-- Row 2 -->
-            <div class="d-flex align-items-center justify-content-between px-3 py-3 border-bottom">
-              <div class="pe-3">
-                <div class="fw-semibold text-dark" style="font-size: 14.5px;">When do you expect to finish the course to take your final exam?</div>
-                <div class="text-secondary small mt-0.5 ui-helper-text" style="font-size: 13px;">Don't worry if you don't have an exact date. All we need is a best estimate.</div>
-              </div>
-              <input type="text" class="form-control form-control-sm text-center bg-light text-dark fw-medium border flex-shrink-0" style="width: 140px; height: 34px;" value="${curr.targetDate}" readonly>
-            </div>
-            <!-- Row 3 -->
-            <div class="d-flex align-items-center justify-content-between px-3 py-3">
-              <span class="fw-semibold text-dark" style="font-size: 14.5px;">Are you already registered for the exam?</span>
-              <div class="btn-group btn-group-sm" role="group">
-                <button type="button" class="btn ${curr.examRegistered ? 'btn-primary' : 'btn-outline-secondary bg-white text-dark'} px-3 py-1.5 shadow-none fs-6" onclick="toggleExamRegistered(true)" style="min-width: 56px;">Yes</button>
-                <button type="button" class="btn ${!curr.examRegistered ? 'btn-primary' : 'btn-outline-secondary bg-white text-dark'} px-3 py-1.5 shadow-none fs-6" onclick="toggleExamRegistered(false)" style="min-width: 56px;">No</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 2: Pre Assessment -->
-        <div class="mb-4 pb-1">
-          <div class="d-flex align-items-center gap-2 mb-1">
-            <span class="rounded-circle border border-dark d-inline-flex align-items-center justify-content-center text-dark" style="width: 26px; height: 26px; font-size: 14px;"><i class="bi bi-card-checklist"></i></span>
-            <h5 class="fw-bold text-dark mb-0">Step 2: Pre Assessment</h5>
-          </div>
-          <div class="d-flex align-items-center justify-content-between ps-1 mt-2 flex-wrap gap-2">
-            <div class="text-secondary fst-italic small">Take the Pre Assessment at the beginning of the course</div>
-            <button class="btn btn-sm btn-outline-secondary text-dark bg-white px-4 py-1.5 fw-semibold border shadow-none fs-6" style="letter-spacing: 0.5px; font-size: 12.5px;">START</button>
-          </div>
-        </div>
-
-        <!-- Step 3: Lessons, Flashcards, and Quizzes -->
-        <div class="mb-2">
-          <div class="d-flex align-items-center gap-2 mb-1">
-            <span class="rounded-circle border border-dark d-inline-flex align-items-center justify-content-center text-dark" style="width: 26px; height: 26px; font-size: 14px;"><i class="bi bi-controller"></i></span>
-            <h5 class="fw-bold text-dark mb-0">Step 3: Lessons, Flashcards, and Quizzes</h5>
-          </div>
-          <div class="text-secondary fst-italic small mb-3 ps-1">Attempt the quizzes after reading each lesson</div>
-          
-          <div class="table-responsive border rounded-2 overflow-hidden shadow-2xs">
-            <table class="table table-hover align-middle mb-0 small">
-              <thead style="background-color: #f1f5f9;">
-                <tr>
-                  <th class="py-2.5 text-center text-dark fw-bold" style="width: 45px;">#</th>
-                  <th class="py-2.5 ps-3 text-start text-dark fw-bold">Lessons</th>
-                  <th class="py-2.5 text-center text-dark fw-bold" style="width: 90px;">Read</th>
-                  <th class="py-2.5 text-center text-dark fw-bold" style="width: 100px;">Flash Cards</th>
-                  <th class="py-2.5 text-center text-dark fw-bold" style="width: 100px;">Lesson Quiz</th>
-                  <th class="py-2.5 text-center text-dark fw-bold" style="width: 110px;">Hands-on Labs</th>
-                  <th class="py-2.5 text-center text-dark fw-bold" style="width: 120px;">Knowledge Check</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${lessonRowsHtml}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
+      return `<div class="study-planner-surface"><div class="d-flex align-items-center justify-content-between gap-2 mb-3"><div><h2 class="mb-1" style="font-size:20px;font-weight:600">Study Planner</h2><p class="text-secondary mb-0" style="font-size:14px">Learner: ${escapeHtml(curr.name)}</p></div><button type="button" class="btn btn-outline-primary" data-sp-print>Save as PDF</button></div><p data-sp-status class="sp-secondary" role="status" aria-live="polite"></p><div id="learnerStudyPlannerBody"></div></div>`;
     }
 
-    // Sub-view: Activities Log
     function renderLearnerActivitiesContent(curr) {
       return `
         <h4 class="text-center fw-bold text-dark mb-3">Activities Log &bull; ${escapeHtml(curr.name)}</h4>
@@ -17982,17 +17943,7 @@
 
     function openStudyPlannerModal(studentName, plannerContext = {}) {
       currentPlannerStudent = studentName;
-      document.getElementById('studyPlannerTitle').textContent = `Study Planner`;
-      const body = document.getElementById('studyPlannerBody');
-      if (body) {
-        body.innerHTML = `
-          <div class="text-center text-secondary">
-            <p class="mb-0 fs-6">Modal as per the actual study planner</p>
-          </div>
-        `;
-      }
-      const modal = new bootstrap.Modal(document.getElementById('studyPlannerModal'));
-      modal.show();
+      window.StudyPlanner.open(studentName, plannerContext);
     }
 
     function openStudentDrawerFromPlanner() {
