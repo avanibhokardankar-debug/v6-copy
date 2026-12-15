@@ -2,6 +2,7 @@
    Activity/result values are a reference snapshot, not connected learner records. */
 window.studyPlannerReference = {
   course: 'ICTv3 CyberSecurity Essentials',
+  lastUpdated: '2026-12-15', // Fixed demonstration data-update date, not page-open time.
   completion: 0, readiness: 0, targetReadiness: 100,
   pace: '257 months, 1 week, 5 days', estimatedCompletion: '2048-05-27',
   startDate: '2026-09-29', targetDate: '2027-10-06', registered: false,

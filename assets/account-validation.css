@@ -1,0 +1,54 @@
+html body select.app-empty-value { color:#909090; }
+html body select option { color:#212529; }
+html body select option[value=""] { color:#909090; }
+html body input[type="date"].app-empty-value { color:#909090; }
+html body input[type="date"].app-empty-value::-webkit-datetime-edit { color:#909090; }
+#changePasswordModal .account-password-helper { font-size:13px; font-weight:400; line-height:1.5; }
+#accountPasswordRequirements { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; }
+#accountPasswordForm .is-invalid { background-image:none; }
+#accountPasswordForm .input-group:has(.is-invalid) { border-color:#dc3545 !important; }
+
+#accountPasswordForm > .col-12 { width:100%; }
+#accountPasswordForm .input-group { align-items:center; }
+#accountPasswordForm .input-group .form-control { min-width:0; }
+#accountPasswordForm .input-group .form-control:focus { box-shadow:none; }
+#accountPasswordForm .input-group:focus-within { box-shadow:0 0 0 .25rem rgba(13,110,253,.25); border-color:#86b7fe !important; }
+#accountPasswordForm .input-group:has(.is-invalid) { border-color:#dc3545 !important; }
+#accountPasswordForm .account-strength-label { display:inline-flex; align-items:center; gap:8px; font-size:16px; font-weight:400; white-space:nowrap; }
+#accountPasswordForm .account-strength-label:empty { display:none; }
+#accountPasswordForm .account-strength-icon { display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:50%; background:#f8d7da; }
+#accountPasswordForm .text-success .account-strength-icon { background:#d1e7dd; }
+#accountPasswordRequirements[hidden] { display:none; }
+#accountPasswordRequirements li:nth-child(1) { grid-column:1; grid-row:1; }
+#accountPasswordRequirements li:nth-child(3) { grid-column:1; grid-row:2; }
+#accountPasswordRequirements li:nth-child(5) { grid-column:1; grid-row:3; }
+#accountPasswordRequirements li:nth-child(2) { grid-column:2; grid-row:1; }
+#accountPasswordRequirements li:nth-child(4) { grid-column:2; grid-row:2; }
+@media(max-width:575.98px) {
+  #accountPasswordRequirements { grid-template-columns:1fr; }
+  #accountPasswordRequirements li:nth-child(n) { grid-column:auto; grid-row:auto; }
+  #accountPasswordForm .account-strength-label { font-size:13px; gap:4px; }
+}
+
+/* One read-only copy field, rather than mismatched Bootstrap component borders. */
+#changePasswordModal .account-reset-group { border:1px solid #dee2e6; border-radius:4px; flex-wrap:nowrap; background:#fff; }
+#changePasswordModal .account-reset-group > .form-control { border:0; border-radius:4px 0 0 4px; box-shadow:none; background:#fff; margin:0; }
+#changePasswordModal .account-reset-group > .btn { margin:0; border:0; border-left:1px solid #dee2e6; border-radius:0 4px 4px 0; color:#6c757d; background:#fff; }
+#changePasswordModal .account-reset-group > .btn:hover { color:#0d6efd; background:#f0f6ff; }
+#changePasswordModal .account-reset-group:focus-within { border-color:#86b7fe; box-shadow:0 0 0 .25rem rgba(13,110,253,.25); }
+#changePasswordModal .account-reset-group > .btn:focus { box-shadow:none; }
+#changePasswordModal .account-reset-group > .btn:focus-visible { outline:2px solid #0d6efd; outline-offset:-4px; }
+
+/* Shared account field states across Personal Info, Password and Reset Link. */
+#changePasswordModal { --account-field-border:#dee2e6; --account-field-focus:#86b7fe; }
+#changePasswordModal :is(.form-control,.form-select) { border-color:var(--account-field-border); border-radius:4px; background-color:#fff; }
+#changePasswordModal :is(.form-control,.form-select):focus { border-color:var(--account-field-focus); box-shadow:0 0 0 .25rem rgba(13,110,253,.25); }
+#changePasswordModal :is(.account-password-field,.account-reset-group) { border:1px solid var(--account-field-border); border-radius:4px; background:#fff; }
+#changePasswordModal :is(.account-password-field,.account-reset-group):focus-within { border-color:var(--account-field-focus) !important; box-shadow:0 0 0 .25rem rgba(13,110,253,.25); }
+#changePasswordModal :is(.account-password-field,.account-reset-group) > .form-control { border:0 !important; box-shadow:none !important; }
+#changePasswordModal .account-password-field > .btn { background:transparent; box-shadow:none; }
+#changePasswordModal .account-password-field > .btn:focus-visible { outline:2px solid #0d6efd; outline-offset:-4px; }
+#changePasswordModal :is(.form-control,.form-select).is-invalid { border-color:#dc3545; }
+#changePasswordModal :is(.account-password-field,.account-reset-group):has(.is-invalid) { border-color:#dc3545 !important; }
+#changePasswordModal :is(.account-password-field,.account-reset-group):has(.is-invalid):focus-within,
+#changePasswordModal :is(.form-control,.form-select).is-invalid:focus { box-shadow:0 0 0 .25rem rgba(220,53,69,.25); }

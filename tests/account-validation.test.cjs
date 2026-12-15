@@ -1,0 +1,11 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const elements=new Map(),classes=()=>({toggle(){},add(){}});
+const get=id=>{if(!elements.has(id))elements.set(id,{value:'',hidden:false,innerHTML:'',classList:classes(),setAttribute(){},setCustomValidity(value){this.validityMessage=value;},insertAdjacentHTML(){},addEventListener(){},closest(){return {classList:classes(),insertAdjacentHTML(){}}},nextElementSibling:{insertAdjacentHTML(){}}});return elements.get(id)};
+const context={window:{},document:{readyState:'complete',getElementById:get,querySelectorAll:()=>[],addEventListener(){},body:{}},MutationObserver:class{observe(){}}};vm.createContext(context);vm.runInContext(fs.readFileSync('assets/account-validation.js','utf8'),context);
+const update=context.window.updateAccountPasswordValidation,input=get('tempPasswordInput'),confirm=get('confirmTempPasswordInput');
+update();assert.equal(get('accountPasswordRequirements').hidden,true);assert.equal(get('accountPasswordStrengthLabel').innerHTML,'');
+input.value='a';update();assert.ok(get('accountPasswordStrengthLabel').innerHTML.includes('Weak'));assert.ok(input.validityMessage);assert.equal(get('accountPasswordRequirements').hidden,false);
+input.value='Sample9!';confirm.value='Sample9!';assert.equal(update(),true);assert.ok(get('accountPasswordStrengthLabel').innerHTML.includes('Strong'));assert.equal(input.validityMessage,'');assert.equal(confirm.validityMessage,'');
+confirm.value='different';assert.equal(update(),false);assert.equal(get('accountPasswordMatch').textContent,'Passwords do not match');assert.ok(confirm.validityMessage);
+input.value='';confirm.value='';update();assert.equal(get('accountPasswordMatch').hidden,true);assert.equal(get('accountPasswordRequirements').hidden,true);
+console.log('Passed: empty, weak, strong, mismatch and reset states.');

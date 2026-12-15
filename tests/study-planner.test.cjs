@@ -46,8 +46,8 @@ assert.ok((get('learner-spLabs').innerHTML.match(/data-planner-lab=/g)||[]).leng
 assert.equal(get('spLabs').innerHTML,modalLabsBefore,'inline filters must not alter modal');
 console.log('Passed: shared Learner planner, unique input IDs and isolated filters.');
 
-assert.ok(html.includes('aria-label="Course completion" aria-valuenow="0"'));
-assert.ok(!html.includes('aria-label="Readiness"'),'Readiness must not use a second progress bar');
+assert.ok(html.includes('aria-label="Readiness" aria-valuenow="0"'));
+assert.ok(html.includes('Last updated'));
 assert.equal((html.match(/role="progressbar"/g)||[]).length,1);
 console.log('Passed: prominent course progress and separate readiness metric.');
 
@@ -65,3 +65,14 @@ assert.equal(get('learner-spAttemptResult').hidden,false);
 inline.onclick({target:{closest:()=>({dataset:{spResultClose:'1'},hasAttribute:()=>false})}});
 assert.equal(get('learner-spAttemptResult').hidden,true);
 console.log('Passed: completed-attempt menus, first-attempt result and close behavior.');
+
+planner.open('Jackie Zhang',{readiness:50});
+assert.ok(get('studyPlannerBody').innerHTML.includes('>50<span class="sp-progress-target">/100%</span>'));
+planner.mount(inline,'Maria Schneider',{readiness:20});
+assert.ok(inline.innerHTML.includes('>20<span class="sp-progress-target">/100%</span>'));
+console.log('Passed: per-learner readiness in modal and Learner tab.');
+
+planner.open('Jackie Zhang',{readiness:50,completion:40});
+assert.ok(get('studyPlannerBody').innerHTML.includes('aria-label="Readiness" aria-valuenow="50"'));
+assert.ok(get('studyPlannerBody').innerHTML.includes('style="width:50%"'));
+console.log('Passed: course progress and readiness use the same score.');

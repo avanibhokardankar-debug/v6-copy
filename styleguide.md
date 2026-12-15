@@ -322,7 +322,7 @@ Update the icon, state classes, and accessible state text together whenever the 
 | Checkbox | Native Bootstrap, default 1em square | `form-check-input`; actual size follows local font (16px normally, 14px in reset matrix) |
 | Switch | Default about 32 × 16px at 16px font | `form-check form-switch`, checkbox `role="switch"` |
 
-Normal Bootstrap text-input padding is 6px vertical and 12px horizontal; 1px border, 4px radius. Select uses extra right padding for its arrow. Placeholder text is **#909090 at opacity 1** across all tabs and modals, including search, password, email, number inputs and textareas. This is a fixed shared rule: individual tabs, modals and components must not override the placeholder color or opacity. Use the shared application token `--app-placeholder-color`; Bootstrap has no utility class that targets `::placeholder`. Entered values retain the normal body text color. Native date-format hints and select options are not CSS placeholders.
+Normal Bootstrap text-input padding is 6px vertical and 12px horizontal; 1px border, 4px radius. Select uses extra right padding for its arrow. Placeholder text is **#909090 at opacity 1** across all tabs and modals, including search, password, email, number inputs and textareas. This is a fixed shared rule: individual tabs, modals and components must not override the placeholder color or opacity. Use the shared application token `--app-placeholder-color`; Bootstrap has no utility class that targets `::placeholder`. Entered values retain the normal body text color. Empty native select prompts (value="") and date-format hints also use #909090; selected/entered values use #212529. These need value-state styling, since ::placeholder does not target native selects/dates. Preserve native controls and calendar icons.
 
 ```css
 :root { --app-placeholder-color: #909090; }
@@ -363,6 +363,11 @@ textarea::placeholder,
 - Use Bootstrap tab roles, selected states, `aria-controls` and keyboard behavior. Styling and footer action track `shown.bs.tab`, including keyboard and programmatic changes.
 
 ### Shared three-dot row action menu — Roster baseline
+
+**Platform-wide rule:** `assets/shared-menus.css` owns dropdown menu styling across navigation, report filters, popovers and row actions. Static and dynamically rendered Bootstrap `.dropdown-menu` elements share16px/400/24px items,8px/16px padding,4px radius,#dee2e6 border,white background and Bootstrap `shadow-lg`. No local small-menu typography. Three-dot icons20px with minimum32×32px targets. Preserve selected marks,12px badges, disabled states and embedded form controls. Blue hover/focus; destructive actions use danger hover. Native `<select>` controls remain Bootstrap form fields, not action menus.
+
+- Personal Info: Country, Phone and User status share one responsive row (`col-12 col-sm-6 col-lg-4`), with16px gutters; three columns at ≥992px, stacking on mobile.
+
 
 - All three-dot row action menus, including Learner Activities, reuse the existing Roster menu appearance. Do not introduce a separate 14px menu style or a sideways `dropstart` panel for Activities.
 - Trigger: `bi bi-three-dots-vertical fs-5` (20px), neutral color, 32×32px hit area and meaningful accessible label.
@@ -406,6 +411,16 @@ textarea::placeholder,
 
 ### Edit Learner Profile — Change Password
 
+- Shared fields across all three profile tabs: 1px #dee2e6 border,4px radius,white background. Focus #86b7fe with Bootstrap blue .25rem ring. Joined password/copy fields put border and focus on the outer group only; inner input has no duplicate border/ring. Invalid state #dc3545 with red focus ring; readonly reset link stays copyable with the same styling.
+
+
+- Reset-link copy field is one joined input group: shared1px #dee2e6 outer border,4px radius, white readonly input and copy button, matching internal divider. Group-level Bootstrap focus ring; no independent input shadow or dark outline-secondary button border. Copy button retains its own keyboard focus indication.
+
+
+- Password conditions: at least6 characters, uppercase, lowercase, digit and special character (non-alphanumeric, non-whitespace). All five are required. Live checklist13px/400/19.5px; neutral before typing, green check for met and red cross for unmet rules. New/confirm fields are full-width and stacked. Strength label/status icon sits inside the new-password input group before the eye toggle. Thin2px strength bar remains visible in empty state; conditions appear only after typing in a compact two-column checklist (one column on mobile). No separate “Strength” heading. Strength classification: fewer than3 met Weak,3–4 Medium,5 Strong; this is a UI requirements indicator, not a security estimator.
+- Confirm-field live matching message13px/400; mismatch sets native custom validity and aria-invalid. Update Password validates requirements and matching; Reset Password Link remains independent. On reopen clear passwords and validation state. Labels/inputs16px/400 unchanged. Preview policy must match backend policy when integrated.
+
+
 - Top section: Change password; below: Send reset link. Heading 14px/600 secondary, margin 8px.
 - Password fields share `row g-3`, `col-12 col-md-6`.
 - Placeholders: New Password; Re-type New Password. Hidden value uses eye-slash, visible value uses eye; accessible label/pressed state synchronized.
@@ -416,6 +431,9 @@ textarea::placeholder,
 - Reset URL precedence: learner `data-reset-link`, configured `window.passwordResetUrl`, then the reference demo reset-page URL. The fallback is **not** a generated learner-token link.
 
 ### Reset Course
+
+- Next opens a review state in the same modal: title **Request Course Reset**20px/600 with existing learner metadata14px/400. Left-aligned warning uses16px/500/24px consequence copy and13px/400/19.5px processing metadata;4px gap between lines,16px alert padding,8px icon/text gap,4px radius. Processing metadata (2 business days, per reference); no extra warning heading. Learner identity stays in modal header, not repeated in body. Review body omits the Reset scope heading and selected-items list; selection state is preserved for Go Back. Omit generic scope-applicability notes. Footer: Send email checkbox at left; Go Back outline-secondary and Send Request primary at right,16px/400,8px gap. Request submission is preview-only, not an immediate reset. Back preserves selections and notification state.
+
 
 - Large shell; editable email textarea with 12px separator instructions.
 - Reset All is default. Customize switch exposes selective reset options; default customization has no preselected items.
@@ -638,6 +656,14 @@ Activity sorting toggles descending/ascending; missing/unattempted values stay l
 See the shared typography table in section1 for circular score weight500. This applies to static and generated values, including class averages and modal dials; it does not change KPI typography.
 
 ## 17. Study Planner — guided layout and approved button exception
+
+- Planner sections are freely accessible, not a sequential wizard. All section icons, labels and card borders use the same neutral styling; do not automatically highlight Step1 as current/active. The vertical dashed connector uses decorative downward chevrons (10×10px,2px stroke,#cbd5e1) centred on the line between section nodes. They are non-interactive and do not indicate required sequential completion.
+
+- Table framing: Lessons and Graded Assessments use one1px #dee2e6 outer frame with4px radius; Labs reuse their existing lesson-group border (no double frame). Light-grey headers and horizontal row separators; no vertical cell borders. Lab groups expand to natural height, with no nested vertical scrollbar; narrow screens may scroll horizontally to retain readable columns. Practice metadata “90 questions” and “Password protected” share one row,13px/400,8px gap, wrapping only when necessary.
+
+- Overview shows **Readiness once**, as the prominent full-width8px progress bar with selected learner score/100%. Remove duplicate readiness metric and “completed” label. Below: three equal columns **Estimated completion | Time at current pace | Last updated**. Labels13px/400; values16px/500; main score20px/600. Last updated is the record-update date, never page-open time; current fixed demo date15-DEC-26. Missing timestamps display “Not available”.
+
+- Course progress percentage and bar use the same selected-learner readiness score as the Readiness value (e.g.80% and80/100%). Do not display a separate dummy completion percentage. Toolbar: step filter left, Pending checkbox immediately left of compact right-aligned search (280px maximum,38px high); do not stretch search to fill remaining width.
 
 - Lessons and Labs column headers share **14px/600**, 21px line-height, light background `#f8f9fa`, text `#212529`, 8px padding and 48px minimum height (allow growth for wrapped labels). Lessons header and body use matching 8px horizontal insets. Labs first-column heading is **#**, not ID.
 

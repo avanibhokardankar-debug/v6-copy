@@ -1,0 +1,35 @@
+/* One Bootstrap dropdown appearance across navigation, filters and row actions. */
+html body .dropdown-menu {
+  --bs-dropdown-font-size:16px;
+  --bs-dropdown-item-padding-y:8px;
+  --bs-dropdown-item-padding-x:16px;
+  padding:0 !important;
+  border:1px solid #dee2e6 !important;
+  border-radius:4px !important;
+  background:#fff;
+  box-shadow:0 1rem 3rem rgba(0,0,0,.175) !important;
+  font-size:16px !important;
+  font-weight:400;
+}
+html body .dropdown-menu .dropdown-item {
+  min-height:40px;
+  box-sizing:border-box;
+  padding:8px 16px !important;
+  border-radius:0 !important;
+  font-size:16px !important;
+  font-weight:400 !important;
+  line-height:24px !important;
+}
+html body .dropdown-menu li + li > .dropdown-item { border-top:1px solid #dee2e6; }
+html body .dropdown-menu li:has(.dropdown-divider) + li > .dropdown-item { border-top:0; }
+html body .dropdown-menu .dropdown-divider { margin:0 !important; }
+html body .dropdown-menu .dropdown-item:not(.disabled):not(:disabled):is(:hover,:focus,:active),
+html body .dropdown-menu .dropdown-item.active { background:#0d6efd !important; color:#fff !important; }
+html body .dropdown-menu .dropdown-item.text-danger:not(.disabled):not(:disabled):is(:hover,:focus,:active) { background:#dc3545 !important; color:#fff !important; }
+html body .dropdown-menu .dropdown-item:is(:hover,:focus,:active) i { color:inherit !important; }
+html body .dropdown-menu .dropdown-item:is(.disabled,:disabled) { pointer-events:none; color:#adb5bd !important; background:transparent !important; }
+html body .dropdown-menu .badge { font-size:12px !important; font-weight:400 !important; }
+html body .dropdown-menu :is(input,select) { font-size:16px; font-weight:400; }
+/* Avoid changing input/select menus into action lists: controls retain their semantics. */
+html body button:has(> .bi-three-dots-vertical) { min-width:32px; min-height:32px; }
+html body button > .bi-three-dots-vertical { font-size:20px !important; }
