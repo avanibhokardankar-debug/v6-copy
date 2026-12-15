@@ -9,7 +9,11 @@ html body input[type="date"].app-empty-value::-webkit-datetime-edit { color:#909
 #accountPasswordForm .input-group:has(.is-invalid) { border-color:#dc3545 !important; }
 
 #accountPasswordForm > .col-12 { width:100%; }
+@media(min-width:992px) {
+  #accountPasswordForm > .col-md-6 { width:50%; }
+}
 #accountPasswordForm .input-group { align-items:center; }
+#accountPasswordForm .account-password-field > .btn { flex:0 0 40px; width:40px; padding-left:0; padding-right:0; }
 #accountPasswordForm .input-group .form-control { min-width:0; }
 #accountPasswordForm .input-group .form-control:focus { box-shadow:none; }
 #accountPasswordForm .input-group:focus-within { box-shadow:0 0 0 .25rem rgba(13,110,253,.25); border-color:#86b7fe !important; }

@@ -232,7 +232,7 @@
 :is(#studyPlannerModal, .study-planner-surface) .sp-lab-table th,
 :is(#studyPlannerModal, .study-planner-surface) .sp-lab-table td { border-color:#dee2e6; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-lab-table tbody tr:last-child td,
-:is(#studyPlannerModal, .study-planner-surface) .sp-assessment-table tbody tr:last-child td { border-bottom:0; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-assessment-table tbody tr:last-child td { border-bottom:1px solid #dee2e6 !important; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-assessment-table th,
 :is(#studyPlannerModal, .study-planner-surface) .sp-assessment-table td { border-color:#dee2e6; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-practice-meta { display:flex; align-items:center; flex-wrap:wrap; gap:4px 8px; margin-top:4px; }
@@ -308,3 +308,16 @@
 @media(max-width:575.98px) {
   :is(#studyPlannerModal, .study-planner-surface) .sp-summary-grid > div:nth-child(n) { text-align:center; align-items:center; }
 }
+
+/* Allocate enough space to date/result content instead of over-expanding Name. */
+:is(#studyPlannerModal, .study-planner-surface) .sp-assessment-table td:nth-child(4) { overflow-wrap:normal; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-assessment-table td:nth-child(4) > .sp-secondary { white-space:nowrap; }
+@media(min-width:992px) {
+  :is(#studyPlannerModal, .study-planner-surface) .sp-assessment-lines .text-nowrap { white-space:nowrap !important; }
+}
+
+/* Draw the closing edge inside the frame so table backgrounds cannot cover it. */
+:is(#studyPlannerModal, .study-planner-surface) .sp-lab-table-wrap,
+:is(#studyPlannerModal, .study-planner-surface) .sp-assessment-wrap { position:relative; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-lab-table-wrap::after,
+:is(#studyPlannerModal, .study-planner-surface) .sp-assessment-wrap::after { content:''; position:absolute; left:0; right:0; bottom:0; height:1px; background:#dee2e6; pointer-events:none; z-index:1; }
