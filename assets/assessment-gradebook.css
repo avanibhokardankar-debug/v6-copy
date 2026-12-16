@@ -17,9 +17,7 @@
 #gradebookTable .ag-secondary { font-size:13px !important; font-weight:400 !important; }
 .ag-column-title { display:block; max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-inline:auto; }
 #assessmentsTable .ag-sort-button { font-size:16px; font-weight:600; display:inline-flex; align-items:center; gap:8px; white-space:nowrap; }
-#assessmentsTable .ag-sort-chevron { font-size:12px; width:12px; flex-shrink:0; opacity:0; }
-#assessmentsTable th:is(:hover,:focus-within) .ag-sort-chevron,#assessmentsTable th[aria-sort]:not([aria-sort="none"]) .ag-sort-chevron { opacity:1; }
-#assessmentsTable .ag-sort-button:focus-visible { outline:2px solid #0d6efd; outline-offset:4px; }
+:is(#assessmentsTable .ag-sort-button,#gradebookTable .ag-gradebook-sort-button):focus-visible { outline:2px solid #0d6efd; outline-offset:4px; }
 .ag-modal .modal-header,.ag-modal .modal-body,.ag-modal .modal-footer { padding:16px !important; background:#fff !important; }
 .ag-modal .modal-title { font-size:20px; font-weight:600; line-height:24px; }
 .ag-modal .modal-header .small { font-size:14px; font-weight:400; line-height:1.4; overflow-wrap:anywhere; }
@@ -101,3 +99,15 @@
   #activityDrilldownModal .account-report-tabs { gap:20px; }
   #activityDrilldownModal .account-report-tab { font-size:14px; line-height:21px; }
 }
+
+/* Sorting only: retain the existing Gradebook typography and table geometry. */
+#gradebookTable .ag-gradebook-sort-button {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  max-width:100%; font:inherit; line-height:inherit; white-space:nowrap;
+}
+#assessmentsTable .ag-sort-button .ag-column-title { text-align:inherit; }
+
+/* Keep the newly visible Assessment sort triangle within the existing metric column. */
+#assessmentsTable thead th:not(:first-child) { padding-inline:4px !important; }
+#assessmentsTable thead th:not(:first-child) > .dropdown { max-width:100%; }
+#assessmentsTable thead th:not(:first-child) .ag-sort-button { max-width:100%; }

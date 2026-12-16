@@ -1,6 +1,6 @@
 # Platform UI style guide — Roster and Course
 
-Version 1.8 · 15 December 2026 · Source: `index.html` and the latest approved design decisions.
+Version 1.17 · 16 December 2026 · Source: `index.html` and the latest approved design decisions.
 
 This is the authoritative specification for shared components, Roster and Course. Each component has one current specification; historical decisions are explicitly separated below.
 
@@ -154,7 +154,7 @@ No activity is an independent inactivity metric, so it can overlap Need attentio
 | Header title | 16px / 600 | `fw-semibold text-dark` |
 | Header sub-text | **13px / 400** | `text-secondary small fw-normal` + scoped override |
 | Header background | Bootstrap secondary background | `bg-body-secondary` |
-| Sort affordance | Thin12px chevron; active up/down always visible, otherwise hover/focus | Shared sort-chevron specification in section16; Enter/Space |
+| Sort affordance | Filled12px triangle; neutral down on hover/focus, active blue up/down | Shared sort-indicator specification in section16; Enter/Space |
 | Identity column | Sticky left, white background, border at right | `position-sticky start-0 bg-white border-end z-1` |
 | Identity width | 25%, minimum 250px; horizontal padding 16px | Existing first-column CSS |
 | Body rows | Content-driven height; no new fixed height approved | `py-2` cell padding |
@@ -190,6 +190,8 @@ No activity is an independent inactivity metric, so it can overlap Need attentio
 | Avatar photo | Fill circle with `object-fit-cover`; preserve accessible learner name elsewhere | Standard when photos become available |
 
 Avatar initials are identity content, not status badges. Do not apply the global 12px attribute-badge rule to them.
+
+**Learner identity alignment — every report:** Use an `align-items-center` identity row with the avatar and name group as flex siblings. When a learner has no visible badge or secondary metadata, the name line's vertical midpoint must coincide with the avatar circle's midpoint. Use block name links/text (`d-block`) to avoid inline baseline spacing. Hide empty badge rows, including their top margin; the Roster rule detects actual visible badge children, not whitespace, so adding/removing attributes updates alignment automatically. With visible badges or email/status metadata, retain those details and vertically center the entire name-and-metadata group. Do not introduce an avatar into reports that intentionally show only the learner name.
 
 ## 6. Shared modal shell
 
@@ -319,7 +321,7 @@ Update the icon, state classes, and accessible state text together whenever the 
 | Multiline emails | Two visible lines current; comma/semicolon/newline parsing | `textarea rows="2" class="form-control rounded-1"` |
 | Message body | Seven visible lines current | `textarea rows="7" class="form-control rounded-1"` |
 | Required field | Red asterisk plus native `required` | `text-danger`, `aria-hidden="true"` on purely visual star |
-| Checkbox | Native Bootstrap, default 1em square | `form-check-input`; actual size follows local font (16px normally, 14px in reset matrix) |
+| Checkbox | **13 × 13px**, **2px radius**, **1px solid #6c757d** unchecked outline | Native `form-check-input[type="checkbox"]`; shared individual checkbox standard below. Switches and radios excluded. |
 | Switch | Default about 32 × 16px at 16px font | `form-check form-switch`, checkbox `role="switch"` |
 
 Normal Bootstrap text-input padding is 6px vertical and 12px horizontal; 1px border, 4px radius. Select uses extra right padding for its arrow. Placeholder text is **#909090 at opacity 1** across all tabs and modals, including search, password, email, number inputs and textareas. This is a fixed shared rule: individual tabs, modals and components must not override the placeholder color or opacity. Use the shared application token `--app-placeholder-color`; Bootstrap has no utility class that targets `::placeholder`. Entered values retain the normal body text color. Empty native select prompts (value="") and date-format hints also use #909090; selected/entered values use #212529. These need value-state styling, since ::placeholder does not target native selects/dates. Preserve native controls and calendar icons.
@@ -340,6 +342,34 @@ textarea::placeholder,
 - Date-range From must be ≤ To. Minimum readiness must be ≤ Maximum; values 0–100.
 - Disabled is unavailable; readonly is readable/copyable. Do not substitute one for the other.
 - Native date fields do **not** promise `28-OCT-26` while editing. That approved format belongs to Roster display cells.
+
+### Individual checkbox — approved / implemented across the platform
+
+Applies to every native square checkbox, including learner row and master selections, modal/form checkboxes, filters, Reset Course, Study Planner and dynamically rendered checkboxes. Radio buttons, toggle switches and non-interactive status icons are excluded. This standard styles only the checkbox itself, not its surrounding label, layout or container.
+
+| Property | Approved specification |
+| --- | --- |
+| Checkbox dimensions | **13 × 13px**, independent of local font size |
+| Checkbox corner radius | **2px** in all states |
+| Checkbox outline | **1px solid #6c757d** (exact color) when unchecked |
+| Unchecked background | White (`--bs-white`) |
+| Checked / indeterminate | Existing Bootstrap primary-blue fill and border with white check/dash; retain native state behavior |
+| Disabled and focus | Existing Bootstrap disabled opacity and focus behavior; retain component-specific focus indicators |
+
+Implementation: `input.form-check-input[type="checkbox"]:not([role="switch"]):not(.form-switch input)` in `index.html` is the shared checkbox selector. Preserve existing markup, handlers, labels and spacing; no per-component dimension or border overrides.
+
+### Learner-header split checkbox and bulk menu — approved / implemented
+
+Applies only to the master selection control next to **Learner name** in Roster, Course (all activity views) and Assessments. The checkbox itself inherits the individual checkbox standard above; the following specifications apply only to the split container, not to other checkboxes.
+
+| Property | Approved specification |
+| --- | --- |
+| Split control | 24px total height; white background, 1px secondary-subtle outline, 4px outer radius |
+| Target segments | 24 × 22px checkbox label; 20 × 22px dropdown button; thin vertical divider |
+| Dropdown icon | `bi bi-chevron-down`, 12px, secondary color |
+| Keyboard focus | 2px primary-blue outline, 1px offset |
+
+Implementation: `.learner-bulk-control` scopes the split-container styles to the existing master selection control. Keep checkbox selection, indeterminate state, menu options, sorting, learner-name typography and table geometry unchanged. The left segment toggles selection independently; the right segment opens the original bulk menu. Do not use the split-menu container for individual checkboxes elsewhere.
 
 ### Shared search input — all tabs, reports, modals and popovers
 
@@ -421,14 +451,14 @@ textarea::placeholder,
 - Confirm-field live matching message13px/400; mismatch sets native custom validity and aria-invalid. Update Password validates requirements and matching; Reset Password Link remains independent. On reopen clear passwords and validation state. Labels/inputs16px/400 unchanged. Preview policy must match backend policy when integrated.
 
 
-- Top section: Change password; below: Send reset link. Heading 14px/600 secondary, margin 8px.
-- Password fields share `row g-3`, `col-12 col-md-6`.
-- Placeholders: New Password; Re-type New Password. Hidden value uses eye-slash, visible value uses eye; accessible label/pressed state synchronized.
-- Manual section `border-bottom pb-4`; reset section `pt-4`.
-- Reset URL + Copy icon + Send Link button in one responsive row: URL column `col-12 col-sm`; button `col-12 col-sm-auto`.
-- Email explanation below at 14px. Send Link bypasses required password fields.
-- Footer: Cancel / Update Password, or Save Changes when Personal Info is selected.
+### Edit Learner Profile — Reset Password Link
+
+- Reset URL and Copy icon share the existing joined input group. Keep the registered learner email explanation below at14px/400 secondary.
+- Footer reuses the primary action as **Send Reset Link** (solid Bootstrap primary,16px/400) immediately to the right of Cancel. Personal Info retains Save Changes; Change Password retains Update Password. No additional modal or duplicate send trigger.
+- Send Reset Link bypasses password-field validation. The destination is the selected learner's registered email from the roster, not an unsaved Personal Info draft. Disable the primary action if that email is unavailable; show the reason in the existing recipient line. Copy remains available.
+- On activation, display feedback inline in the existing status region. This local preview does not send email and explicitly says so; only a connected account service can report actual delivery/request success.
 - Reset URL precedence: learner `data-reset-link`, configured `window.passwordResetUrl`, then the reference demo reset-page URL. The fallback is **not** a generated learner-token link.
+
 
 ### Reset Course
 
@@ -546,13 +576,15 @@ Combine with `rounded-circle d-inline-flex align-items-center justify-content-ce
 - [ ] Roster name 16/500, row number14, date16/400, secondary13/400, attribute badge12, Never logged in12.
 - [ ] Table title16/600; Roster sub-header13/400; Course sub-header14/400.
 - [ ] Shared primary table text16/400; circular dial values500; learner names16/500.
-- [ ] Sort direction correct on every click; active chevron visible, inactive chevrons appear on hover/focus.
-- [ ] Learner-name chevron remains inside its column with8px gap.
+- [ ] Sort direction correct on every click; active blue filled triangle remains visible; inactive gray triangles appear on header hover or keyboard focus without shifting text.
+- [ ] Learner-name sort indicator remains inside its column with8px gap.
 - [ ] Course learner column300px in all four views; Practice/Play single-row header48px; Lessons/Labs46px per row.
 - [ ] Play Time and all progress circles are display-only; sortable headers remain functional.
 - [ ] KPI heading16/500, description13/400, value29.4/600; 74px height without overflow.
 - [ ] KPI counts and filtered rows use exactly the same documented definitions.
 - [ ] Avatar dimensions are equal; initials do not inherit attribute-badge sizing.
+- [ ] In each report, single-line learner names and avatar centers share the same vertical axis; no empty badge-row margin. Existing badges and secondary metadata remain visible.
+- [ ] Each native square checkbox, including dynamically rendered modal/filter inputs, inherits the 13 × 13px, 2px-radius, 1px #6c757d unchecked style; radio buttons and switches are excluded.
 - [ ] Modal title20/600; header metadata14/400; section heading14/600; label/input/button16.
 - [ ] Headers, bodies and footers have16px padding; footer actions gap8px.
 - [ ] Profile tabs are natural-width underline tabs with a continuous baseline.
@@ -573,8 +605,8 @@ Combine with `rounded-circle d-inline-flex align-items-center justify-content-ce
 - `getRosterLearnerStatus`, `updatePresetCounts`, `applyAdvanceFilters` for KPI/filter consistency.
 - `#coursePanel`, `#courseTable`, `#activityFilterGroup`, `syncCourseTablePresentation`.
 - `renderCourseTable`, `renderLabsMatrixTable`, `renderPracticeMatrixTable`, `renderPlayMatrixTable`.
-- `sortCourseActivity`, `sortCourseStudents`, `sortPracticeStudents`, `sortPlayStudents`, `normalizeHeaderSortChevrons`.
-- `.course-modal`, `.course-report-table`, `.course-sort-label`, `.course-sort-chevron`, `.header-sort-chevron`, `.score-dial-value`.
+- `sortCourseActivity`, `sortCourseStudents`, `sortPracticeStudents`, `sortPlayStudents`, `syncCourseTablePresentation`.
+- `.course-modal`, `.course-report-table`, `.course-sort-label`, `.course-sort-indicator`, `.header-sort-indicator`, `.table-sort-icon`, `.score-dial-value`.
 
 This guide documents approved decisions and source behavior. It is not evidence that all pending standards have already been implemented or browser-verified.
 
@@ -626,30 +658,32 @@ Course sub-tabs now match the general16px tab baseline (inactive400/active600). 
 | Content-based sizing |Widest sortable label, balanced icon slots and32px cell padding can increase the baseline; overflow scrolls horizontally |
 | Width implementation |Fixed-layout table, explicit300px learner col, flexible activity cols; action col48px. Matching-specificity overrides prevent legacy100px header widths from expanding the learner col |
 
-### Shared sort-chevron component
+### Shared table sort indicator
 
 | Purpose | Specification |
 | --- | --- |
-| Shape and size |Thin `bi-chevron-down` / `bi-chevron-up`,12px |
-| Active sort |Always visible; up=ascending, down=descending; reflects actual sort state |
-| Unsorted header |Visible on hover/keyboard focus only |
-| Text/icon gap |8px across Roster and Course |
+| Shape and size |Filled `bi-caret-down-fill` / `bi-caret-up-fill`, 12px icon slot |
+| Active sort |Always visible; primary blue `#0d6efd`; up=ascending, down=descending; reflects actual sort state |
+| Unsorted header |Neutral gray `#adb5bd`, downward triangle on header hover or keyboard focus; reserved space prevents layout shifts. Always visible on devices without hover. |
+| Text/icon gap |8px across sortable column labels |
 | Centered Course label |Equal20px side slots:8px gap +12px icon; right icon absolutely positioned; text itself centered over the metric |
 | Course learner label |Only right20px slot reserved; label remains left-aligned |
 | Roster learner-name label |Contained flex label:8px gap,12px non-shrinking icon, static positioning. Text truncates when needed; icon cannot overflow into the next column |
-| Other Roster headings |Chevron8px after title with anchored positioning; Readiness title/sub-text/dial share column center |
-| Menu controls |Bulk-action and dropdown-menu triggers remain separate from sort chevrons |
+| Other Roster headings |Filled triangle 8px after title with anchored positioning; Readiness title/sub-text/dial share column center |
+| Menu controls |Bulk-action, filter and dropdown-menu triggers keep their existing disclosure icons. Assessment test headers use the shared filled sort triangle on the existing menu button; retain its ascending, descending and export actions. |
+
+Apply `.table-sort-icon` to sortable column controls only. Roster: Learner name, Readiness, Enrolled On, Start, Target, Estimated, Last Login. Assessments: Learner name and all assessment score headers (existing sort/export menus). Gradebook: Learner name, Total, individual lesson Cards/Quiz columns, Post, and Test Prep A/B/C. Gradebook group headings are labels, not additional metrics. Analytics: Test Analysis (Section Wise) sortable headings, Class Performance sortable headings and distribution ranges, Class Ranking Performance & Score, Attendance Weekly Rate, and Video Videos Watched plus Overall Rate/Completion Rate. No sort icons in Certification, Proctoring, or non-sortable columns. See the Course interaction matrix for Course sub-tabs.
 
 ### Course interaction matrix
 
 | View | Sortable headers | Metric-cell click |
 | --- | --- | --- |
 | Interactive Lessons |Learner name, Reading, Cards, Quiz, Checks, Labs and Overall activity headers |Existing report modals |
-| Labs |Learner name only; Score/group/lab-item headers have no chevrons or sort triggers |Existing lab reports/grading |
+| Labs |Learner name only; Score/group/lab-item headers have no sort indicators or sort triggers |Existing lab reports/grading |
 | Practice |Existing test/name sorting |Approved Practice behavior; no report modal reintroduced |
 | Play |Name, Mastered, In Play, Pending, Time and lesson sorting |Display-only: no modal from Time or progress circles; informational tooltips retained |
 
-Activity sorting toggles descending/ascending; missing/unattempted values stay last.
+Direct sorting toggles between directions; the first selection is alphabetical ascending for names/text and descending for numeric metrics and dates. Assessment score menus offer both directions. Missing/unattempted values stay last in either direction; a real zero is a valid score. Only the active column uses the blue indicator and its matching `aria-sort`. Roster uses the displayed score/date values; Test Analysis uses a distinct key per lesson and sorts displayed competency percentages. Each Course sub-tab, Assessments, and Gradebook retains its own sort state without mutating the source learner array. Preserve learner IDs for drilldowns and LMS sync, selected learners, and pinned class-average rows.
 
 ### Circular score/progress values
 
@@ -658,29 +692,32 @@ See the shared typography table in section1 for circular score weight500. This a
 ## 17. Study Planner — guided layout and approved button exception
 
 - Readiness displays a prominent score with percent (e.g. **50%**) and a smaller **out of 100%** target. Summary columns: three equal-width columns distribute metric groups edge-to-edge: first group anchored left, middle centred, last anchored right. Labels/icons and values align left in the first group, centre in the middle group and right in the last group, with no divider borders; retain centred alignment when stacked on mobile. Long pace values wrap within their column.
-- Lab groups retain a complete1px neutral outer outline including the bottom. Instructor notice uses Bootstrap warning-emphasis text16px/400,not secondary-grey text. Graded assessment columns:#48px,Availability32%,Result14%,Action128px,Name uses the remainder. This prevents Name absorbing all spare width while dates/results wrap unnecessarily. No nested vertical scroll; natural-height tables, horizontal overflow only at narrow widths.
+- Lab groups retain a complete1px neutral outer outline including the bottom. Instructor notice uses Bootstrap warning-emphasis text16px/400,not secondary-grey text. Graded assessment columns:#64px,Availability32%,Result14%,Action128px,Name uses the remainder. This prevents Name absorbing all spare width while dates/results wrap unnecessarily. No nested vertical scroll; natural-height tables, horizontal overflow only at narrow widths.
 - Dashed connector is drawn between section nodes and ends at the final avatar centre: Certification Test in the modal,Graded Assessments in the seven-section Learner view.
 
 - Planner sections are freely accessible, not a sequential wizard. All section icons, labels and card borders use the same neutral styling; do not automatically highlight Step1 as current/active. The vertical dashed connector uses decorative downward chevrons (10×10px,2px stroke,#cbd5e1) centred on the line between section nodes. They are non-interactive and do not indicate required sequential completion.
 
-- Table framing: Lessons and Graded Assessments use one1px #dee2e6 outer frame with4px radius; Labs reuse their existing lesson-group border (no double frame). Light-grey headers and horizontal row separators; no vertical cell borders. Lab groups expand to natural height, with no nested vertical scrollbar; narrow screens may scroll horizontally to retain readable columns. Practice metadata “90 questions” and “Password protected” share one row,13px/400,8px gap, wrapping only when necessary.
+- Table framing: Lessons, Practice Tests and Graded Assessments use one1px #dee2e6 outer frame with4px radius; Labs reuse their existing lesson-group border (no double frame). Light-grey headers and horizontal row separators; no vertical cell borders. Lab groups expand to natural height, with no nested vertical scrollbar; narrow screens may scroll horizontally to retain readable columns. Practice Tests use a native table with columns #, Name, Questions and Action. Question count is primary table data16px/400 and centered; password-protection metadata remains beneath Name at13px/400 in red. Action is centered above a72px Start button. Question and Action columns are128px; Name uses remaining space. Print omits the non-functional Action column; both tests and all metadata are retained.
 
 - Overview shows **Readiness once**, as the prominent full-width8px progress bar with selected learner score/100%. Remove duplicate readiness metric and “completed” label. Below: three equal columns **Estimated completion | Time at current pace | Last updated**. Labels13px/400; values16px/500; main score20px/600. Last updated is the record-update date, never page-open time; current fixed demo date15-DEC-26. Missing timestamps display “Not available”.
 
 - Course progress percentage and bar use the same selected-learner readiness score as the Readiness value (e.g.80% and80/100%). Do not display a separate dummy completion percentage. Toolbar: step filter left, Pending checkbox immediately left of compact right-aligned search (280px maximum,38px high); do not stretch search to fill remaining width.
 
-- Lessons and Labs column headers share **14px/600**, 21px line-height, light background `#f8f9fa`, text `#212529`, 8px padding and 48px minimum height (allow growth for wrapped labels). Lessons header and body use matching 8px horizontal insets. Labs first-column heading is **#**, not ID.
+- **Study Planner row numbering — approved / implemented:** Lessons, Labs, Practice Tests and Graded Assessments use plain left-aligned numbers (no circles or borders), **14px/400**, 21px line-height, **#212529** (same primary foreground as the lesson, lab and assessment names), tabular numerals and vertical centering in each row. Reserve a consistent **64px number column** (including spacing/padding; the next name starts 64px after the number's left edge). Use the shared `--sp-number-column-width` token in `assets/study-planner.css`; flex rows reserve the width including their existing inter-item gap, and data tables use fixed first-column sizing. Number cells retain the 8px left inset, use 0px right padding and visible overflow so the longest hierarchical IDs remain legible without clipping or overlapping the next name; the next cell retains its normal 8px inset. Keep all original numbers and full hierarchical lab IDs (e.g. 3.17.1). Apply in the Roster Study Planner modal, Learner → Study Planner and printable PDF. Timeline step circles, row content, controls, data and interactions remain unchanged.
 
-- Step 1 start and expected-finish dates are **read-only** text fields (`readonly`, no date-picker icon), displayed as DD-MMM-YY. Labels and values16px/400. Shared grid label row aligns both value fields when the longer label wraps; stack below768px. Remove editable-date helper copy.
+- All Study Planner column headers (Lessons, Labs, Practice Tests and Graded Assessments) share **16px/600**, 24px line-height, vertically centered alignment, light background `#f8f9fa`, text `#212529`, 8px padding and 48px minimum height (allow growth for wrapped labels). Lessons header and body use matching 8px horizontal insets and a shared five-column equal-width activity grid (432px desktop group, 8px gaps, 80px per control) with the full Knowledge Check header centered and allowed to wrap; narrow screens scroll the lesson list horizontally rather than compressing or clipping controls. The PDF uses the same five equal-width columns. Lessons, Labs, Practice Tests and Graded Assessments use **#** as the first-column heading; the Lessons label begins after the same 64px number column as the lesson names. The # heading shares the same 16px/600 typography and vertical center as its adjacent label. Preserve column-specific horizontal alignment (number/name left, result/bookmark center, time spent right). Body row numbers remain 14px/400; this applies to both planner views and printable PDF.
 
-- Step 4 title: **Labs**. No lesson search/filter inside this section; all labs remain grouped by lesson. Lab-group lesson headings **16px/600/24px**; lab table headers **14px/600/21px**. These rules apply to both modal and Learner tab.
+- Step 1 uses one bordered,4px-radius question/value form with three horizontal rows (minimum60px,12px insets, neutral row dividers). Questions use16px/600,24px line-height; answers share a144px right-aligned column and36px minimum control height. Start and expected-finish dates remain **read-only** text fields (no date-picker icon), displayed as DD-MMM-YY at16px/400, centered on a light neutral background. The reference estimate guidance sits beneath the expected-finish question at13px/400. Exam registration uses a keyboard-accessible Bootstrap Yes/No segmented radio group (14px/400), with solid blue selected state. Stack controls below the questions below576px. The Step 1 intro follows the shared step text standard below. Both views share the layout; PDF shows the selected registration value as text.
+
+- Step 4 title: **Complete each lab item** (16px/600). Below the section header, display the exact metadata “Re-take the labs until you get all items correct.” at13px/400 italic secondary grey, left-aligned, with a right-aligned80px Labs button (14px/400, neutral outline matching lesson activity buttons, 32px minimum height) on the same row. The button uses the existing preview launch interaction; hide the button in PDF while retaining the instruction. No lesson search/filter inside this section; all labs remain grouped by lesson. Lab-group lesson headings **16px/600/24px**; lab table headers **16px/600/24px**. These rules apply to both modal and Learner tab.
 
 - Roster Study Planner modal preserves all 9 steps. Learner → Study Planner shows steps 1–7 only (through Graded Assessments); its jump menu and PDF also use 7 steps. Both retain all 21 lessons, 148 labs, 2 practice tests and 3 graded assessments. Learner view omits the redundant top Study Planner title / learner metadata block; No bottom action section or Save as PDF button is shown in the Learner view.
 - **Study Planner buttons:14px/400**, including lesson actions, Start, toolbar actions and footer buttons. Scoped to `#studyPlannerModal` and `.study-planner-surface` (Learner tab); **other modal buttons remain16px/400**.
-- Lab-title action links remain primary table content16px/400; they are not styled as compact text buttons. Header close icon retains the shared16px icon role.
+- **Activity-name text actions:** lesson, lab, practice-test and graded-assessment names share the native text-action button class `sp-activity-name`: primary #212529,16px/400/24px, no underline in any interaction state, no border/fill/padding, left-aligned, wrap long names, pointer cursor. Hover and keyboard focus change the name to #0d6efd without underlining; focus-visible has a2px blue outline with2px offset. Numbers remain plain non-clickable primary #212529 and never inherit link state. Metadata and table headings are unchanged. Lesson names trigger Read; lab, practice and graded assessment names use their existing launch preview actions. Keep all activity buttons, Start buttons and assessment menus. PDF renders the same names as plain, non-interactive text. Header close icon retains the shared16px icon role.
 - Repeated lesson actions use compact single-line controls:4px vertical/8px horizontal padding,22px line-height,32px minimum height. No activity/data removed.
 - Modal title20px/600; learner metadata14px/400; all nine step headings **16px/600/24px**; guidance bullet points **14px/400/21px**; primary content16px/400; secondary metadata13px/400; badges12px/400; standard fields16px/400.
-- Step-heading and guidance typography is an approved Study Planner-specific exception, shared by the modal, Learner → Study Planner and PDF output. Other modal section headings keep their existing rules. Form labels and inputs remain **16px/400/24px**; step-number labels12px/400 and supporting descriptions13px/400 remain unchanged.
+- Shared step text arrangement: 16px card content padding; introductory metadata13px/400 italic #6c757d; when instructions follow, use a subtle1px #dee2e6 divider with8px padding above and8px gap below it. Bullets use14px/400/21px primary #212529,20px list indent and4px between items. Leave16px after the list before tables/actions; omit trailing list margin if the instructions end the step. Step 4 keeps its italic metadata and right-aligned Labs button on the same row (no extra divider;16px before labs); Step 8 begins directly with its list, with no placeholder metadata. Step 3 is **Lessons, Flashcards and Quizzes**, including jump menu and PDF. Preserve all original instructions, controls and records.
+- Step-heading and guidance typography is an approved Study Planner-specific exception, shared by the modal, Learner → Study Planner and PDF output. Other modal section headings keep their existing rules. Form labels and inputs remain **16px/400/24px**, except Step 1 question labels at16px/600; step-number labels12px/400 and supporting descriptions13px/400 remain unchanged.
 - Guided layout: connected left timeline, white bordered4px-radius cards,16px card padding/gaps; all steps and lab groups initially expanded.
 - Summary shows course, completion, readiness/target, estimated completion and pace **once**. No “Reference snapshot” label or duplicate narrative alert.
 - Compact toolbar: Search planner, step selector, Pending only and View options share one desktop row. Accessible labels remain; Expand all, Collapse all and Clear filters are available in View options. On mobile controls wrap with search on its own row.
@@ -690,7 +727,7 @@ See the shared typography table in section1 for circular score weight500. This a
 ## 18. Decision history — retained, not current duplicate specifications
 
 - **Chevrons removed:** earlier requests removed permanent chevrons from Labs, then Practice/Play. Retained as history.
-- **Hover chevrons:** later approval restored thin hover/focus sort chevrons. The current scope and active-direction visibility are defined in section16; Labs excludes all non-learner sorting.
+- **Hover chevrons:** later approval restored thin hover/focus sort chevrons; superseded by the filled-triangle style in section16. Labs excludes all non-learner sorting.
 - **Original100px width:** retained as the activity-column baseline.
 - **Content-based width:** refines that baseline to accommodate labels/icons/padding; these rules serve different purposes and apply together.
 
@@ -707,7 +744,7 @@ See the shared typography table in section1 for circular score weight500. This a
 - Primary table data16px/400; learner names16px/500; row numbers14px/400; secondary text13px/400; text badges12px/400. Identity avatars36×36px,initials13px/500. Icon-only LMS status markers retain14px dimensions and role-specific icons.
 - Sticky learner column300px,16px horizontal inset. Truncate names with full-title tooltips; preserve horizontal scrolling for metric columns. Assessment header48px; Gradebook grouped header rows retain46px each. Lesson/assessment headings16px/600,centred,controlled240px title width and full-title tooltip. Gradebook subheaders Cards/Quiz14px/400,sentence case,normal letter-spacing.
 - Class-average row: blue tint,1px separators,label16px/600,centred metric values. Gradebook total-points primary value16px/400; points annotation13px/400. Shared score dial renderer and500-weight values retained.
-- Assessments sort affordance: semantic keyboard button,outline chevron,8px title gap,reserved12px icon space. Unsorted icon appears on hover/focus; active sort direction remains visible and `aria-sort` reports ascending/descending. Bulk-action disclosure is separate from learner-name sorting.
+- Assessments learner-name sort affordance: semantic keyboard button, filled triangle, 8px title gap, reserved 12px icon space. Neutral gray downward triangle appears on hover/focus (always visible on non-hover devices); active triangle is primary blue and reflects direction, with `aria-sort` reporting ascending/descending. Bulk-action disclosure retains its existing chevron; assessment sort/export menus use the same filled triangle, with all menu actions intact.
 - Grade Breakdown & Overrides, Define Gradebook Schema and LMS Grade Synchronization use `.ag-modal`: white header/body/footer,16px padding,4px shell radius,title20px/600,header metadata14px/400,section labels14px/600,field labels/inputs/actions16px/400,metadata13px/400,badges12px/400. Inputs have visible labels or accessible names; footer actions wrap on mobile with8px gaps.
 - Course identity uses ICTv3 CyberSecurity Essentials,not CS-101/Section A. Existing1600-point allocation,score calculations,thresholds,override and sync logic remain unchanged. LMS content is prototype data; visual alignment does not establish a backend connection.
 

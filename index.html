@@ -27,6 +27,10 @@
       font-weight: 400 !important; line-height: 1 !important;
       padding: 3px 6px;
     }
+    /* A name-only identity must have no phantom badge-row height or margin. */
+    #rosterTable .badges-container:not(:has(> .badge:not(.d-none):not([hidden]))) {
+      display: none !important;
+    }
     #rosterTable thead th > .fw-semibold {
       display: flex; align-items: center; gap: 4px; white-space: nowrap;
     }
@@ -70,7 +74,6 @@
       padding: 8px !important;
     }
     #resetCourseModal .reset-selection-table td:first-child { width: 58%; }
-    #resetCourseModal .reset-selection-table .form-check-input { font-size: 14px !important; }
 
     /* Shared modal header metadata, independent of body helper text. */
     .modal .modal-header :is(.text-secondary, .small),
@@ -1581,6 +1584,30 @@
     @media (max-width: 575.98px) {
       .course-modal .modal-footer > .text-secondary { flex: 0 0 100%; }
     }
+    /* Standard individual checkbox appearance. Never target radios or toggle switches. */
+    input.form-check-input[type="checkbox"]:not([role="switch"]):not(.form-switch input) {
+      width: 13px; height: 13px; flex-shrink: 0; border-width: 1px; border-radius: 2px;
+    }
+    input.form-check-input[type="checkbox"]:not([role="switch"]):not(.form-switch input):not(:checked):not(:indeterminate) {
+      border-color: #6c757d; background-color: var(--bs-white);
+    }
+    /* Learner header selection only: compact split checkbox and bulk-menu button. */
+    .learner-bulk-control .learner-bulk-select {
+      width: 24px; height: 22px; cursor: pointer;
+    }
+    .learner-bulk-control .learner-bulk-select > .form-check-input { cursor: pointer; }
+    .learner-bulk-control .learner-bulk-trigger {
+      display: flex; align-items: center; justify-content: center;
+      width: 20px; height: 22px; text-decoration: none;
+    }
+    .learner-bulk-control .learner-bulk-trigger > i { font-size: 12px !important; }
+    .learner-bulk-control .learner-bulk-select:hover,
+    .learner-bulk-control .learner-bulk-trigger:hover {
+      background-color: var(--bs-tertiary-bg);
+    }
+    .learner-bulk-control :is(.form-check-input, .learner-bulk-trigger):focus-visible {
+      outline: 2px solid var(--bs-primary); outline-offset: 1px;
+    }
     /* Fixed identity track shared by all four Course views. */
     #courseTable { table-layout: fixed; }
     /* Match the legacy selector specificity: activity tracks must remain flexible.
@@ -1595,20 +1622,26 @@
     }
     #courseTable tbody td:first-child > div > div { min-width: 0; overflow: hidden; }
     #courseTable tbody td:first-child a { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    #courseTable thead .course-sort-chevron {
-      display: inline-block; margin-left: 0; flex: 0 0 12px; width: 12px; font-size: 12px !important;
-      color: var(--bs-secondary-color); opacity: 0; vertical-align: middle;
+    /* Shared filled triangle for sortable headers only; dropdown controls are separate. */
+    table thead .table-sort-icon {
+      display: inline-block; flex: 0 0 12px; width: 12px; height: 12px;
+      font-size: 12px !important; line-height: 1; vertical-align: middle;
+      color: #adb5bd !important; opacity: 0 !important;
     }
-    #courseTable thead .course-sort-target:is(:hover, :focus-visible, :focus-within) .course-sort-chevron {
-      opacity: 1;
-    }
-    /* Shared sort affordance across table headers; menu triggers are excluded in JS. */
-    table thead .header-sort-chevron {
-      font-size: 12px !important; opacity: 0 !important; vertical-align: middle;
-    }
-    table thead th:is(:hover, :focus-within) .header-sort-chevron {
+    table thead .table-sort-icon::before { vertical-align: 0; }
+    /* Preserve the icon slot; reveal only the hovered/focused header or the active sort. */
+    table thead th:is(:hover, :focus-within) .table-sort-icon,
+    table thead .table-sort-icon.is-active-sort {
       opacity: 1 !important;
     }
+    table thead .table-sort-icon.is-active-sort {
+      color: var(--bs-primary) !important;
+    }
+    /* Touch devices have no hover; keep the controls discoverable. */
+    @media (hover: none) {
+      table thead .table-sort-icon { opacity: 1 !important; }
+    }
+    #classPerfMasterTable thead .header-sort-indicator { margin-left: 8px; }
     /* Sort decoration must not shift the header text's alignment axis. */
     #rosterTable thead th > .fw-semibold {
       display: inline-flex; position: relative; align-items: center; gap: 0;
@@ -1622,7 +1655,7 @@
       display: inline-flex; position: relative; align-items: center; justify-content: center;
       width: max-content; padding-inline: 20px; white-space: nowrap;
     }
-    #courseTable thead .course-sort-label > .course-sort-chevron {
+    #courseTable thead .course-sort-label > .course-sort-indicator {
       position: absolute; right: 0; top: 50%; transform: translateY(-50%);
       width: 12px; margin: 0;
     }
@@ -1636,10 +1669,6 @@
     }
     #courseTable[data-activity="play"] tbody td:not(:first-child):not(:last-child) {
       cursor: default;
-    }
-    table thead .header-sort-chevron.is-active-sort,
-    #courseTable thead .course-sort-chevron.is-active-sort {
-      opacity: 1 !important; color: var(--bs-primary) !important;
     }
     /* Keep the learner-name sort icon inside its own flex label, not the next column. */
     #rosterTable thead [role="button"]:has(> #sort-icon-name) {
@@ -1686,7 +1715,7 @@
     .test-analysis-report .qcard-students-container { margin-top: 16px !important; }
     .test-analysis-report [id^="expandedStudentList-"] { gap: 8px !important; }
     .test-analysis-report [id^="expandedRow-"] > td { height: auto !important; }
-    .test-analysis-report .header-sort-chevron { margin-left: 8px; }
+    .test-analysis-report .header-sort-indicator { margin-left: 8px; }
     #testAnalysisDetailDrawer :is(.offcanvas-header, .offcanvas-body) { padding: 16px !important; }
     #testAnalysisDetailDrawer .offcanvas-title { font-size: 20px !important; font-weight: 600 !important; }
     #testAnalysisDetailDrawer .badge { font-size: 12px !important; font-weight: 400 !important; }
@@ -1714,7 +1743,7 @@
     .test-analysis-report .test-analysis-sort-label {
       display: inline-block; position: relative; padding-inline: 20px;
     }
-    .test-analysis-report .test-analysis-sort-label > .header-sort-chevron {
+    .test-analysis-report .test-analysis-sort-label > .header-sort-indicator {
       position: absolute; right: 0; top: 50%; transform: translateY(-50%);
       width: 12px; margin: 0;
     }
@@ -2066,41 +2095,45 @@
                   class="py-2 text-start ps-3 align-middle user-select-none position-sticky start-0 bg-body-secondary border-end z-2 shadow-sm text-nowrap fw-semibold text-dark"
                   style="width: 25%; min-width: 250px;">
                   <div class="d-flex align-items-center gap-2" style="height: 24px; min-height: 24px;">
-                    <input type="checkbox" class="form-check-input m-0 shadow-none" id="checkAll" title="Select all learners">
-                    <div class="dropdown d-inline-block position-relative">
-                      <button type="button" class="btn btn-link p-0 border-0 text-secondary lh-1 shadow-none"
-                        onclick="toggleBulkMenu(event)" title="Bulk actions">
-                        <i class="bi bi-caret-down-fill small"></i>
-                      </button>
-                      <!-- Custom Bulk Dropdown Menu -->
-                      <ul id="bulkDropdownMenu" class="dropdown-menu roster-bulk-menu shadow border rounded-1 p-1 small">
-                        <li>
-                          <h6
-                            class="dropdown-header small text-uppercase fw-bold text-secondary d-flex align-items-center justify-content-between">
-                            Bulk Actions
-                            <span id="bulkSelectedCount" class="badge bg-primary rounded-pill d-none">0</span>
-                          </h6>
-                        </li>
-                        <li>
-                          <a id="bulkChangeSectionItem" class="dropdown-item rounded-1 small py-2 disabled text-muted"
-                            href="javascript:void(0)" onclick="bulkChangeSection(); closeBulkMenu()">
-                            <i class="bi bi-arrow-left-right me-2 text-secondary"></i>Change Section
-                          </a>
-                        </li>
-                        <li>
-                          <a id="bulkMessageItem" class="dropdown-item rounded-1 small py-2 disabled text-muted"
-                            href="javascript:void(0)" onclick="bulkMessageLearners(); closeBulkMenu()">
-                            <i class="bi bi-envelope-fill me-2 text-secondary"></i>Message Learners
-                          </a>
-                        </li>
-                      </ul>
+                    <div class="learner-bulk-control d-inline-flex align-items-center flex-shrink-0 border border-secondary-subtle rounded-1 bg-white">
+                      <label class="learner-bulk-select d-flex align-items-center justify-content-center m-0">
+                        <input type="checkbox" class="form-check-input m-0 shadow-none" id="checkAll" title="Select all learners" aria-label="Select all learners">
+                      </label>
+                      <div class="dropdown d-inline-block border-start position-relative">
+                        <button type="button" class="btn btn-link p-0 border-0 text-secondary lh-1 shadow-none learner-bulk-trigger"
+                          onclick="toggleBulkMenu(event)" title="Bulk actions">
+                          <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                        </button>
+                        <!-- Custom Bulk Dropdown Menu -->
+                        <ul id="bulkDropdownMenu" class="dropdown-menu roster-bulk-menu shadow border rounded-1 p-1 small">
+                          <li>
+                            <h6
+                              class="dropdown-header small text-uppercase fw-bold text-secondary d-flex align-items-center justify-content-between">
+                              Bulk Actions
+                              <span id="bulkSelectedCount" class="badge bg-primary rounded-pill d-none">0</span>
+                            </h6>
+                          </li>
+                          <li>
+                            <a id="bulkChangeSectionItem" class="dropdown-item rounded-1 small py-2 disabled text-muted"
+                              href="javascript:void(0)" onclick="bulkChangeSection(); closeBulkMenu()">
+                              <i class="bi bi-arrow-left-right me-2 text-secondary"></i>Change Section
+                            </a>
+                          </li>
+                          <li>
+                            <a id="bulkMessageItem" class="dropdown-item rounded-1 small py-2 disabled text-muted"
+                              href="javascript:void(0)" onclick="bulkMessageLearners(); closeBulkMenu()">
+                              <i class="bi bi-envelope-fill me-2 text-secondary"></i>Message Learners
+                            </a>
+                          </li>
+                        </ul>
+                      </div>
                     </div>
                     <div class="fw-semibold text-dark text-nowrap d-flex align-items-center" role="button" tabindex="0"
                       onclick="sortTable('name')"
                       onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();sortTable('name')}"
                       title="Click to sort by Learner name">
                       <span class="text-truncate">Learner name</span> <span id="sort-icon-name" class="ms-1"><i
-                          class="bi bi-caret-down-fill text-secondary opacity-50 small"></i></span>
+                          class="bi bi-caret-down-fill table-sort-icon header-sort-indicator" aria-hidden="true"></i></span>
                     </div>
                   </div>
                   <div class="text-secondary small fw-normal">&nbsp;</div>
@@ -2114,7 +2147,7 @@
                   <div class="fw-semibold text-dark text-nowrap">
                     Readiness
                     <span id="sort-icon-readiness" class="ms-1"><i
-                        class="bi bi-caret-down-fill text-secondary opacity-50 small"></i></span>
+                        class="bi bi-caret-down-fill table-sort-icon header-sort-indicator" aria-hidden="true"></i></span>
                   </div>
                   <div class="text-secondary small fw-normal">Score %</div>
                 </th>
@@ -2127,7 +2160,7 @@
                   <div class="fw-semibold text-dark text-nowrap">
                     Enrolled On
                     <span id="sort-icon-enrolled" class="ms-1"><i
-                        class="bi bi-caret-down-fill text-secondary opacity-50 small"></i></span>
+                        class="bi bi-caret-down-fill table-sort-icon header-sort-indicator" aria-hidden="true"></i></span>
                   </div>
                   <div class="text-secondary small fw-normal text-nowrap">Days passed</div>
                 </th>
@@ -2140,7 +2173,7 @@
                   <div class="fw-semibold text-dark text-nowrap">
                     Start
                     <span id="sort-icon-start" class="ms-1"><i
-                        class="bi bi-caret-down-fill text-secondary opacity-50 small"></i></span>
+                        class="bi bi-caret-down-fill table-sort-icon header-sort-indicator" aria-hidden="true"></i></span>
                   </div>
                   <div class="text-secondary small fw-normal text-nowrap">Days passed</div>
                 </th>
@@ -2153,7 +2186,7 @@
                   <div class="fw-semibold text-dark text-nowrap">
                     Target
                     <span id="sort-icon-target" class="ms-1"><i
-                        class="bi bi-caret-down-fill text-secondary opacity-50 small"></i></span>
+                        class="bi bi-caret-down-fill table-sort-icon header-sort-indicator" aria-hidden="true"></i></span>
                   </div>
                   <div class="text-secondary small fw-normal text-nowrap">Days until target</div>
                 </th>
@@ -2166,7 +2199,7 @@
                   <div class="fw-semibold text-dark text-nowrap">
                     Estimated
                     <span id="sort-icon-estimated" class="ms-1"><i
-                        class="bi bi-caret-down-fill text-secondary opacity-50 small"></i></span>
+                        class="bi bi-caret-down-fill table-sort-icon header-sort-indicator" aria-hidden="true"></i></span>
                   </div>
                   <div class="text-secondary small fw-normal text-nowrap">Days required</div>
                 </th>
@@ -2179,7 +2212,7 @@
                   <div class="fw-semibold text-dark text-nowrap">
                     Last Login
                     <span id="sort-icon-lastLogin" class="ms-1"><i
-                        class="bi bi-caret-down-fill text-secondary opacity-50 small"></i></span>
+                        class="bi bi-caret-down-fill table-sort-icon header-sort-indicator" aria-hidden="true"></i></span>
                   </div>
                   <div class="text-secondary small fw-normal text-nowrap">Activity</div>
                 </th>
@@ -5604,41 +5637,45 @@
                   class="py-2 text-start ps-3 align-middle user-select-none position-sticky start-0 bg-body-secondary border-end z-2 text-nowrap shadow-sm"
                   style="border-bottom: 0 !important;">
                   <div class="d-flex align-items-center gap-2">
-                    <input type="checkbox" class="form-check-input m-0" id="courseCheckAll"
-                      onchange="toggleCourseCheckAll(this)" title="Select all learners">
-                    <div class="dropdown d-inline-block">
-                      <button type="button" class="btn btn-link p-0 border-0 text-secondary lh-1 shadow-none"
-                        data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false"
-                        title="Bulk actions">
-                        <i class="bi bi-caret-down-fill small"></i>
-                      </button>
-                      <ul class="dropdown-menu shadow border rounded-1 p-1">
-                        <li>
-                          <h6 class="dropdown-header small text-uppercase fw-bold text-secondary">Select</h6>
-                        </li>
-                        <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)"
-                            onclick="selectCourseRows(true)"><i class="bi bi-check2-all me-2 text-secondary"></i>Select
-                            All</a></li>
-                        <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)"
-                            onclick="selectCourseRows(false)"><i class="bi bi-square me-2 text-secondary"></i>Select
-                            None</a></li>
-                        <li>
-                          <hr class="dropdown-divider my-1">
-                        </li>
-                        <li>
-                          <h6 class="dropdown-header small text-uppercase fw-bold text-secondary">Bulk Actions</h6>
-                        </li>
-                        <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)"
-                            onclick="bulkCourseMessage()"><i class="bi bi-envelope-fill me-2 text-secondary"></i>Message
-                            Learners</a></li>
-                        <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)"
-                            onclick="openChangeSectionModal('Selected Learners')"><i
-                              class="bi bi-arrow-left-right me-2 text-secondary"></i>Change Section</a></li>
-                      </ul>
+                    <div class="learner-bulk-control d-inline-flex align-items-center flex-shrink-0 border border-secondary-subtle rounded-1 bg-white">
+                      <label class="learner-bulk-select d-flex align-items-center justify-content-center m-0">
+                        <input type="checkbox" class="form-check-input m-0" id="courseCheckAll"
+                          onchange="toggleCourseCheckAll(this)" title="Select all learners" aria-label="Select all learners">
+                      </label>
+                      <div class="dropdown d-inline-block border-start">
+                        <button type="button" class="btn btn-link p-0 border-0 text-secondary lh-1 shadow-none learner-bulk-trigger"
+                          data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false"
+                          title="Bulk actions">
+                          <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                        </button>
+                        <ul class="dropdown-menu shadow border rounded-1 p-1">
+                          <li>
+                            <h6 class="dropdown-header small text-uppercase fw-bold text-secondary">Select</h6>
+                          </li>
+                          <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)"
+                              onclick="selectCourseRows(true)"><i class="bi bi-check2-all me-2 text-secondary"></i>Select
+                              All</a></li>
+                          <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)"
+                              onclick="selectCourseRows(false)"><i class="bi bi-square me-2 text-secondary"></i>Select
+                              None</a></li>
+                          <li>
+                            <hr class="dropdown-divider my-1">
+                          </li>
+                          <li>
+                            <h6 class="dropdown-header small text-uppercase fw-bold text-secondary">Bulk Actions</h6>
+                          </li>
+                          <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)"
+                              onclick="bulkCourseMessage()"><i class="bi bi-envelope-fill me-2 text-secondary"></i>Message
+                              Learners</a></li>
+                          <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)"
+                              onclick="openChangeSectionModal('Selected Learners')"><i
+                                class="bi bi-arrow-left-right me-2 text-secondary"></i>Change Section</a></li>
+                        </ul>
+                      </div>
                     </div>
                     <div class="fw-semibold text-dark text-nowrap" role="button" onclick="sortCourseStudents('name')"
                       title="Sort by Learner name">
-                      Learner name <i class="bi bi-caret-down-fill text-secondary opacity-50 small"></i>
+                      Learner name <i class="bi bi-caret-down-fill table-sort-icon header-sort-indicator" aria-hidden="true"></i>
                     </div>
                   </div>
                 </th>
@@ -5663,7 +5700,7 @@
                 <th colspan="5" class="py-2 text-center border-start border-bottom bg-body-secondary">
                   <div class="fw-semibold text-dark text-nowrap" role="button" onclick="sortCourseStudents('overall')"
                     title="Sort by overall">
-                    Overall <i class="bi bi-caret-down-fill text-secondary opacity-50 small"></i>
+                    Overall <i class="bi bi-caret-down-fill table-sort-icon header-sort-indicator" aria-hidden="true"></i>
                   </div>
                 </th>
                 <th class="py-2 text-center pe-3 align-middle border-start bg-body-secondary" style="border-bottom: 0 !important;">
@@ -6294,7 +6331,7 @@
                       class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">PC</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-inline-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top"
                         data-bs-title="Prashant Chaudhary &lt;prashant.c@example.com&gt;"
                         onclick="event.stopPropagation();openStudentDrawer('Prashant Chaudhary',51,'09/01/26','09/01/26','10/16/26','10/14/26','On Schedule','09/13/26 (2 days ago)','PC','bg-primary-subtle text-primary-emphasis border-primary-subtle')">
@@ -6795,7 +6832,7 @@
                       class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">MM</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-inline-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top"
                         data-bs-title="Megan Madheshiya &lt;megan.m@example.com&gt;"
                         onclick="event.stopPropagation();openStudentDrawer('Megan Madheshiya',30,'09/05/26','09/05/26','10/16/26','10/24/26','Behind','09/12/26 (3 days ago)','MM','bg-dark-subtle text-dark border-dark-subtle')">
@@ -7206,7 +7243,7 @@
                       class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">VR</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-inline-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top"
                         data-bs-title="Vijit Rawal &lt;vijit.rawal@example.com&gt;"
                         onclick="event.stopPropagation();openStudentDrawer('Vijit Rawal',30,'09/08/26','09/08/26','10/16/26','10/25/26','Behind','09/10/26 (5 days ago)','VR','bg-warning-subtle text-warning-emphasis border-warning-subtle')">
@@ -7617,7 +7654,7 @@
                       class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">JZ</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-inline-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top"
                         data-bs-title="Jackie Zhang &lt;jackie.zhang@example.com&gt;"
                         onclick="event.stopPropagation();openStudentDrawer('Jackie Zhang',50,'09/06/26','09/06/26','10/16/26','10/16/26','On Schedule','09/11/26 (4 days ago)','JZ','bg-info-subtle text-info-emphasis border-info-subtle')">
@@ -8118,7 +8155,7 @@
                       class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">MS</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-inline-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top"
                         data-bs-title="Maria Schneider &lt;maria.schneider@example.com&gt;"
                         onclick="event.stopPropagation();openStudentDrawer('Maria Schneider',78,'09/05/26','09/05/26','10/16/26','10/12/26','Ahead','09/14/26 (1 day ago)','MS','bg-success-subtle text-success-emphasis border-success-subtle')">
@@ -8664,7 +8701,7 @@
                       class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">TP</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-inline-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top"
                         data-bs-title="Tim Paul &lt;tim.paul@example.com&gt;"
                         onclick="event.stopPropagation();openStudentDrawer('Tim Paul',42,'09/08/26','09/08/26','10/16/26','10/22/26','Behind','09/10/26 (5 days ago)','TP','bg-warning-subtle text-warning-emphasis border-warning-subtle')">
@@ -9120,7 +9157,7 @@
                       class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">SJ</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-inline-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top"
                         data-bs-title="Sarah Jenkins &lt;sarah.jenkins@example.com&gt;"
                         onclick="event.stopPropagation();openStudentDrawer('Sarah Jenkins',88,'09/04/26','09/04/26','10/16/26','10/10/26','Ahead','09/14/26 (today)','SJ','bg-primary-subtle text-primary-emphasis border-primary-subtle')">
@@ -9711,7 +9748,7 @@
                       class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">DK</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-inline-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top"
                         data-bs-title="David Kim &lt;david.kim@example.com&gt;"
                         onclick="event.stopPropagation();openStudentDrawer('David Kim',55,'09/07/26','09/07/26','10/16/26','10/18/26','Slightly Behind','09/12/26 (3 days ago)','DK','bg-secondary-subtle text-secondary-emphasis border-secondary-subtle')">
@@ -10212,7 +10249,7 @@
                       class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">EW</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-inline-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top"
                         data-bs-title="Emily Watson &lt;emily.watson@example.com&gt;"
                         onclick="event.stopPropagation();openStudentDrawer('Emily Watson',72,'09/03/26','09/03/26','10/16/26','10/15/26','On Schedule','09/13/26 (2 days ago)','EW','bg-info-subtle text-info-emphasis border-info-subtle')">
@@ -10758,7 +10795,7 @@
                       class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">MV</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-inline-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top"
                         data-bs-title="Marcus Vance &lt;marcus.vance@example.com&gt;"
                         onclick="event.stopPropagation();openStudentDrawer('Marcus Vance',80,'09/02/26','09/02/26','10/16/26','10/11/26','Ahead','09/14/26 (today)','MV','bg-success-subtle text-success-emphasis border-success-subtle')">
@@ -11304,7 +11341,7 @@
                       class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">AP</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-inline-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top"
                         data-bs-title="Aisha Patel &lt;aisha.patel@example.com&gt;"
                         onclick="event.stopPropagation();openStudentDrawer('Aisha Patel',48,'09/09/26','09/09/26','10/16/26','10/24/26','Behind','09/09/26 (6 days ago)','AP','bg-warning-subtle text-warning-emphasis border-warning-subtle')">
@@ -11715,7 +11752,7 @@
                       class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">CM</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-inline-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top"
                         data-bs-title="Carlos Mendez &lt;carlos.mendez@example.com&gt;"
                         onclick="event.stopPropagation();openStudentDrawer('Carlos Mendez',63,'09/06/26','09/06/26','10/16/26','10/16/26','On Schedule','09/12/26 (3 days ago)','CM','bg-primary-subtle text-primary-emphasis border-primary-subtle')">
@@ -12216,7 +12253,7 @@
                       class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">CD</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-inline-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top"
                         data-bs-title="Chloe Dubois &lt;chloe.dubois@example.com&gt;"
                         onclick="event.stopPropagation();openStudentDrawer('Chloe Dubois',91,'09/01/26','09/01/26','10/16/26','10/08/26','Ahead','09/14/26 (today)','CD','bg-danger-subtle text-danger-emphasis border-danger-subtle')">
@@ -12807,7 +12844,7 @@
                       class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">BT</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-inline-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top"
                         data-bs-title="Brandon Taylor &lt;brandon.taylor@example.com&gt;"
                         onclick="event.stopPropagation();openStudentDrawer('Brandon Taylor',58,'09/05/26','09/05/26','10/16/26','10/20/26','Slightly Behind','09/11/26 (4 days ago)','BT','bg-info-subtle text-info-emphasis border-info-subtle')">
@@ -13263,7 +13300,7 @@
                       class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">OB</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-inline-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top"
                         data-bs-title="Olivia Brooks &lt;olivia.brooks@example.com&gt;"
                         onclick="event.stopPropagation();openStudentDrawer('Olivia Brooks',76,'09/03/26','09/03/26','10/16/26','10/14/26','On Schedule','09/13/26 (2 days ago)','OB','bg-success-subtle text-success-emphasis border-success-subtle')">
@@ -13809,7 +13846,7 @@
                       class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">NR</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-inline-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top"
                         data-bs-title="Nathan Rivera &lt;nathan.rivera@example.com&gt;"
                         onclick="event.stopPropagation();openStudentDrawer('Nathan Rivera',39,'09/10/26','09/10/26','10/16/26','10/28/26','Behind','09/10/26 (5 days ago)','NR','bg-warning-subtle text-warning-emphasis border-warning-subtle')">
@@ -14220,7 +14257,7 @@
                       class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">SC</span>
                     <div>
                       <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-inline-block"
+                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
                         data-bs-toggle="tooltip" data-bs-placement="top"
                         data-bs-title="Sophia Chen &lt;sophia.chen@example.com&gt;"
                         onclick="event.stopPropagation();openStudentDrawer('Sophia Chen',83,'09/02/26','09/02/26','10/16/26','10/11/26','Ahead','09/14/26 (today)','SC','bg-primary-subtle text-primary-emphasis border-primary-subtle')">
@@ -16477,6 +16514,56 @@
     }
 
     // Core Filter Logic for the Advance Search Panel
+    // Shared table sorting: never mutate the source learner list or lose its stable indices.
+    function compareTableSortValues(left, right, dir) {
+      const missing = val => val == null || val === '' || (typeof val === 'number' && !Number.isFinite(val));
+      const leftMissing = missing(left), rightMissing = missing(right);
+      if (leftMissing || rightMissing) return leftMissing === rightMissing ? 0 : leftMissing ? 1 : -1;
+      const comparison = typeof left === 'number' && typeof right === 'number'
+        ? left - right : String(left).localeCompare(String(right), undefined, { numeric: true, sensitivity: 'base' });
+      return dir === 'asc' ? comparison : -comparison;
+    }
+
+    function getSortedLearnerRows(key, dir, valueFor) {
+      const rows = courseStudents.map((stu, si) => ({stu, si}));
+      if (!key) return rows;
+      return rows.map(row => ({...row, sortValue: valueFor(row.stu, key)}))
+        .sort((a, b) => compareTableSortValues(a.sortValue, b.sortValue, dir)
+          || compareTableSortValues(a.stu.name, b.stu.name, 'asc') || a.si - b.si);
+    }
+
+    function displaySortScore(score) {
+      return score == null || !Number.isFinite(Number(score)) ? null : Math.max(0, Math.min(100, Math.round(Number(score))));
+    }
+
+    function nextTableSort(state, key, firstDirection = 'desc') {
+      return {key, dir: state?.key === key ? (state.dir === 'asc' ? 'desc' : 'asc') : firstDirection};
+    }
+
+    function tableSortAria(state, key) {
+      return state?.key === key ? (state.dir === 'asc' ? 'ascending' : 'descending') : 'none';
+    }
+
+    function tableSortIcon(state, key) {
+      return `<i class="bi bi-caret-${state?.key === key && state.dir === 'asc' ? 'up' : 'down'}-fill table-sort-icon${state?.key === key ? ' is-active-sort' : ''}" aria-hidden="true"></i>`;
+    }
+
+    function getRosterSortValue(row, key) {
+      if (key === 'name') return row.dataset.student;
+      if (key === 'readiness') {
+        const text = row.cells[1]?.querySelector('svg text')?.textContent?.trim();
+        return text && Number.isFinite(Number(text)) ? Number(text) : null;
+      }
+      const col = {enrolled:2, start:3, target:4, estimated:5, lastLogin:6}[key];
+      // Read the date displayed to the educator, not stale demo metadata.
+      const text = row.cells[col]?.querySelector('div')?.textContent?.trim() || row.cells[col]?.textContent?.trim() || '';
+      const match = text.match(/\b(\d{1,2})-([A-Z]{3})-(\d{2}|\d{4})\b/i);
+      if (!match) return null;
+      const month = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'].indexOf(match[2].toUpperCase());
+      if (month < 0) return null;
+      return Date.UTC(Number(match[3]) + (match[3].length === 2 ? 2000 : 0), month, Number(match[1]));
+    }
+
     function applyAdvanceFilters() {
       if (advancedSearchDraft && !advancedSearchApplying) return;
       if (window._emptyStatePreviewEnabled) return;
@@ -16547,35 +16634,8 @@
 
       // If Sort By is chosen, sort rows before filtering
       if (sortBy) {
-        rows.sort((a, b) => {
-          let valA, valB;
-          if (sortBy === 'name') {
-            valA = (a.dataset.student || '').toLowerCase();
-            valB = (b.dataset.student || '').toLowerCase();
-          } else if (sortBy === 'readiness') {
-            valA = parseInt(a.dataset.readiness || '0', 10);
-            valB = parseInt(b.dataset.readiness || '0', 10);
-          } else if (sortBy === 'enrolled') {
-            valA = a.dataset.enrolledDate || '';
-            valB = b.dataset.enrolledDate || '';
-          } else if (sortBy === 'start') {
-            valA = a.dataset.startDate || '';
-            valB = b.dataset.startDate || '';
-          } else if (sortBy === 'target') {
-            valA = a.dataset.targetDate || '';
-            valB = b.dataset.targetDate || '';
-          } else if (sortBy === 'estimated') {
-            valA = a.dataset.estimatedDate || '';
-            valB = b.dataset.estimatedDate || '';
-          } else if (sortBy === 'lastLogin') {
-            valA = a.dataset.loginDate || '';
-            valB = b.dataset.loginDate || '';
-          }
-
-          if (valA < valB) return advanceSortDirection === 'asc' ? -1 : 1;
-          if (valA > valB) return advanceSortDirection === 'asc' ? 1 : -1;
-          return 0;
-        });
+        rows.sort((a, b) => compareTableSortValues(getRosterSortValue(a, sortBy), getRosterSortValue(b, sortBy), advanceSortDirection)
+          || compareTableSortValues(a.dataset.student, b.dataset.student, 'asc'));
 
         // Re-append sorted rows to table body
         const emptyRow = document.getElementById('noResultsRow');
@@ -16837,14 +16897,15 @@
       cols.forEach(col => {
         const iconEl = document.getElementById(`sort-icon-${col}`);
         if (!iconEl) return;
+        iconEl.closest('th')?.setAttribute('aria-sort', tableSortAria({key: currentSort, dir: advanceSortDirection}, col));
         if (col === currentSort) {
           iconEl.className = 'ms-1';
           iconEl.innerHTML = advanceSortDirection === 'asc'
-            ? '<i class="bi bi-caret-up-fill text-primary"></i>'
-            : '<i class="bi bi-caret-down-fill text-primary"></i>';
+            ? '<i class="bi bi-caret-up-fill table-sort-icon header-sort-indicator is-active-sort" aria-hidden="true"></i>'
+            : '<i class="bi bi-caret-down-fill table-sort-icon header-sort-indicator is-active-sort" aria-hidden="true"></i>';
         } else {
           iconEl.className = 'ms-1';
-          iconEl.innerHTML = '<i class="bi bi-caret-down-fill text-secondary opacity-50 small"></i>';
+          iconEl.innerHTML = '<i class="bi bi-caret-down-fill table-sort-icon header-sort-indicator" aria-hidden="true"></i>';
         }
       });
     }
@@ -17002,6 +17063,7 @@
     }
 
     let accountActiveTab = 'password';
+    let accountResetRecipientEmail = '';
     const learnerAccountDrafts = new Map();
 
     function setAccountAction(tab) {
@@ -17013,9 +17075,12 @@
         button.classList.toggle('text-secondary', key !== tab);
       });
       const primaryAction = document.getElementById('accountPrimaryAction');
-      primaryAction.hidden = tab === 'reset';
-      primaryAction.classList.toggle('d-none', tab === 'reset');
-      primaryAction.textContent = {info: 'Save Changes', password: 'Update Password'}[tab] || '';
+      primaryAction.hidden = false;
+      primaryAction.classList.remove('d-none');
+      primaryAction.textContent = {info: 'Save Changes', password: 'Update Password', reset: 'Send Reset Link'}[tab] || '';
+      primaryAction.disabled = tab === 'reset' && !accountResetRecipientEmail;
+      if (tab === 'reset') primaryAction.setAttribute('aria-describedby', 'accountResetRecipient');
+      else primaryAction.removeAttribute('aria-describedby');
       document.getElementById('accountFeedback').hidden = true;
     }
 
@@ -17039,7 +17104,9 @@
         button.innerHTML = '<i class="bi bi-eye-slash" aria-hidden="true"></i>';
       });
       const row = Array.from(document.querySelectorAll('tr.student-row')).find(row => row.dataset.student === studentName);
-      const email = row?.dataset.email || row?.querySelector('[data-bs-title*="@"]')?.getAttribute('data-bs-title') || '';
+      const email = (row?.dataset.email || row?.querySelector('[data-bs-title*="@"]')?.getAttribute('data-bs-title') || '').trim();
+      // Send only to the registered learner address, never an unsaved profile draft.
+      accountResetRecipientEmail = email;
       const parts = studentName.trim().split(/\s+/);
       document.getElementById('accountFirstName').value = parts.shift() || '';
       document.getElementById('accountLastName').value = parts.join(' ');
@@ -17065,7 +17132,7 @@
       document.getElementById('accountResetLink').value = row?.dataset.resetLink || window.passwordResetUrl || 'https://demo-c.ucertify.com:8055/login.php?func=lostpassword';
       document.getElementById('accountResetLink').removeAttribute('placeholder');
       document.getElementById('accountCopyLink').disabled = false;
-      document.getElementById('accountResetRecipient').textContent = email ? 'Send password reset instructions to ' + email : 'No learner email is available.';
+      document.getElementById('accountResetRecipient').textContent = email ? 'Send password reset instructions to ' + email : 'No learner email is available. A registered email address is required to send reset instructions.';
       bootstrap.Tab.getOrCreateInstance(document.getElementById('account-password-tab')).show();
       setAccountAction('password');
       bootstrap.Modal.getOrCreateInstance(document.getElementById('changePasswordModal')).show();
@@ -17110,7 +17177,9 @@
 
     function sendAccountResetLink() {
       const feedback = document.getElementById('accountFeedback');
-      feedback.textContent = 'Preview only: sending reset emails requires a connected account service.';
+      feedback.textContent = accountResetRecipientEmail
+        ? 'Preview only: no email was sent. Sending reset instructions requires a connected account service.'
+        : 'No learner email is available. Reset instructions cannot be sent.';
       feedback.hidden = false;
     }
 
@@ -17127,8 +17196,9 @@
         if (!form.reportValidity()) return;
         learnerAccountDrafts.set(currentTargetLearner, Object.fromEntries(Array.from(form.elements).filter(el => el.id).map(el => [el.id, el.value])));
         feedback.textContent = 'Changes kept for this preview session. Saving to the learner account requires a connected service.';
-      } else {
-        feedback.textContent = 'Preview only: sending reset emails requires a connected account service.';
+      } else if (accountActiveTab === 'reset') {
+        sendAccountResetLink();
+        return;
       }
       feedback.hidden = false;
     }
@@ -18998,6 +19068,18 @@
     ];
 
     // Section-Wise Content Markup (Competency Matrix)
+    function getCompetencyLessonDisplay(rawScore, lessonId) {
+      const itemCounts = [5, 5, 6, 6, 4, 5, 6, 5, 4, 6, 5, 4];
+      const totalItems = itemCounts[(lessonId - 1) % itemCounts.length] || 5;
+      if (rawScore == null) return {displayPct: null, itemTip: `Not Attempted · 0 of ${totalItems} items mastered`};
+      let masteredItems = rawScore >= 95 ? totalItems : rawScore >= 80 ? Math.max(1, totalItems - 1)
+        : rawScore >= 65 ? Math.max(1, Math.round(totalItems * 0.67))
+        : rawScore >= 50 ? Math.max(1, Math.round(totalItems * 0.50)) : Math.max(0, Math.round(totalItems * 0.33));
+      masteredItems = Math.min(totalItems, Math.max(0, masteredItems));
+      const displayPct = Math.round(masteredItems / totalItems * 100);
+      return {displayPct, itemTip: `${displayPct}% Competency · ${masteredItems} of ${totalItems} items mastered`};
+    }
+
     function renderSectionWiseContentMarkup() {
       const isQuiz = compFilterTestType === 'quiz';
 
@@ -19050,24 +19132,16 @@
         };
       });
 
-      // Sorting
-      preparedRows.sort((a, b) => {
-        let valA = a[compSortCol];
-        let valB = b[compSortCol];
-        if (compSortCol === 'attAvg') {
-          if (valA !== valB) {
-            return compSortAsc ? valA - valB : valB - valA;
-          }
-          return compSortAsc ? a.attempted - b.attempted : b.attempted - a.attempted;
-        }
-        if (compSortCol === 'lessonScore') {
-          valA = a.lessonScores[activeLessonObj.id] || 0;
-          valB = b.lessonScores[activeLessonObj.id] || 0;
-        }
-        if (valA < valB) return compSortAsc ? -1 : 1;
-        if (valA > valB) return compSortAsc ? 1 : -1;
-        return 0;
-      });
+      const availableLessonIds = isQuiz ? [activeLessonObj.id] : [1, 2, 3, 4];
+      if (compSortCol.startsWith('lessonScore:') && !availableLessonIds.includes(Number(compSortCol.split(':')[1]))) {
+        compSortCol = 'id'; compSortAsc = true;
+      }
+      // Every lesson column sorts on its own displayed competency percentage.
+      const valueFor = row => compSortCol.startsWith('lessonScore:')
+        ? getCompetencyLessonDisplay(row.lessonScores[Number(compSortCol.split(':')[1])], Number(compSortCol.split(':')[1])).displayPct
+        : row[compSortCol];
+      preparedRows.sort((a, b) => compareTableSortValues(valueFor(a), valueFor(b), compSortAsc ? 'asc' : 'desc')
+        || compareTableSortValues(a.sectionName, b.sectionName, 'asc'));
 
       // Lesson columns determination
       let lessonColumns = [];
@@ -19090,24 +19164,24 @@
               <thead class="table-light border-bottom text-secondary small">
                 <tr>
                   <th class="py-2 px-2 text-center align-middle fw-semibold text-dark text-nowrap user-select-none bg-body-secondary" role="button" onclick="sortCompTable('id')">
-                    # <i class="bi bi-caret-down-fill text-secondary opacity-50 small"></i>
+                    # <i class="bi bi-caret-down-fill table-sort-icon header-sort-indicator" aria-hidden="true"></i>
                   </th>
-                  <th class="py-2 text-start ps-3 align-middle fw-semibold text-dark text-nowrap user-select-none bg-body-secondary" role="button" onclick="sortCompTable('section')">
-                    Section <i class="bi bi-caret-down-fill text-secondary opacity-50 small"></i>
+                  <th class="py-2 text-start ps-3 align-middle fw-semibold text-dark text-nowrap user-select-none bg-body-secondary" role="button" onclick="sortCompTable('sectionName')">
+                    Section <i class="bi bi-caret-down-fill table-sort-icon header-sort-indicator" aria-hidden="true"></i>
                   </th>
                   <th class="py-2 text-start ps-3 align-middle fw-semibold text-dark text-nowrap user-select-none bg-body-secondary" role="button" onclick="sortCompTable('testName')">
-                    Test Name <i class="bi bi-caret-down-fill text-secondary opacity-50 small"></i>
+                    Test Name <i class="bi bi-caret-down-fill table-sort-icon header-sort-indicator" aria-hidden="true"></i>
                   </th>
                   <th class="py-2 text-center align-middle fw-semibold text-dark text-nowrap border-start user-select-none bg-body-secondary" role="button" onclick="sortCompTable('students')">
-                    Learners <i class="bi bi-caret-down-fill text-secondary opacity-50 small"></i>
+                    Learners <i class="bi bi-caret-down-fill table-sort-icon header-sort-indicator" aria-hidden="true"></i>
                   </th>
                   <th class="py-2 text-center align-middle fw-semibold text-dark text-nowrap user-select-none bg-body-secondary" role="button" onclick="sortCompTable('attAvg')"
                       data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Attempted: Percentage of enrolled learners who attempted this test (hover for learner count)">
-                    Attempted <i class="bi bi-caret-down-fill text-secondary opacity-50 small"></i>
+                    Attempted <i class="bi bi-caret-down-fill table-sort-icon header-sort-indicator" aria-hidden="true"></i>
                   </th>
                   <th class="py-2 text-center align-middle fw-semibold text-dark text-nowrap border-start user-select-none bg-body-secondary" role="button" onclick="sortCompTable('scoreAvg')"
                       data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Score average: Average score achieved across all attempted learners">
-                    Score (Avg) <i class="bi bi-caret-down-fill text-secondary opacity-50 small"></i>
+                    Score (Avg) <i class="bi bi-caret-down-fill table-sort-icon header-sort-indicator" aria-hidden="true"></i>
                   </th>
                   <!-- Dynamic Lesson Columns -->
                   ${lessonColumns.map((col, cIdx) => {
@@ -19116,9 +19190,9 @@
         return `
                     <th class="py-2 text-center align-middle fw-semibold text-dark user-select-none ${cIdx === 0 ? 'border-start' : ''} bg-body-secondary"
                         data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="${escapeHtml(col.fullTitle)} · Includes ${totalItems} items"
-                        role="button" onclick="sortCompTable('lessonScore')">
+                        role="button" onclick="sortCompTable('lessonScore:${col.id}')">
                       <div class="text-truncate mx-auto" style="max-width: 160px;">
-                        ${escapeHtml(col.label)} <i class="bi bi-caret-down-fill text-secondary opacity-50 small"></i>
+                        ${escapeHtml(col.label)} <i class="bi bi-caret-down-fill table-sort-icon header-sort-indicator" aria-hidden="true"></i>
                       </div>
                     </th>
                   `;
@@ -19159,30 +19233,7 @@
                       </td>
                       <!-- Lesson Columns data -->
                       ${lessonColumns.map((col, cIdx) => {
-          const rawScore = row.lessonScores[col.id];
-          const itemCounts = [5, 5, 6, 6, 4, 5, 6, 5, 4, 6, 5, 4];
-          const totalItems = itemCounts[(col.id - 1) % itemCounts.length] || 5;
-
-          let masteredItems, displayPct, itemTip;
-          if (rawScore === null || rawScore === undefined) {
-            displayPct = null;
-            itemTip = `Not Attempted · 0 of ${totalItems} items mastered`;
-          } else {
-            if (rawScore >= 95) {
-              masteredItems = totalItems;
-            } else if (rawScore >= 80) {
-              masteredItems = Math.max(1, totalItems - 1);
-            } else if (rawScore >= 65) {
-              masteredItems = Math.max(1, Math.round(totalItems * 0.67));
-            } else if (rawScore >= 50) {
-              masteredItems = Math.max(1, Math.round(totalItems * 0.50));
-            } else {
-              masteredItems = Math.max(0, Math.round(totalItems * 0.33));
-            }
-            masteredItems = Math.min(totalItems, Math.max(0, masteredItems));
-            displayPct = Math.round((masteredItems / totalItems) * 100);
-            itemTip = `${displayPct}% Competency · ${masteredItems} of ${totalItems} items mastered`;
-          }
+          const {displayPct, itemTip} = getCompetencyLessonDisplay(row.lessonScores[col.id], col.id);
 
           return `
                           <td class="py-2 text-center align-middle ${cIdx === 0 ? 'border-start' : ''}"
@@ -19214,7 +19265,7 @@
         compSortAsc = !compSortAsc;
       } else {
         compSortCol = columnKey;
-        compSortAsc = true;
+        compSortAsc = ['sectionName', 'testName'].includes(columnKey);
       }
       renderMergedTestAnalysisReport();
     }
@@ -19430,7 +19481,7 @@
         classPerfSortAsc = !classPerfSortAsc;
       } else {
         classPerfSortCol = colKey;
-        classPerfSortAsc = true;
+        classPerfSortAsc = colKey === 'sectionName';
       }
       renderClassPerformanceReport();
     }
@@ -19470,9 +19521,8 @@
           valA = a[classPerfSortCol];
           valB = b[classPerfSortCol];
         }
-        if (valA < valB) return classPerfSortAsc ? -1 : 1;
-        if (valA > valB) return classPerfSortAsc ? 1 : -1;
-        return 0;
+        return compareTableSortValues(valA, valB, classPerfSortAsc ? 'asc' : 'desc')
+          || compareTableSortValues(a.sectionName, b.sectionName, 'asc');
       });
 
       const formatCount = (count, rangeKey, rangeLabel, total) => {
@@ -19573,44 +19623,44 @@
             <table class="table table-hover align-middle mb-0 text-center w-100" id="classPerfMasterTable">
               <thead class="table-light border-bottom text-secondary small">
                 <tr>
-                  <th class="py-2 px-2 text-center align-middle fw-semibold text-dark text-nowrap user-select-none bg-body-secondary" role="button" onclick="sortClassPerfTable('id')">
-                    # <i class="bi bi-caret-down-fill text-secondary opacity-50 small"></i>
+                  <th class="py-2 px-2 text-center align-middle fw-semibold text-dark text-nowrap user-select-none bg-body-secondary" role="button" onclick="sortClassPerfTable('id')" tabindex="0" aria-sort="${tableSortAria({key:classPerfSortCol,dir:classPerfSortAsc?'asc':'desc'},'id')}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
+                    #<i class="bi bi-caret-${classPerfSortCol === 'id' && classPerfSortAsc ? 'up' : 'down'}-fill table-sort-icon header-sort-indicator${classPerfSortCol === 'id' ? ' is-active-sort' : ''}" aria-hidden="true"></i>
                   </th>
-                  <th class="py-2 text-start ps-3 align-middle fw-semibold text-dark text-nowrap user-select-none bg-body-secondary" role="button" onclick="sortClassPerfTable('sectionName')">
-                    Section <i class="bi bi-caret-down-fill text-secondary opacity-50 small"></i>
+                  <th class="py-2 text-start ps-3 align-middle fw-semibold text-dark text-nowrap user-select-none bg-body-secondary" role="button" onclick="sortClassPerfTable('sectionName')" tabindex="0" aria-sort="${tableSortAria({key:classPerfSortCol,dir:classPerfSortAsc?'asc':'desc'},'sectionName')}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
+                    Section<i class="bi bi-caret-${classPerfSortCol === 'sectionName' && classPerfSortAsc ? 'up' : 'down'}-fill table-sort-icon header-sort-indicator${classPerfSortCol === 'sectionName' ? ' is-active-sort' : ''}" aria-hidden="true"></i>
                   </th>
-                  <th class="py-2 text-center align-middle fw-semibold text-dark text-nowrap user-select-none bg-body-secondary" role="button" onclick="sortClassPerfTable('students')">
-                    Learners <i class="bi bi-caret-down-fill text-secondary opacity-50 small"></i>
+                  <th class="py-2 text-center align-middle fw-semibold text-dark text-nowrap user-select-none bg-body-secondary" role="button" onclick="sortClassPerfTable('students')" tabindex="0" aria-sort="${tableSortAria({key:classPerfSortCol,dir:classPerfSortAsc?'asc':'desc'},'students')}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
+                    Learners<i class="bi bi-caret-${classPerfSortCol === 'students' && classPerfSortAsc ? 'up' : 'down'}-fill table-sort-icon header-sort-indicator${classPerfSortCol === 'students' ? ' is-active-sort' : ''}" aria-hidden="true"></i>
                   </th>
-                  <th class="py-2 text-center align-middle fw-semibold text-dark text-nowrap user-select-none bg-body-secondary" role="button" onclick="sortClassPerfTable('attempted')">
-                    Attempted by <i class="bi bi-caret-down-fill text-secondary opacity-50 small"></i>
+                  <th class="py-2 text-center align-middle fw-semibold text-dark text-nowrap user-select-none bg-body-secondary" role="button" onclick="sortClassPerfTable('attempted')" tabindex="0" aria-sort="${tableSortAria({key:classPerfSortCol,dir:classPerfSortAsc?'asc':'desc'},'attempted')}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
+                    Attempted by<i class="bi bi-caret-${classPerfSortCol === 'attempted' && classPerfSortAsc ? 'up' : 'down'}-fill table-sort-icon header-sort-indicator${classPerfSortCol === 'attempted' ? ' is-active-sort' : ''}" aria-hidden="true"></i>
                   </th>
-                  <th class="py-2 text-center align-middle fw-semibold text-dark text-nowrap border-start user-select-none bg-body-secondary" role="button" onclick="sortClassPerfTable('avg')" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Score average: Average score achieved across all attempted learners">
-                    Avg <i class="bi bi-caret-down-fill text-secondary opacity-50 small"></i>
+                  <th class="py-2 text-center align-middle fw-semibold text-dark text-nowrap border-start user-select-none bg-body-secondary" role="button" onclick="sortClassPerfTable('avg')" tabindex="0" aria-sort="${tableSortAria({key:classPerfSortCol,dir:classPerfSortAsc?'asc':'desc'},'avg')}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Score average: Average score achieved across all attempted learners">
+                    Avg<i class="bi bi-caret-${classPerfSortCol === 'avg' && classPerfSortAsc ? 'up' : 'down'}-fill table-sort-icon header-sort-indicator${classPerfSortCol === 'avg' ? ' is-active-sort' : ''}" aria-hidden="true"></i>
                   </th>
-                  <th class="py-2 text-center align-middle fw-semibold text-dark text-nowrap user-select-none bg-body-secondary" role="button" onclick="sortClassPerfTable('min')" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Lowest score in section">
-                    Min <i class="bi bi-caret-down-fill text-secondary opacity-50 small"></i>
+                  <th class="py-2 text-center align-middle fw-semibold text-dark text-nowrap user-select-none bg-body-secondary" role="button" onclick="sortClassPerfTable('min')" tabindex="0" aria-sort="${tableSortAria({key:classPerfSortCol,dir:classPerfSortAsc?'asc':'desc'},'min')}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Lowest score in section">
+                    Min<i class="bi bi-caret-${classPerfSortCol === 'min' && classPerfSortAsc ? 'up' : 'down'}-fill table-sort-icon header-sort-indicator${classPerfSortCol === 'min' ? ' is-active-sort' : ''}" aria-hidden="true"></i>
                   </th>
-                  <th class="py-2 text-center align-middle fw-semibold text-dark text-nowrap user-select-none bg-body-secondary" role="button" onclick="sortClassPerfTable('max')" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Highest score in section">
-                    Max <i class="bi bi-caret-down-fill text-secondary opacity-50 small"></i>
+                  <th class="py-2 text-center align-middle fw-semibold text-dark text-nowrap user-select-none bg-body-secondary" role="button" onclick="sortClassPerfTable('max')" tabindex="0" aria-sort="${tableSortAria({key:classPerfSortCol,dir:classPerfSortAsc?'asc':'desc'},'max')}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Highest score in section">
+                    Max<i class="bi bi-caret-${classPerfSortCol === 'max' && classPerfSortAsc ? 'up' : 'down'}-fill table-sort-icon header-sort-indicator${classPerfSortCol === 'max' ? ' is-active-sort' : ''}" aria-hidden="true"></i>
                   </th>
-                  <th class="py-2 text-center align-middle fw-semibold text-dark text-nowrap border-start user-select-none bg-body-secondary" role="button" onclick="sortClassPerfTable('range_0')">
-                    0% <i class="bi bi-caret-down-fill text-secondary opacity-50 small"></i>
+                  <th class="py-2 text-center align-middle fw-semibold text-dark text-nowrap border-start user-select-none bg-body-secondary" role="button" onclick="sortClassPerfTable('range_0')" tabindex="0" aria-sort="${tableSortAria({key:classPerfSortCol,dir:classPerfSortAsc?'asc':'desc'},'range_0')}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
+                    0%<i class="bi bi-caret-${classPerfSortCol === 'range_0' && classPerfSortAsc ? 'up' : 'down'}-fill table-sort-icon header-sort-indicator${classPerfSortCol === 'range_0' ? ' is-active-sort' : ''}" aria-hidden="true"></i>
                   </th>
-                  <th class="py-2 text-center align-middle fw-semibold text-dark text-nowrap user-select-none bg-body-secondary" role="button" onclick="sortClassPerfTable('range_1_20')">
-                    1–20% <i class="bi bi-caret-down-fill text-secondary opacity-50 small"></i>
+                  <th class="py-2 text-center align-middle fw-semibold text-dark text-nowrap user-select-none bg-body-secondary" role="button" onclick="sortClassPerfTable('range_1_20')" tabindex="0" aria-sort="${tableSortAria({key:classPerfSortCol,dir:classPerfSortAsc?'asc':'desc'},'range_1_20')}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
+                    1–20%<i class="bi bi-caret-${classPerfSortCol === 'range_1_20' && classPerfSortAsc ? 'up' : 'down'}-fill table-sort-icon header-sort-indicator${classPerfSortCol === 'range_1_20' ? ' is-active-sort' : ''}" aria-hidden="true"></i>
                   </th>
-                  <th class="py-2 text-center align-middle fw-semibold text-dark text-nowrap user-select-none bg-body-secondary" role="button" onclick="sortClassPerfTable('range_21_40')">
-                    21–40% <i class="bi bi-caret-down-fill text-secondary opacity-50 small"></i>
+                  <th class="py-2 text-center align-middle fw-semibold text-dark text-nowrap user-select-none bg-body-secondary" role="button" onclick="sortClassPerfTable('range_21_40')" tabindex="0" aria-sort="${tableSortAria({key:classPerfSortCol,dir:classPerfSortAsc?'asc':'desc'},'range_21_40')}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
+                    21–40%<i class="bi bi-caret-${classPerfSortCol === 'range_21_40' && classPerfSortAsc ? 'up' : 'down'}-fill table-sort-icon header-sort-indicator${classPerfSortCol === 'range_21_40' ? ' is-active-sort' : ''}" aria-hidden="true"></i>
                   </th>
-                  <th class="py-2 text-center align-middle fw-semibold text-dark text-nowrap user-select-none bg-body-secondary" role="button" onclick="sortClassPerfTable('range_41_60')">
-                    41–60% <i class="bi bi-caret-down-fill text-secondary opacity-50 small"></i>
+                  <th class="py-2 text-center align-middle fw-semibold text-dark text-nowrap user-select-none bg-body-secondary" role="button" onclick="sortClassPerfTable('range_41_60')" tabindex="0" aria-sort="${tableSortAria({key:classPerfSortCol,dir:classPerfSortAsc?'asc':'desc'},'range_41_60')}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
+                    41–60%<i class="bi bi-caret-${classPerfSortCol === 'range_41_60' && classPerfSortAsc ? 'up' : 'down'}-fill table-sort-icon header-sort-indicator${classPerfSortCol === 'range_41_60' ? ' is-active-sort' : ''}" aria-hidden="true"></i>
                   </th>
-                  <th class="py-2 text-center align-middle fw-semibold text-dark text-nowrap user-select-none bg-body-secondary" role="button" onclick="sortClassPerfTable('range_61_80')">
-                    61–80% <i class="bi bi-caret-down-fill text-secondary opacity-50 small"></i>
+                  <th class="py-2 text-center align-middle fw-semibold text-dark text-nowrap user-select-none bg-body-secondary" role="button" onclick="sortClassPerfTable('range_61_80')" tabindex="0" aria-sort="${tableSortAria({key:classPerfSortCol,dir:classPerfSortAsc?'asc':'desc'},'range_61_80')}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
+                    61–80%<i class="bi bi-caret-${classPerfSortCol === 'range_61_80' && classPerfSortAsc ? 'up' : 'down'}-fill table-sort-icon header-sort-indicator${classPerfSortCol === 'range_61_80' ? ' is-active-sort' : ''}" aria-hidden="true"></i>
                   </th>
-                  <th class="py-2 text-center align-middle fw-semibold text-dark text-nowrap user-select-none bg-body-secondary" role="button" onclick="sortClassPerfTable('range_gt_81')">
-                    &gt;81% <i class="bi bi-caret-down-fill text-secondary opacity-50 small"></i>
+                  <th class="py-2 text-center align-middle fw-semibold text-dark text-nowrap user-select-none bg-body-secondary" role="button" onclick="sortClassPerfTable('range_gt_81')" tabindex="0" aria-sort="${tableSortAria({key:classPerfSortCol,dir:classPerfSortAsc?'asc':'desc'},'range_gt_81')}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
+                    &gt;81%<i class="bi bi-caret-${classPerfSortCol === 'range_gt_81' && classPerfSortAsc ? 'up' : 'down'}-fill table-sort-icon header-sort-indicator${classPerfSortCol === 'range_gt_81' ? ' is-active-sort' : ''}" aria-hidden="true"></i>
                   </th>
                 </tr>
               </thead>
@@ -20659,9 +20709,9 @@
         header.onkeydown = event => {
           if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); header.click(); }
         };
-        const icon = header.querySelector('.bi-caret-down-fill, .bi-caret-up-fill, .header-sort-chevron');
+        const icon = header.querySelector('.bi-caret-down-fill, .bi-caret-up-fill, .header-sort-indicator');
         if (icon) {
-          icon.className = 'bi header-sort-chevron ' + (ascending ? 'bi-chevron-up' : 'bi-chevron-down') + (active ? ' is-active-sort text-primary' : ' text-secondary');
+          icon.className = 'bi table-sort-icon header-sort-indicator ' + (ascending ? 'bi-caret-up-fill' : 'bi-caret-down-fill') + (active ? ' is-active-sort' : '');
           icon.setAttribute('aria-hidden', 'true');
           const label = document.createElement('span');
           label.className = 'test-analysis-sort-label';
@@ -21936,7 +21986,7 @@
               ${st.initials || 'ST'}
             </span>
             <div class="text-truncate">
-              <span class="fw-semibold text-dark small" title="${escapeHtml(st.name)}">${escapeHtml(st.name)}</span>
+              <span class="fw-semibold text-dark small d-block" title="${escapeHtml(st.name)}">${escapeHtml(st.name)}</span>
             </div>
           </div>
           <div class="d-flex align-items-center gap-1 flex-shrink-0">
@@ -22806,7 +22856,7 @@
 
       // Reverse for remediation focus if selected
       if (classRankingState.sortOrder === 'asc') {
-        rankedItems.reverse();
+        rankedItems.sort((a, b) => a.score - b.score || compareTableSortValues(a.name, b.name, 'asc'));
       }
 
       // Filter by search query if any
@@ -22970,12 +23020,12 @@
                   </th>
                   <th class="py-2.5 ps-4 text-start align-middle border-start user-select-none bg-body-secondary" 
                       role="button" 
-                      onclick="toggleClassRankingSortOrder()" 
+                      onclick="toggleClassRankingSortOrder()" tabindex="0" aria-sort="${classRankingState.sortOrder==='asc'?'ascending':'descending'}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"
                       title="Click to toggle sort order (${classRankingState.sortOrder === 'desc' ? 'Currently Highest First' : 'Currently Lowest First'})"
                       style="width: 320px;">
                     <div class="d-inline-flex align-items-center gap-1 fw-semibold text-dark">
                       <span>Performance & Score</span>
-                      <i class="bi bi-caret-${classRankingState.sortOrder === 'desc' ? 'down' : 'up'}-fill text-secondary opacity-50 small ms-1"></i>
+                      <i class="bi bi-caret-${classRankingState.sortOrder === 'desc' ? 'down' : 'up'}-fill table-sort-icon header-sort-indicator is-active-sort ms-1" aria-hidden="true"></i>
                     </div>
                   </th>
                 </tr>
@@ -23509,10 +23559,8 @@
       }
 
       filtered.sort((a, b) => {
-        if (attendanceState.sortOrder === 'asc') {
-          return a.activeScore - b.activeScore;
-        }
-        return b.activeScore - a.activeScore;
+        return compareTableSortValues(a.activeScore, b.activeScore, attendanceState.sortOrder)
+          || compareTableSortValues(a.name, b.name, 'asc');
       });
 
       return filtered;
@@ -23691,11 +23739,11 @@
                       rowspan="2" 
                       
                       role="button" 
-                      onclick="toggleAttendanceSortOrder()" 
+                      onclick="toggleAttendanceSortOrder()" tabindex="0" aria-sort="${attendanceState.sortOrder==='asc'?'ascending':'descending'}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"
                       title="Sort by Attendance Rate (${attendanceState.sortOrder === 'desc' ? 'Highest First' : 'Lowest First'})">
                     <div class="d-inline-flex align-items-center justify-content-center gap-2 fw-semibold text-dark text-nowrap">
                       <span>Weekly Rate</span>
-                      <i class="bi bi-caret-down-fill text-secondary opacity-50 small"></i>
+                      <i class="bi bi-caret-${attendanceState.sortOrder === 'asc' ? 'up' : 'down'}-fill table-sort-icon header-sort-indicator is-active-sort" aria-hidden="true"></i>
                     </div>
                   </th>
                   <th class="py-2 text-center align-middle fw-semibold text-dark text-nowrap border-start pe-3 bg-body-secondary" rowspan="2">
@@ -24197,10 +24245,8 @@
           }
         }
 
-        if (videoState.sortOrder === 'asc') {
-          return valA - valB;
-        }
-        return valB - valA;
+        return compareTableSortValues(valA, valB, videoState.sortOrder)
+          || compareTableSortValues(a.name, b.name, 'asc');
       });
 
       return filtered;
@@ -24326,11 +24372,11 @@
                     </th>
                     <th class="py-2 px-3 text-center align-middle border-start user-select-none bg-body-secondary text-nowrap" 
                         role="button" 
-                        onclick="toggleVideoSort('watched')" 
+                        onclick="toggleVideoSort('watched')" tabindex="0" aria-sort="${tableSortAria({key:videoState.sortBy,dir:videoState.sortOrder},'watched')}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"
                         title="Sort by Videos Watched (${videoState.sortBy === 'watched' ? (videoState.sortOrder === 'desc' ? 'Highest First' : 'Lowest First') : 'Click to sort'})">
-                      <div class="d-inline-flex align-items-center justify-content-center gap-1.5 fw-semibold text-dark text-nowrap">
+                      <div class="d-inline-flex align-items-center justify-content-center gap-2 fw-semibold text-dark text-nowrap">
                         <span>Videos Watched</span>
-                        <i class="bi ${videoState.sortBy === 'watched' ? (videoState.sortOrder === 'desc' ? 'bi-caret-down-fill text-primary' : 'bi-caret-up-fill text-primary') : 'bi-caret-down-fill text-secondary opacity-50'} small"></i>
+                        <i class="bi bi-caret-${videoState.sortBy === 'watched' && videoState.sortOrder === 'asc' ? 'up' : 'down'}-fill table-sort-icon header-sort-indicator${videoState.sortBy === 'watched' ? ' is-active-sort' : ''}" aria-hidden="true"></i>
                       </div>
                     </th>
                     <th class="py-2 px-2 text-center align-middle border-start user-select-none text-nowrap bg-body-secondary">
@@ -24345,11 +24391,11 @@
                     </th>
                     <th class="py-2 text-center align-middle border-start user-select-none bg-body-secondary" 
                         role="button" 
-                        onclick="toggleVideoSort('overall')" 
+                        onclick="toggleVideoSort('overall')" tabindex="0" aria-sort="${tableSortAria({key:videoState.sortBy,dir:videoState.sortOrder},'overall')}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"
                         title="Sort by Item Completion (${videoState.sortBy === 'overall' ? (videoState.sortOrder === 'desc' ? 'Highest First' : 'Lowest First') : 'Click to sort'})">
                       <div class="d-inline-flex align-items-center justify-content-center gap-2 fw-semibold text-dark text-nowrap">
                         <span>Completion Rate</span>
-                        <i class="bi ${videoState.sortBy === 'overall' ? (videoState.sortOrder === 'desc' ? 'bi-caret-down-fill text-primary' : 'bi-caret-up-fill text-primary') : 'bi-caret-down-fill text-secondary opacity-50'} small"></i>
+                        <i class="bi bi-caret-${videoState.sortBy === 'overall' && videoState.sortOrder === 'asc' ? 'up' : 'down'}-fill table-sort-icon header-sort-indicator${videoState.sortBy === 'overall' ? ' is-active-sort' : ''}" aria-hidden="true"></i>
                       </div>
                     </th>
                     <th class="py-2 text-center align-middle fw-semibold text-dark text-nowrap border-start pe-3 bg-body-secondary">
@@ -24365,11 +24411,11 @@
                     </th>
                     <th class="py-2 px-3 text-center align-middle border-start user-select-none bg-body-secondary text-nowrap" 
                         role="button" 
-                        onclick="toggleVideoSort('watched')" 
+                        onclick="toggleVideoSort('watched')" tabindex="0" aria-sort="${tableSortAria({key:videoState.sortBy,dir:videoState.sortOrder},'watched')}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"
                         title="Sort by Videos Watched (${videoState.sortBy === 'watched' ? (videoState.sortOrder === 'desc' ? 'Highest First' : 'Lowest First') : 'Click to sort'})">
-                      <div class="d-inline-flex align-items-center justify-content-center gap-1.5 fw-semibold text-dark text-nowrap">
+                      <div class="d-inline-flex align-items-center justify-content-center gap-2 fw-semibold text-dark text-nowrap">
                         <span>Videos Watched</span>
-                        <i class="bi ${videoState.sortBy === 'watched' ? (videoState.sortOrder === 'desc' ? 'bi-caret-down-fill text-primary' : 'bi-caret-up-fill text-primary') : 'bi-caret-down-fill text-secondary opacity-50'} small"></i>
+                        <i class="bi bi-caret-${videoState.sortBy === 'watched' && videoState.sortOrder === 'asc' ? 'up' : 'down'}-fill table-sort-icon header-sort-indicator${videoState.sortBy === 'watched' ? ' is-active-sort' : ''}" aria-hidden="true"></i>
                       </div>
                     </th>
                     ${courseVideoChapters.map(c => {
@@ -24390,11 +24436,11 @@
       }).join('')}
                     <th class="py-2 text-center align-middle border-start user-select-none bg-body-secondary" 
                         role="button" 
-                        onclick="toggleVideoSort('overall')" 
+                        onclick="toggleVideoSort('overall')" tabindex="0" aria-sort="${tableSortAria({key:videoState.sortBy,dir:videoState.sortOrder},'overall')}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"
                         title="Sort by Overall Completion (${videoState.sortBy === 'overall' ? (videoState.sortOrder === 'desc' ? 'Highest First' : 'Lowest First') : 'Click to sort'})">
                       <div class="d-inline-flex align-items-center justify-content-center gap-2 fw-semibold text-dark text-nowrap">
                         <span>Overall Rate</span>
-                        <i class="bi ${videoState.sortBy === 'overall' ? (videoState.sortOrder === 'desc' ? 'bi-caret-down-fill text-primary' : 'bi-caret-up-fill text-primary') : 'bi-caret-down-fill text-secondary opacity-50'} small"></i>
+                        <i class="bi bi-caret-${videoState.sortBy === 'overall' && videoState.sortOrder === 'asc' ? 'up' : 'down'}-fill table-sort-icon header-sort-indicator${videoState.sortBy === 'overall' ? ' is-active-sort' : ''}" aria-hidden="true"></i>
                       </div>
                     </th>
                     <th class="py-2 text-center align-middle fw-semibold text-dark text-nowrap border-start pe-3 bg-body-secondary">
@@ -24425,7 +24471,7 @@
                           </span>
                           <div>
                             <a href="javascript:void(0)" 
-                               class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-inline-block" 
+                               class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
                                data-bs-toggle="tooltip" 
                                data-bs-placement="top" 
                                data-bs-title="${escapeHtml(st.email)}"
@@ -25933,7 +25979,7 @@
               <span class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">${stu.initials}</span>
               <div>
                 <a href="javascript:void(0)"
-                   class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-inline-block"
+                   class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
                    data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="${stu.name} &lt;${stu.email}&gt;"
                    onclick="event.stopPropagation();openStudentDrawer('${stu.name}',${stu.readiness},'${stu.enrolled}','${stu.start}','${stu.target}','${stu.projected}','${stu.pace}','${stu.lastLogin}','${stu.initials}','${stu.bg}')">
                   ${stu.name}
@@ -26040,7 +26086,7 @@
     // ACTIVITIES TAB — STATE VARIABLES
     // ============================================================
     let currentActivity = 'lesson';
-    let courseSortCol = 'name';
+    let courseSortCol = null;
     let courseSortDir = 'asc';
 
     // Lesson labels per activity type
@@ -28550,19 +28596,17 @@
     let currentLabSortCol = null;
     let currentLabSortDir = 'desc';
 
+    function renderSortedCourseRows(render) {
+      const selected = new Set(Array.from(document.querySelectorAll('.course-row-checkbox:checked')).map(cb => cb.value));
+      render();
+      document.querySelectorAll('.course-row-checkbox').forEach(cb => { cb.checked = selected.has(cb.value); });
+      updateCourseSelectionCount();
+    }
+
     function sortLabsByItem(labId) {
-      if (currentLabSortCol === labId) {
-        currentLabSortDir = currentLabSortDir === 'desc' ? 'asc' : 'desc';
-      } else {
-        currentLabSortCol = labId;
-        currentLabSortDir = 'desc';
-      }
-      courseStudents.sort((a, b) => {
-        const scA = getStudentLabItemScore(a, labId) ?? -1;
-        const scB = getStudentLabItemScore(b, labId) ?? -1;
-        return currentLabSortDir === 'asc' ? scA - scB : scB - scA;
-      });
-      renderLabsMatrixTable();
+      const next = nextTableSort({key:currentLabSortCol, dir:currentLabSortDir}, labId, labId === 'name' ? 'asc' : 'desc');
+      currentLabSortCol = next.key; currentLabSortDir = next.dir;
+      renderSortedCourseRows(renderLabsMatrixTable);
     }
 
     // ============================================================
@@ -28576,7 +28620,7 @@
       { id: 'custom_2', shortTitle: 'Ch 1-4 Drill', fullTitle: 'Educator Custom Test: Chapters 1-4 Review', type: 'custom', questions: 35, passingScore: 70, trackClassAvg: true }
     ];
 
-    let currentPracticeSortCol = 'overall';
+    let currentPracticeSortCol = null;
     let currentPracticeSortDir = 'desc';
 
     // Seeded learner practice test database with realistic attempts and timestamps
@@ -28656,27 +28700,9 @@
     }
 
     function sortPracticeStudents(colKey) {
-      if (currentPracticeSortCol === colKey) {
-        currentPracticeSortDir = currentPracticeSortDir === 'asc' ? 'desc' : 'asc';
-      } else {
-        currentPracticeSortCol = colKey;
-        currentPracticeSortDir = 'desc';
-      }
-      courseStudents.sort((a, b) => {
-        let valA, valB;
-        if (colKey === 'name') {
-          valA = a.name; valB = b.name;
-          return currentPracticeSortDir === 'asc' ? valA.localeCompare(valB) : valB.localeCompare(valA);
-        } else if (colKey === 'overall') {
-          valA = getStudentOverallPracticeScore(a);
-          valB = getStudentOverallPracticeScore(b);
-        } else {
-          valA = getStudentPracticeTestScore(a, colKey) || -1;
-          valB = getStudentPracticeTestScore(b, colKey) || -1;
-        }
-        return currentPracticeSortDir === 'asc' ? valA - valB : valB - valA;
-      });
-      renderPracticeMatrixTable();
+      const next = nextTableSort({key: currentPracticeSortCol, dir: currentPracticeSortDir}, colKey, colKey === 'name' ? 'asc' : 'desc');
+      currentPracticeSortCol = next.key; currentPracticeSortDir = next.dir;
+      renderSortedCourseRows(renderPracticeMatrixTable);
     }
 
     function buildRosterRowActionsMenu(stu) {
@@ -28711,30 +28737,29 @@
       const standardTests = dedicatedPracticeTestsList.filter(t => t.type === 'standard');
       const customTests = dedicatedPracticeTestsList.filter(t => t.type === 'custom');
 
-      // Sort indicator helper
-      const getSortIcon = (col) => {
-        return 'bi-caret-down-fill text-secondary opacity-50';
-      };
-
       // Clean Single Header Row: Name, Practice A, B, C, Midterm Prep, Ch 1-4 Drill, Action (No score% column, no multi-tier group headers, no sub-line truncation)
       let h1 = `<tr>
         <th class="py-2 text-start ps-3 align-middle user-select-none position-sticky start-0 bg-body-secondary border-end z-2 border-bottom text-nowrap shadow-sm">
           <div class="d-flex align-items-center gap-2">
-            <input type="checkbox" class="form-check-input m-0" id="courseCheckAll" onchange="toggleCourseCheckAll(this)" title="Select all learners">
-            <div class="dropdown d-inline-block">
-              <button type="button" class="btn btn-link p-0 border-0 text-secondary lh-1 shadow-none"
-                      data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" title="Bulk actions">
-                <i class="bi bi-caret-down-fill small"></i>
-              </button>
-              <ul class="dropdown-menu shadow border rounded-1 p-1">
-                <li><h6 class="dropdown-header small text-uppercase fw-bold text-secondary">Select</h6></li>
-                <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)" onclick="selectCourseRows(true)"><i class="bi bi-check2-all me-2 text-secondary"></i>Select All</a></li>
-                <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)" onclick="selectCourseRows(false)"><i class="bi bi-square me-2 text-secondary"></i>Select None</a></li>
-                <li><hr class="dropdown-divider my-1"></li>
-                <li><h6 class="dropdown-header small text-uppercase fw-bold text-secondary">Bulk Actions</h6></li>
-                <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)" onclick="bulkCourseMessage()"><i class="bi bi-envelope-fill me-2 text-secondary"></i>Message Learners</a></li>
-                <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)" onclick="openChangeSectionModal('Selected Learners')"><i class="bi bi-arrow-left-right me-2 text-secondary"></i>Change Section</a></li>
-              </ul>
+            <div class="learner-bulk-control d-inline-flex align-items-center flex-shrink-0 border border-secondary-subtle rounded-1 bg-white">
+              <label class="learner-bulk-select d-flex align-items-center justify-content-center m-0">
+                <input type="checkbox" class="form-check-input m-0" id="courseCheckAll" onchange="toggleCourseCheckAll(this)" title="Select all learners" aria-label="Select all learners">
+              </label>
+              <div class="dropdown d-inline-block border-start">
+                <button type="button" class="btn btn-link p-0 border-0 text-secondary lh-1 shadow-none learner-bulk-trigger"
+                        data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" title="Bulk actions">
+                  <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                </button>
+                <ul class="dropdown-menu shadow border rounded-1 p-1">
+                  <li><h6 class="dropdown-header small text-uppercase fw-bold text-secondary">Select</h6></li>
+                  <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)" onclick="selectCourseRows(true)"><i class="bi bi-check2-all me-2 text-secondary"></i>Select All</a></li>
+                  <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)" onclick="selectCourseRows(false)"><i class="bi bi-square me-2 text-secondary"></i>Select None</a></li>
+                  <li><hr class="dropdown-divider my-1"></li>
+                  <li><h6 class="dropdown-header small text-uppercase fw-bold text-secondary">Bulk Actions</h6></li>
+                  <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)" onclick="bulkCourseMessage()"><i class="bi bi-envelope-fill me-2 text-secondary"></i>Message Learners</a></li>
+                  <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)" onclick="openChangeSectionModal('Selected Learners')"><i class="bi bi-arrow-left-right me-2 text-secondary"></i>Change Section</a></li>
+                </ul>
+              </div>
             </div>
             <div class="fw-semibold text-dark text-nowrap" role="button" onclick="sortPracticeStudents('name')" title="Sort by Learner name">
               Learner name
@@ -28800,17 +28825,17 @@
       // Learner Rows (Synchronized with Roster table layout and style)
       let bodyHTML = avgRow;
 
-      courseStudents.forEach((stu, si) => {
+      getSortedLearnerRows(currentPracticeSortCol, currentPracticeSortDir, (stu,key) => key === 'name' ? stu.name : key === 'overall' ? getStudentOverallPracticeScore(stu) : displaySortScore(getStudentPracticeTestScore(stu,key))).forEach(({stu, si}, rowIndex) => {
         let row = `<tr class="student-row" data-student="${stu.name}" data-email="${stu.email}">
           <!-- Synchronized Sticky Name Column matching Roster table -->
           <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm" onclick="event.stopPropagation();">
             <div class="d-flex align-items-center gap-2 text-nowrap">
               <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="${stu.name}" onchange="updateCourseSelectionCount()">
-              <span class="text-secondary small row-number fw-normal">${si + 1}</span>
+              <span class="text-secondary small row-number fw-normal">${rowIndex + 1}</span>
               <span class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">${stu.initials}</span>
               <div>
                 <a href="javascript:void(0)"
-                   class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-inline-block"
+                   class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
                    data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="${stu.name} &lt;${stu.email}&gt;"
                    onclick="event.stopPropagation();openStudentDrawer('${stu.name}',${stu.readiness},'${stu.enrolled}','${stu.start}','${stu.target}','${stu.projected}','${stu.pace}','${stu.lastLogin}','${stu.initials}','${stu.bg}')">
                   ${stu.name}
@@ -28891,23 +28916,27 @@
       let h1 = `<tr>
         <th class="py-2 text-start ps-3 align-middle user-select-none position-sticky start-0 bg-body-secondary border-end z-2 text-nowrap shadow-sm" style="border-bottom: 0 !important;">
           <div class="d-flex align-items-center gap-2">
-            <input type="checkbox" class="form-check-input m-0" id="courseCheckAll" onchange="toggleCourseCheckAll(this)" title="Select all learners">
-            <div class="dropdown d-inline-block">
-              <button type="button" class="btn btn-link p-0 border-0 text-secondary lh-1 shadow-none"
-                      data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" title="Bulk actions">
-                <i class="bi bi-caret-down-fill small"></i>
-              </button>
-              <ul class="dropdown-menu shadow border rounded-1 p-1">
-                <li><h6 class="dropdown-header small text-uppercase fw-bold text-secondary">Select</h6></li>
-                <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)" onclick="selectCourseRows(true)"><i class="bi bi-check2-all me-2 text-secondary"></i>Select All</a></li>
-                <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)" onclick="selectCourseRows(false)"><i class="bi bi-square me-2 text-secondary"></i>Select None</a></li>
-                <li><hr class="dropdown-divider my-1"></li>
-                <li><h6 class="dropdown-header small text-uppercase fw-bold text-secondary">Bulk Actions</h6></li>
-                <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)" onclick="bulkCourseMessage()"><i class="bi bi-envelope-fill me-2 text-secondary"></i>Message Learners</a></li>
-                <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)" onclick="openChangeSectionModal('Selected Learners')"><i class="bi bi-arrow-left-right me-2 text-secondary"></i>Change Section</a></li>
-              </ul>
+            <div class="learner-bulk-control d-inline-flex align-items-center flex-shrink-0 border border-secondary-subtle rounded-1 bg-white">
+              <label class="learner-bulk-select d-flex align-items-center justify-content-center m-0">
+                <input type="checkbox" class="form-check-input m-0" id="courseCheckAll" onchange="toggleCourseCheckAll(this)" title="Select all learners" aria-label="Select all learners">
+              </label>
+              <div class="dropdown d-inline-block border-start">
+                <button type="button" class="btn btn-link p-0 border-0 text-secondary lh-1 shadow-none learner-bulk-trigger"
+                        data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" title="Bulk actions">
+                  <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                </button>
+                <ul class="dropdown-menu shadow border rounded-1 p-1">
+                  <li><h6 class="dropdown-header small text-uppercase fw-bold text-secondary">Select</h6></li>
+                  <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)" onclick="selectCourseRows(true)"><i class="bi bi-check2-all me-2 text-secondary"></i>Select All</a></li>
+                  <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)" onclick="selectCourseRows(false)"><i class="bi bi-square me-2 text-secondary"></i>Select None</a></li>
+                  <li><hr class="dropdown-divider my-1"></li>
+                  <li><h6 class="dropdown-header small text-uppercase fw-bold text-secondary">Bulk Actions</h6></li>
+                  <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)" onclick="bulkCourseMessage()"><i class="bi bi-envelope-fill me-2 text-secondary"></i>Message Learners</a></li>
+                  <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)" onclick="openChangeSectionModal('Selected Learners')"><i class="bi bi-arrow-left-right me-2 text-secondary"></i>Change Section</a></li>
+                </ul>
+              </div>
             </div>
-            <div class="fw-semibold text-dark text-nowrap" role="button" onclick="sortCourseStudents('name')" title="Sort by Learner name">
+            <div class="fw-semibold text-dark text-nowrap" role="button" onclick="sortLabsByItem('name')" title="Sort by Learner name">
               Learner name
             </div>
           </div>
@@ -28969,18 +28998,18 @@
       bodyHTML += `</tr>`;
 
       // Learner Rows
-      courseStudents.forEach((stu, si) => {
+      getSortedLearnerRows(currentLabSortCol, currentLabSortDir, (stu,key) => key === 'name' ? stu.name : displaySortScore(getStudentLabItemScore(stu,key))).forEach(({stu, si}, rowIndex) => {
         const stuOverall = getStudentLabMatrixOverall(stu);
 
         let row = `<tr class="student-row" data-student="${stu.name}" data-email="${stu.email}">
           <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm" onclick="event.stopPropagation();">
             <div class="d-flex align-items-center gap-2 text-nowrap">
               <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="${stu.name}" onchange="updateCourseSelectionCount()">
-              <span class="text-secondary small row-number fw-normal">${si + 1}</span>
+              <span class="text-secondary small row-number fw-normal">${rowIndex + 1}</span>
               <span class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">${stu.initials}</span>
               <div>
                 <a href="javascript:void(0)"
-                   class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-inline-block"
+                   class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
                    data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="${stu.name} &lt;${stu.email}&gt;"
                    onclick="event.stopPropagation();openStudentDrawer('${stu.name}',${stu.readiness},'${stu.enrolled}','${stu.start}','${stu.target}','${stu.projected}','${stu.pace}','${stu.lastLogin}','${stu.initials}','${stu.bg}')">
                   ${stu.name}
@@ -29138,13 +29167,9 @@
         currentPlaySortDir = currentPlaySortDir === 'asc' ? 'desc' : 'asc';
       } else {
         currentPlaySortCol = col;
-        currentPlaySortDir = 'desc';
+        currentPlaySortDir = col === 'name' ? 'asc' : 'desc';
       }
-      renderPlayMatrixTable();
-    }
-
-    function getPlaySortIcon(col) {
-      return 'bi-caret-down-fill text-secondary opacity-50';
+      renderSortedCourseRows(renderPlayMatrixTable);
     }
 
     function openPlayDrilldown(studentIdx, selectedLessonIdx) {
@@ -29265,56 +29290,39 @@
       bootstrap.Modal.getOrCreateInstance(modalEl).show();
     }
 
+    function getPlaySortValue(stu, key) {
+      if (key === 'name') return stu.name;
+      const play = getStudentPlayData(stu);
+      if (key === 'time') return play.timeInvested == null ? null : play.totalMins;
+      if (key.startsWith('lesson_')) return play.lessons[Number(key.split('_')[1])];
+      return play[key];
+    }
+
     function renderPlayMatrixTable() {
       document.getElementById('courseTable')?.setAttribute('data-activity', 'play');
       const thead = document.getElementById('courseTableHead');
       const tbody = document.getElementById('courseTableBody');
       if (!thead || !tbody) return;
 
-      // Sort learners based on currentPlaySortCol
-      courseStudents.sort((a, b) => {
-        const pA = getStudentPlayData(a);
-        const pB = getStudentPlayData(b);
-        let valA, valB;
-
-        if (currentPlaySortCol === 'name') {
-          return currentPlaySortDir === 'asc'
-            ? a.name.localeCompare(b.name)
-            : b.name.localeCompare(a.name);
-        } else if (currentPlaySortCol === 'mastered') {
-          valA = pA.mastered || -1; valB = pB.mastered || -1;
-        } else if (currentPlaySortCol === 'inPlay') {
-          valA = pA.inPlay || -1; valB = pB.inPlay || -1;
-        } else if (currentPlaySortCol === 'pending') {
-          valA = pA.pending || 0; valB = pB.pending || 0;
-        } else if (currentPlaySortCol === 'time') {
-          valA = pA.totalMins || 0; valB = pB.totalMins || 0;
-        } else if (currentPlaySortCol.startsWith('lesson_')) {
-          const lIdx = parseInt(currentPlaySortCol.split('_')[1], 10);
-          valA = pA.lessons[lIdx] || 0;
-          valB = pB.lessons[lIdx] || 0;
-        } else {
-          valA = pA.mastered || -1; valB = pB.mastered || -1;
-        }
-
-        return currentPlaySortDir === 'asc' ? valA - valB : valB - valA;
-      });
-
       // Keep summary metrics and lesson breakdown in one continuous table.
       let h1 = `<tr>
         <th class="py-2 text-start ps-3 align-middle user-select-none position-sticky start-0 bg-body-secondary border-end z-2 border-bottom text-nowrap shadow-sm">
           <div class="d-flex align-items-center gap-2">
-            <input type="checkbox" class="form-check-input m-0" id="courseCheckAll" onchange="toggleCourseCheckAll(this)" title="Select all learners">
-            <div class="dropdown d-inline-block">
-              <button type="button" class="btn btn-link p-0 border-0 text-secondary lh-1 shadow-none"
-                      data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" title="Bulk actions">
-                <i class="bi bi-caret-down-fill small"></i>
-              </button>
-              <ul class="dropdown-menu shadow border rounded-1 p-1">
-                <li><h6 class="dropdown-header small text-uppercase fw-bold text-secondary">Select</h6></li>
-                <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)" onclick="selectCourseRows(true)"><i class="bi bi-check2-all me-2 text-secondary"></i>Select All</a></li>
-                <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)" onclick="selectCourseRows(false)"><i class="bi bi-square me-2 text-secondary"></i>Select None</a></li>
-              </ul>
+            <div class="learner-bulk-control d-inline-flex align-items-center flex-shrink-0 border border-secondary-subtle rounded-1 bg-white">
+              <label class="learner-bulk-select d-flex align-items-center justify-content-center m-0">
+                <input type="checkbox" class="form-check-input m-0" id="courseCheckAll" onchange="toggleCourseCheckAll(this)" title="Select all learners" aria-label="Select all learners">
+              </label>
+              <div class="dropdown d-inline-block border-start">
+                <button type="button" class="btn btn-link p-0 border-0 text-secondary lh-1 shadow-none learner-bulk-trigger"
+                        data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" title="Bulk actions">
+                  <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                </button>
+                <ul class="dropdown-menu shadow border rounded-1 p-1">
+                  <li><h6 class="dropdown-header small text-uppercase fw-bold text-secondary">Select</h6></li>
+                  <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)" onclick="selectCourseRows(true)"><i class="bi bi-check2-all me-2 text-secondary"></i>Select All</a></li>
+                  <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)" onclick="selectCourseRows(false)"><i class="bi bi-square me-2 text-secondary"></i>Select None</a></li>
+                </ul>
+              </div>
             </div>
             <div class="fw-semibold text-dark text-nowrap" role="button" onclick="sortPlayStudents('name')" title="Sort by Learner name">
               Learner name
@@ -29389,18 +29397,18 @@
       }
       bodyHTML += `</tr>`;
 
-      courseStudents.forEach((stu, si) => {
+      getSortedLearnerRows(currentPlaySortCol, currentPlaySortDir, getPlaySortValue).forEach(({stu, si}, rowIndex) => {
         const play = getStudentPlayData(stu);
 
         let row = `<tr class="student-row" data-student="${stu.name}" data-email="${stu.email}">
           <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle" onclick="event.stopPropagation();">
             <div class="d-flex align-items-center gap-2 text-nowrap">
               <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="${stu.name}" onchange="updateCourseSelectionCount()">
-              <span class="text-secondary small row-number fw-normal">${si + 1}</span>
+              <span class="text-secondary small row-number fw-normal">${rowIndex + 1}</span>
               <span class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">${stu.initials}</span>
               <div>
                 <a href="javascript:void(0)"
-                   class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-inline-block"
+                   class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
                    data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="${stu.name} &lt;${stu.email}&gt;"
                    onclick="event.stopPropagation();openStudentDrawer('${stu.name}',${stu.readiness},'${stu.enrolled}','${stu.start}','${stu.target}','${stu.projected}','${stu.pace}','${stu.lastLogin}','${stu.initials}','${stu.bg}')">
                   ${stu.name}
@@ -29482,10 +29490,10 @@
         const label = target.tagName === 'TH' ? target.querySelector('div') : target;
         if (!label) return;
         label.classList.add('course-sort-label');
-        label.querySelectorAll('.bi-caret-down-fill, .bi-caret-up-fill').forEach(icon => icon.remove());
-        if (!label.querySelector('.course-sort-chevron')) {
+        label.querySelectorAll(':is(.bi-caret-down-fill, .bi-caret-up-fill):not(.course-sort-indicator)').forEach(icon => icon.remove());
+        if (!label.querySelector('.course-sort-indicator')) {
           const icon = document.createElement('i');
-          icon.className = 'bi bi-chevron-down course-sort-chevron';
+          icon.className = 'bi bi-caret-down-fill table-sort-icon course-sort-indicator';
           icon.setAttribute('aria-hidden', 'true');
           label.appendChild(icon);
         }
@@ -29496,14 +29504,16 @@
           active = currentPracticeSortCol === args[0]; direction = currentPracticeSortDir;
         } else if (handler.includes('sortPlayStudents(')) {
           active = currentPlaySortCol === args[0]; direction = currentPlaySortDir;
+        } else if (handler.includes('sortLabsByItem(')) {
+          active = currentLabSortCol === args[0]; direction = currentLabSortDir;
         } else if (handler.includes('sortCourseActivity(')) {
           active = courseSortCol === 'activity:' + args[1] + ':' + args[0]; direction = courseSortDir;
         } else if (handler.includes('sortCourseStudents(')) {
           active = courseSortCol === args[0]; direction = courseSortDir;
         }
-        const indicator = label.querySelector('.course-sort-chevron');
-        indicator.classList.toggle('bi-chevron-up', active && direction === 'asc');
-        indicator.classList.toggle('bi-chevron-down', !active || direction !== 'asc');
+        const indicator = label.querySelector('.course-sort-indicator');
+        indicator.classList.toggle('bi-caret-up-fill', active && direction === 'asc');
+        indicator.classList.toggle('bi-caret-down-fill', !active || direction !== 'asc');
         indicator.classList.toggle('is-active-sort', active);
         (target.closest('th') || target).setAttribute('aria-sort', active ? (direction === 'asc' ? 'ascending' : 'descending') : 'none');
       });
@@ -29537,6 +29547,7 @@
     }
 
     function renderCourseTable(type) {
+      type = type || currentActivity;
       const courseTable = document.getElementById('courseTable');
       courseTable?.classList.toggle('interactive-lesson-table', !type || type === 'lesson');
       courseTable?.setAttribute('data-activity', type || 'lesson');
@@ -29572,24 +29583,28 @@
       let h1 = `<tr>
         <th class="py-2 text-start ps-3 align-middle user-select-none position-sticky start-0 bg-body-secondary border-end z-2 text-nowrap shadow-sm" style="border-bottom: 0 !important;">
           <div class="d-flex align-items-center gap-2">
-            <input type="checkbox" class="form-check-input m-0" id="courseCheckAll" onchange="toggleCourseCheckAll(this)" title="Select all learners">
-            <div class="dropdown d-inline-block">
-              <button type="button" class="btn btn-link p-0 border-0 text-secondary lh-1 shadow-none"
-                      data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" title="Bulk actions">
-                <i class="bi bi-caret-down-fill small"></i>
-              </button>
-              <ul class="dropdown-menu shadow border rounded-1 p-1">
-                <li><h6 class="dropdown-header small text-uppercase fw-bold text-secondary">Select</h6></li>
-                <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)" onclick="selectCourseRows(true)"><i class="bi bi-check2-all me-2 text-secondary"></i>Select All</a></li>
-                <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)" onclick="selectCourseRows(false)"><i class="bi bi-square me-2 text-secondary"></i>Select None</a></li>
-                <li><hr class="dropdown-divider my-1"></li>
-                <li><h6 class="dropdown-header small text-uppercase fw-bold text-secondary">Bulk Actions</h6></li>
-                <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)" onclick="bulkCourseMessage()"><i class="bi bi-envelope-fill me-2 text-secondary"></i>Message Learners</a></li>
-                <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)" onclick="openChangeSectionModal('Selected Learners')"><i class="bi bi-arrow-left-right me-2 text-secondary"></i>Change Section</a></li>
-              </ul>
+            <div class="learner-bulk-control d-inline-flex align-items-center flex-shrink-0 border border-secondary-subtle rounded-1 bg-white">
+              <label class="learner-bulk-select d-flex align-items-center justify-content-center m-0">
+                <input type="checkbox" class="form-check-input m-0" id="courseCheckAll" onchange="toggleCourseCheckAll(this)" title="Select all learners" aria-label="Select all learners">
+              </label>
+              <div class="dropdown d-inline-block border-start">
+                <button type="button" class="btn btn-link p-0 border-0 text-secondary lh-1 shadow-none learner-bulk-trigger"
+                        data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" title="Bulk actions">
+                  <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                </button>
+                <ul class="dropdown-menu shadow border rounded-1 p-1">
+                  <li><h6 class="dropdown-header small text-uppercase fw-bold text-secondary">Select</h6></li>
+                  <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)" onclick="selectCourseRows(true)"><i class="bi bi-check2-all me-2 text-secondary"></i>Select All</a></li>
+                  <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)" onclick="selectCourseRows(false)"><i class="bi bi-square me-2 text-secondary"></i>Select None</a></li>
+                  <li><hr class="dropdown-divider my-1"></li>
+                  <li><h6 class="dropdown-header small text-uppercase fw-bold text-secondary">Bulk Actions</h6></li>
+                  <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)" onclick="bulkCourseMessage()"><i class="bi bi-envelope-fill me-2 text-secondary"></i>Message Learners</a></li>
+                  <li><a class="dropdown-item rounded-1 small py-2" href="javascript:void(0)" onclick="openChangeSectionModal('Selected Learners')"><i class="bi bi-arrow-left-right me-2 text-secondary"></i>Change Section</a></li>
+                </ul>
+              </div>
             </div>
             <div class="fw-semibold text-dark text-nowrap" role="button" onclick="sortCourseStudents('name')" title="Sort by Learner name">
-              Learner name <i class="bi bi-caret-down-fill text-secondary opacity-50 small"></i>
+              Learner name <i class="bi bi-caret-down-fill table-sort-icon header-sort-indicator" aria-hidden="true"></i>
             </div>
           </div>
         </th>`;
@@ -29602,7 +29617,7 @@
 
       h1 += `<th colspan="${subCols.length}" class="py-2 text-center border-start border-bottom bg-body-secondary">
         <div class="fw-semibold text-dark text-nowrap" role="button" onclick="sortCourseStudents('overall')" title="Sort by overall">
-          Overall <i class="bi bi-caret-down-fill text-secondary opacity-50 small"></i>
+          Overall <i class="bi bi-caret-down-fill table-sort-icon header-sort-indicator" aria-hidden="true"></i>
         </div>
       </th>`;
 
@@ -29694,18 +29709,18 @@
       bodyHTML += avgRow;
 
       // 2. LEARNER ROWS (Streamlined tooltips without redundant 'Lesson X ·' prefix)
-      courseStudents.forEach((stu, si) => {
+      getSortedLearnerRows(courseSortCol, courseSortDir, getCourseSortValue).forEach(({stu, si}, rowIndex) => {
         const stuLessons = stu.scores?.[type] || [];
 
         let row = `<tr class="student-row" data-student="${stu.name}" data-email="${stu.email}">
           <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm" onclick="event.stopPropagation();">
             <div class="d-flex align-items-center gap-2 text-nowrap">
               <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="${stu.name}" onchange="updateCourseSelectionCount()">
-              <span class="text-secondary small row-number fw-normal">${si + 1}</span>
+              <span class="text-secondary small row-number fw-normal">${rowIndex + 1}</span>
               <span class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">${stu.initials}</span>
               <div>
                 <a href="javascript:void(0)"
-                   class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-inline-block"
+                   class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
                    data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="${stu.name} &lt;${stu.email}&gt;"
                    onclick="event.stopPropagation();openStudentDrawer('${stu.name}',${stu.readiness},'${stu.enrolled}','${stu.start}','${stu.target}','${stu.projected}','${stu.pace}','${stu.lastLogin}','${stu.initials}','${stu.bg}')">
                   ${stu.name}
@@ -29717,8 +29732,8 @@
         // Per-lesson sub-columns: clean concise tooltips
         labels.forEach((lbl, li) => {
           const lesson = stuLessons[li] || null;
-          subCols.forEach((s, si) => {
-            const sepCls = si === 0 ? 'border-start' : '';
+          subCols.forEach((s, subIndex) => {
+            const sepCls = subIndex === 0 ? 'border-start' : '';
             let val = null;
             let tip = '';
             let isUnattempted = false;
@@ -29730,6 +29745,10 @@
               val = (lesson && lesson[fieldMap[s]] !== null && lesson[fieldMap[s]] !== undefined) ? lesson[fieldMap[s]] : null;
               isUnattempted = (val === null || val === undefined);
               tip = isUnattempted ? 'Unattempted' : `${val}% mastered · Click to view cards breakdown`;
+            } else if (s === 'Checks') {
+              val = lesson?.checks ?? null;
+              isUnattempted = val == null;
+              tip = isUnattempted ? 'Unattempted' : `${val}% · Click to view checks report`;
             } else if (s === 'Quiz') {
               const quiz = lesson?.quiz || null;
               val = getQuizScore(quiz, lesson);
@@ -29838,51 +29857,36 @@
       openMessageLearnersModal(checked.join(', '));
     }
 
+    function getCourseSortValue(stu, key) {
+      if (key === 'name') return stu.name;
+      if (key === 'overall') {
+        const score = getStuOverallPctAvg(stu, 'lesson');
+        return score < 0 ? null : score;
+      }
+      const [, lessonIndexText, subType] = key.split(':');
+      const lessonIndex = Number(lessonIndexText);
+      if (lessonIndex < 0) {
+        if (subType === 'Quiz') return displaySortScore(getStuQuizScoreAvg(stu, 'lesson'));
+        if (subType === 'Lab') return displaySortScore(getStuLabScoreAvg(stu, 'lesson'));
+        return displaySortScore(getStuFieldAvgAcrossLessons(stu, 'lesson', {Read:'read',Card:'card',Checks:'checks'}[subType]));
+      }
+      const lesson = stu.scores?.lesson?.[lessonIndex];
+      if (!lesson) return null;
+      if (subType === 'Quiz') return displaySortScore(getQuizScore(lesson.quiz, lesson));
+      if (subType === 'Lab') return displaySortScore(getLabScore(lesson.lab, lesson));
+      return displaySortScore(lesson[{Read:'read',Card:'card',Checks:'checks'}[subType]]);
+    }
+
     function sortCourseActivity(subType, lessonIndex) {
-      const key = 'activity:' + lessonIndex + ':' + subType;
-      courseSortDir = courseSortCol === key && courseSortDir === 'desc' ? 'asc' : 'desc';
-      courseSortCol = key;
-      const valueFor = student => {
-        const lessons = student.scores?.lesson || [];
-        const scoreFor = lesson => {
-          if (!lesson) return null;
-          if (subType === 'Quiz') return getQuizScore(lesson.quiz, lesson);
-          if (subType === 'Lab') return getLabScore(lesson.lab, lesson);
-          return lesson[{Read: 'read', Card: 'card', Checks: 'checks'}[subType]];
-        };
-        if (lessonIndex >= 0) return scoreFor(lessons[lessonIndex]);
-        const values = lessons.map(scoreFor).filter(value => typeof value === 'number' && Number.isFinite(value));
-        return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
-      };
-      courseStudents.sort((a, b) => {
-        const left = valueFor(a), right = valueFor(b);
-        const hasLeft = typeof left === 'number' && Number.isFinite(left);
-        const hasRight = typeof right === 'number' && Number.isFinite(right);
-        if (hasLeft !== hasRight) return hasLeft ? -1 : 1;
-        if (!hasLeft) return a.name.localeCompare(b.name);
-        return (courseSortDir === 'asc' ? left - right : right - left) || a.name.localeCompare(b.name);
-      });
-      renderCourseTable('lesson');
+      const next = nextTableSort({key:courseSortCol,dir:courseSortDir}, 'activity:' + lessonIndex + ':' + subType);
+      courseSortCol = next.key; courseSortDir = next.dir;
+      renderSortedCourseRows(() => renderCourseTable('lesson'));
     }
 
     function sortCourseStudents(col) {
-      if (col === courseSortCol) {
-        courseSortDir = courseSortDir === 'asc' ? 'desc' : 'asc';
-      } else {
-        courseSortCol = col;
-        courseSortDir = col === 'overall' ? 'desc' : 'asc';
-      }
-      if (col === 'name') {
-        courseStudents.sort((a, b) =>
-          courseSortDir === 'asc' ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name));
-      } else if (col === 'overall') {
-        courseStudents.sort((a, b) => {
-          const avgA = getStuOverallPctAvg(a, currentActivity);
-          const avgB = getStuOverallPctAvg(b, currentActivity);
-          return courseSortDir === 'asc' ? (avgA - avgB) : (avgB - avgA);
-        });
-      }
-      renderCourseTable(currentActivity);
+      const next = nextTableSort({key:courseSortCol,dir:courseSortDir}, col, col === 'name' ? 'asc' : 'desc');
+      courseSortCol = next.key; courseSortDir = next.dir;
+      renderSortedCourseRows(() => renderCourseTable(currentActivity));
     }
 
     // Client-side sort (roster)
@@ -29893,7 +29897,7 @@
           advanceSortDirection = advanceSortDirection === 'asc' ? 'desc' : 'asc';
         } else {
           sortSelect.value = column;
-          advanceSortDirection = 'asc';
+          advanceSortDirection = column === 'name' ? 'asc' : 'desc';
         }
         const icon = document.getElementById('sortDirIcon');
         if (icon) {
@@ -30056,6 +30060,17 @@
       </div>`;
     }
 
+    function getGradebookSortValue(stu, key) {
+      if (key === 'name') return stu.name;
+      const gb = getStudentGradebookData(stu);
+      return key === 'total' ? gb.earnedPts : displaySortScore(gb.items[key]);
+    }
+
+    function sortGradebookByColumn(key) {
+      window._gradebookActiveSort = nextTableSort(window._gradebookActiveSort, key, key === 'name' ? 'asc' : 'desc');
+      renderGradebookTable();
+    }
+
     function renderGradebookTable() {
       if (window._emptyStatePreviewEnabled) {
         refreshEmptyStatePreviewForActiveReport();
@@ -30073,44 +30088,48 @@
       thead.className = 'table-light text-secondary border-bottom small';
       document.getElementById('gradebookTableColumns').innerHTML = '<col class="ag-identity-col"><col class="ag-total-col">' + '<col class="ag-metric-col">'.repeat(courseLessonFullTitles.length * 2 + 4);
 
+      const sortState = window._gradebookActiveSort;
+      const sortControl = (label, key, title = label) => `<button type="button" class="btn btn-link p-0 border-0 shadow-none text-reset text-decoration-none ag-gradebook-sort-button" onclick="sortGradebookByColumn('${key}')" title="Sort by ${escapeHtml(title)}"><span>${label}</span>${tableSortIcon(sortState,key)}</button>`;
+      const sortAria = key => tableSortAria(sortState,key);
+
       // Tier 1 and Tier 2 Header Rows (Matching Activities Table Style)
       // Tier 1: Lesson groups with border-start separating each lesson
       let h1 = `<tr>
-        <th class="py-2 text-start ps-3 align-middle position-sticky start-0 bg-body-secondary border-end z-3 shadow-sm text-nowrap fw-semibold text-dark" style="z-index: 5;" rowspan="2">
+        <th class="py-2 text-start ps-3 align-middle position-sticky start-0 bg-body-secondary border-end z-3 shadow-sm text-nowrap fw-semibold text-dark" style="z-index: 5;" rowspan="2" aria-sort="${sortAria('name')}">
           <div class="d-flex align-items-center gap-2 text-dark">
-            <span class="fw-semibold text-dark">Learner name</span>
+            ${sortControl('Learner name','name')}
           </div>
         </th>
-        <th class="py-2 px-3 text-center align-middle bg-body-secondary border-start fw-semibold text-dark text-nowrap" rowspan="2">
-          <div>Total</div>
+        <th class="py-2 px-3 text-center align-middle bg-body-secondary border-start fw-semibold text-dark text-nowrap" rowspan="2" aria-sort="${sortAria('total')}">
+          <div>${sortControl('Total','total','Total points')}</div>
           <div class="ag-secondary text-secondary fw-normal">(1,600 pts)</div>
         </th>
         ${courseLessonFullTitles.map(title => `
           <th class="py-2 px-3 text-center border-start border-bottom bg-body-secondary fw-semibold text-dark text-nowrap" colspan="2"><span class="ag-column-title" title="${escapeHtml(title)}">${escapeHtml(title)}</span></th>
         `).join('')}
-        <th class="py-2 px-3 text-center align-middle border-start bg-body-secondary fw-semibold text-dark text-nowrap" rowspan="2">
-          Post
+        <th class="py-2 px-3 text-center align-middle border-start bg-body-secondary fw-semibold text-dark text-nowrap" rowspan="2" aria-sort="${sortAria('post')}">
+          ${sortControl('Post','post','Post-Assessment')}
         </th>
         <th class="py-2 px-2 text-center border-start border-bottom bg-body-secondary fw-semibold text-dark text-nowrap" colspan="3">Test Prep</th>
       </tr>`;
 
       // Tier 2: Subheaders (CARDS, QUIZ, etc.) wrapped identically in text-secondary fw-normal text-nowrap
       let h2 = `<tr>
-        <th class="py-2 px-2 text-center border-start bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">Cards</div></th>
-        <th class="py-2 px-2 text-center bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">Quiz</div></th>
-        <th class="py-2 px-2 text-center border-start bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">Cards</div></th>
-        <th class="py-2 px-2 text-center bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">Quiz</div></th>
-        <th class="py-2 px-2 text-center border-start bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">Cards</div></th>
-        <th class="py-2 px-2 text-center bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">Quiz</div></th>
-        <th class="py-2 px-2 text-center border-start bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">Cards</div></th>
-        <th class="py-2 px-2 text-center bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">Quiz</div></th>
-        <th class="py-2 px-2 text-center border-start bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">Cards</div></th>
-        <th class="py-2 px-2 text-center bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">Quiz</div></th>
-        <th class="py-2 px-2 text-center border-start bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">Cards</div></th>
-        <th class="py-2 px-2 text-center bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">Quiz</div></th>
-        <th class="py-2 px-2 text-center border-start bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">A</div></th>
-        <th class="py-2 px-2 text-center bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">B</div></th>
-        <th class="py-2 px-2 text-center bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">C</div></th>
+        <th class="py-2 px-2 text-center border-start bg-body-secondary" aria-sort="${sortAria('lesson_0_card')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('Cards','lesson_0_card','Lesson 1 Cards')}</div></th>
+        <th class="py-2 px-2 text-center bg-body-secondary" aria-sort="${sortAria('lesson_0_quiz')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('Quiz','lesson_0_quiz','Lesson 1 Quiz')}</div></th>
+        <th class="py-2 px-2 text-center border-start bg-body-secondary" aria-sort="${sortAria('lesson_1_card')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('Cards','lesson_1_card','Lesson 2 Cards')}</div></th>
+        <th class="py-2 px-2 text-center bg-body-secondary" aria-sort="${sortAria('lesson_1_quiz')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('Quiz','lesson_1_quiz','Lesson 2 Quiz')}</div></th>
+        <th class="py-2 px-2 text-center border-start bg-body-secondary" aria-sort="${sortAria('lesson_2_card')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('Cards','lesson_2_card','Lesson 3 Cards')}</div></th>
+        <th class="py-2 px-2 text-center bg-body-secondary" aria-sort="${sortAria('lesson_2_quiz')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('Quiz','lesson_2_quiz','Lesson 3 Quiz')}</div></th>
+        <th class="py-2 px-2 text-center border-start bg-body-secondary" aria-sort="${sortAria('lesson_3_card')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('Cards','lesson_3_card','Lesson 4 Cards')}</div></th>
+        <th class="py-2 px-2 text-center bg-body-secondary" aria-sort="${sortAria('lesson_3_quiz')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('Quiz','lesson_3_quiz','Lesson 4 Quiz')}</div></th>
+        <th class="py-2 px-2 text-center border-start bg-body-secondary" aria-sort="${sortAria('lesson_4_card')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('Cards','lesson_4_card','Lesson 5 Cards')}</div></th>
+        <th class="py-2 px-2 text-center bg-body-secondary" aria-sort="${sortAria('lesson_4_quiz')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('Quiz','lesson_4_quiz','Lesson 5 Quiz')}</div></th>
+        <th class="py-2 px-2 text-center border-start bg-body-secondary" aria-sort="${sortAria('lesson_5_card')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('Cards','lesson_5_card','Lesson 6 Cards')}</div></th>
+        <th class="py-2 px-2 text-center bg-body-secondary" aria-sort="${sortAria('lesson_5_quiz')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('Quiz','lesson_5_quiz','Lesson 6 Quiz')}</div></th>
+        <th class="py-2 px-2 text-center border-start bg-body-secondary" aria-sort="${sortAria('testprep_A')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('A','testprep_A','Test Prep A')}</div></th>
+        <th class="py-2 px-2 text-center bg-body-secondary" aria-sort="${sortAria('testprep_B')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('B','testprep_B','Test Prep B')}</div></th>
+        <th class="py-2 px-2 text-center bg-body-secondary" aria-sort="${sortAria('testprep_C')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('C','testprep_C','Test Prep C')}</div></th>
       </tr>`;
 
       thead.innerHTML = h1 + h2;
@@ -30145,18 +30164,18 @@
       });
       bodyHTML += `</tr>`;
 
-      courseStudents.forEach((stu, si) => {
+      getSortedLearnerRows(sortState?.key, sortState?.dir, getGradebookSortValue).forEach(({stu, si}, rowIndex) => {
         const gb = getStudentGradebookData(stu);
 
         let row = `<tr class="student-row" data-student="${stu.name}" data-student-index="${si}">
           <!-- Sticky # Name Column -->
           <td class="py-2 text-start position-sticky start-0 bg-white border-end z-2 ps-3 pe-4 shadow-sm align-middle text-nowrap" style="z-index: 3;" onclick="event.stopPropagation();">
             <div class="d-flex align-items-center gap-2 text-nowrap">
-              <span class="ag-number text-secondary fw-normal">${si + 1}</span>
+              <span class="ag-number text-secondary fw-normal">${rowIndex + 1}</span>
               <span class="ag-avatar badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">${stu.initials}</span>
               <div>
                 <a href="javascript:void(0)"
-                   class="ag-name fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-inline-block"
+                   class="ag-name fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
                    title="${escapeHtml(stu.name)}"
                    onclick="event.stopPropagation();openStudentDrawer('${stu.name}',${stu.readiness},'${stu.enrolled}','${stu.start}','${stu.target}','${stu.projected}','${stu.pace}','${stu.lastLogin}','${stu.initials}','${stu.bg}')">
                   ${stu.name}
@@ -30660,6 +30679,7 @@
       const tbody = document.getElementById('assessmentsTableBody');
       if (!thead || !tbody) return;
 
+      const selected = new Set(Array.from(tbody.querySelectorAll('.assessment-row-check:checked')).map(cb => cb.value));
       thead.className = 'table-light text-secondary border-bottom';
       document.getElementById('assessmentsTableColumns').innerHTML = '<col class="ag-identity-col">' + '<col class="ag-metric-col">'.repeat(courseAssessmentsList.length);
       document.getElementById('assessmentsTable').style.minWidth = (300 + courseAssessmentsList.length * 160) + 'px';
@@ -30668,35 +30688,39 @@
       let headHTML = `<tr>
         <th aria-sort="${assessmentActiveSort?.key==='name'?(assessmentActiveSort.dir==='asc'?'ascending':'descending'):'none'}" class="py-2 text-start ps-3 pe-4 align-middle position-sticky start-0 bg-body-secondary border-end z-2 shadow-sm text-nowrap fw-semibold text-dark">
           <div class="d-flex align-items-center gap-2">
-            <input class="form-check-input m-0 shadow-none" type="checkbox" id="masterAssessmentsCheck" onchange="toggleAllAssessmentsCheck(this.checked)" title="Select all learners">
-            <div class="dropdown d-inline-block">
-              <button type="button" class="btn btn-link p-0 border-0 text-secondary lh-1 shadow-none"
-                data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false"
-                title="Bulk actions">
-                <i class="bi bi-caret-down-fill small"></i>
-              </button>
-              <ul class="dropdown-menu shadow border rounded-1 p-1 small">
-                <li>
-                  <h6 class="dropdown-header small text-uppercase fw-bold text-secondary">Select</h6>
-                </li>
-                <li><a class="dropdown-item rounded-1 py-1" href="javascript:void(0)"
-                    onclick="selectAssessmentsRows(true)"><i class="bi bi-check2-all me-2 text-secondary"></i>Select All</a></li>
-                <li><a class="dropdown-item rounded-1 py-1" href="javascript:void(0)"
-                    onclick="selectAssessmentsRows(false)"><i class="bi bi-square me-2 text-secondary"></i>Select None</a></li>
-                <li>
-                  <hr class="dropdown-divider my-1">
-                </li>
-                <li>
-                  <h6 class="dropdown-header small text-uppercase fw-bold text-secondary">Bulk Actions</h6>
-                </li>
-                <li><a class="dropdown-item rounded-1 py-1" href="javascript:void(0)"
-                    onclick="bulkAssessmentsMessage()"><i class="bi bi-envelope-fill me-2 text-secondary"></i>Message Learners</a></li>
-                <li><a class="dropdown-item rounded-1 py-1" href="javascript:void(0)"
-                    onclick="openChangeSectionModal('Selected Learners')"><i
-                      class="bi bi-arrow-left-right me-2 text-secondary"></i>Change Section</a></li>
-              </ul>
+            <div class="learner-bulk-control d-inline-flex align-items-center flex-shrink-0 border border-secondary-subtle rounded-1 bg-white">
+              <label class="learner-bulk-select d-flex align-items-center justify-content-center m-0">
+                <input class="form-check-input m-0 shadow-none" type="checkbox" id="masterAssessmentsCheck" onchange="toggleAllAssessmentsCheck(this.checked)" title="Select all learners" aria-label="Select all learners">
+              </label>
+              <div class="dropdown d-inline-block border-start">
+                <button type="button" class="btn btn-link p-0 border-0 text-secondary lh-1 shadow-none learner-bulk-trigger"
+                  data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false"
+                  title="Bulk actions">
+                  <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                </button>
+                <ul class="dropdown-menu shadow border rounded-1 p-1 small">
+                  <li>
+                    <h6 class="dropdown-header small text-uppercase fw-bold text-secondary">Select</h6>
+                  </li>
+                  <li><a class="dropdown-item rounded-1 py-1" href="javascript:void(0)"
+                      onclick="selectAssessmentsRows(true)"><i class="bi bi-check2-all me-2 text-secondary"></i>Select All</a></li>
+                  <li><a class="dropdown-item rounded-1 py-1" href="javascript:void(0)"
+                      onclick="selectAssessmentsRows(false)"><i class="bi bi-square me-2 text-secondary"></i>Select None</a></li>
+                  <li>
+                    <hr class="dropdown-divider my-1">
+                  </li>
+                  <li>
+                    <h6 class="dropdown-header small text-uppercase fw-bold text-secondary">Bulk Actions</h6>
+                  </li>
+                  <li><a class="dropdown-item rounded-1 py-1" href="javascript:void(0)"
+                      onclick="bulkAssessmentsMessage()"><i class="bi bi-envelope-fill me-2 text-secondary"></i>Message Learners</a></li>
+                  <li><a class="dropdown-item rounded-1 py-1" href="javascript:void(0)"
+                      onclick="openChangeSectionModal('Selected Learners')"><i
+                        class="bi bi-arrow-left-right me-2 text-secondary"></i>Change Section</a></li>
+                </ul>
+              </div>
             </div>
-            <button type="button" class="btn btn-link p-0 border-0 text-dark text-decoration-none ag-sort-button" onclick="sortAssessmentsByName()" title="Sort by Learner name">Learner name <i class="bi bi-chevron-${assessmentActiveSort?.key==='name' && assessmentActiveSort.dir==='asc'?'up':'down'} ag-sort-chevron" aria-hidden="true"></i></button>
+            <button type="button" class="btn btn-link p-0 border-0 text-dark text-decoration-none ag-sort-button" onclick="sortAssessmentsByName()" title="Sort by Learner name"><span class="ag-column-title">Learner name</span>${tableSortIcon(assessmentActiveSort,'name')}</button>
           </div>
         </th>`;
 
@@ -30706,7 +30730,7 @@
             <div class="dropdown d-inline-block">
               <button class="btn btn-link text-dark fw-semibold text-decoration-none p-0 shadow-none d-inline-flex align-items-center gap-2 fs-6 ag-sort-button" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                 <span class="ag-column-title" title="${escapeHtml(test.title)}">${escapeHtml(test.title)}</span>
-                <i class="bi bi-chevron-${assessmentActiveSort?.key===test.key && assessmentActiveSort.dir==='asc'?'up':'down'} ag-sort-chevron" aria-hidden="true"></i>
+                ${tableSortIcon(assessmentActiveSort,test.key)}
               </button>
               <ul class="dropdown-menu shadow border rounded-1 p-1 small">
                 <li><h6 class="dropdown-header small text-uppercase fw-bold text-secondary">${test.title}</h6></li>
@@ -30737,17 +30761,17 @@
       bodyHTML += `</tr>`;
 
       // Learner rows
-      courseStudents.forEach((stu, si) => {
+      getSortedLearnerRows(assessmentActiveSort?.key, assessmentActiveSort?.dir, (stu,key) => key === 'name' ? stu.name : displaySortScore(getStudentAssessmentScore(stu,key))).forEach(({stu, si}, rowIndex) => {
         let row = `<tr class="student-row" data-student="${stu.name}">
           <!-- Sticky Learner Identity Column (Matching Roster & Activities exactly) -->
           <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 pe-4 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
             <div class="d-flex align-items-center gap-2 text-nowrap">
-              <input class="form-check-input m-0 shadow-none assessment-row-check" type="checkbox" value="${stu.name}" onchange="updateAssessmentsMasterCheck()">
-              <span class="ag-number text-secondary row-number fw-normal">${si + 1}</span>
+              <input class="form-check-input m-0 shadow-none assessment-row-check" type="checkbox" value="${stu.name}" ${selected.has(stu.name) ? 'checked' : ''} onchange="updateAssessmentsMasterCheck()">
+              <span class="ag-number text-secondary row-number fw-normal">${rowIndex + 1}</span>
               <span class="ag-avatar badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">${stu.initials}</span>
               <div>
                 <a href="javascript:void(0)"
-                   class="ag-name fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-inline-block"
+                   class="ag-name fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
                    title="${escapeHtml(stu.name)}"
                    onclick="event.stopPropagation();openStudentDrawer('${stu.name}',${stu.readiness},'${stu.enrolled}','${stu.start}','${stu.target}','${stu.projected}','${stu.pace}','${stu.lastLogin}','${stu.initials}','${stu.bg}')">
                   ${stu.name}
@@ -30778,6 +30802,7 @@
       });
 
       tbody.innerHTML = bodyHTML;
+      updateAssessmentsMasterCheck();
       tbody.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => {
         bootstrap.Tooltip.getOrCreateInstance(el);
       });
@@ -30808,16 +30833,9 @@
       openMessageLearnersModal(checked.join(', '));
     }
 
-    window._assessmentsSortDir = 'asc';
     let assessmentActiveSort = null;
     function sortAssessmentsByName() {
-      window._assessmentsSortDir = window._assessmentsSortDir === 'asc' ? 'desc' : 'asc';
-      assessmentActiveSort = {key:'name',dir:window._assessmentsSortDir};
-      courseStudents.sort((a, b) => {
-        return window._assessmentsSortDir === 'asc'
-          ? a.name.localeCompare(b.name)
-          : b.name.localeCompare(a.name);
-      });
+      assessmentActiveSort = nextTableSort(assessmentActiveSort, 'name', 'asc');
       renderAssessmentsTable();
     }
 
@@ -30833,11 +30851,6 @@
 
     function sortAssessmentsByColumn(key, dir) {
       assessmentActiveSort = {key,dir};
-      courseStudents.sort((a, b) => {
-        const sa = getStudentAssessmentScore(a, key) ?? -1;
-        const sb = getStudentAssessmentScore(b, key) ?? -1;
-        return dir === 'desc' ? sb - sa : sa - sb;
-      });
       renderAssessmentsTable();
     }
 
@@ -30858,26 +30871,7 @@
 
 
 
-  <script>
-    // Normalize static and dynamically rendered sort indicators without changing dropdowns.
-    function normalizeHeaderSortChevrons() {
-      document.querySelectorAll('table thead i.bi-caret-down-fill, table thead i.bi-caret-up-fill').forEach(icon => {
-        if (icon.closest('.dropdown-menu, [data-bs-toggle="dropdown"], [onclick*="toggleBulkMenu"]')) return;
-        const ascending = icon.classList.contains('bi-caret-up-fill');
-        icon.classList.remove('bi-caret-down-fill', 'bi-caret-up-fill', 'opacity-50');
-        icon.classList.add(ascending ? 'bi-chevron-up' : 'bi-chevron-down', 'header-sort-chevron');
-        icon.classList.toggle('is-active-sort', icon.classList.contains('text-primary'));
-        icon.setAttribute('aria-hidden', 'true');
-      });
-    }
-    normalizeHeaderSortChevrons();
-    new MutationObserver(records => {
-      if (records.some(record => {
-        const element = record.target.nodeType === 1 ? record.target : record.target.parentElement;
-        return element?.closest('thead') || Array.from(record.addedNodes).some(node => node.nodeType === 1 && (node.matches('table, thead') || node.querySelector('thead')));
-      })) normalizeHeaderSortChevrons();
-    }).observe(document.body, {childList: true, subtree: true, attributes: true, attributeFilter: ['class']});
-  </script>
+
 
   <script>
     ['competencyLearnersModal', 'questionReviewModal', 'moreStudentsModal'].forEach(id => {

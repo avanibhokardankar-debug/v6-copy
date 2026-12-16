@@ -1,4 +1,5 @@
 /* Guided timeline presentation scoped to the Study Planner only. */
+:is(#studyPlannerModal, .study-planner-surface) { --sp-number-column-width: 64px; --sp-primary-text: var(--bs-dark, #212529); --sp-activity-columns: repeat(5,minmax(0,1fr)); }
 :is(#studyPlannerModal, .study-planner-surface) .modal-dialog { max-width: 1140px; }
 #studyPlannerBody { color: #212529; text-align: left; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-secondary { font-size: 13px; font-weight: 400; color: #6c757d; line-height: 1.4; }
@@ -8,7 +9,7 @@
 :is(#studyPlannerModal, .study-planner-surface) .sp-summary-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-summary-grid > div { display: flex; flex-direction: column; gap: 4px; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-summary-grid strong { font-size: 16px; font-weight: 500; }
-:is(#studyPlannerModal, .study-planner-surface) .sp-item-title { font-size: 16px; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-item-title { color: var(--sp-primary-text); font-size: 16px; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-timeline { position: relative; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-timeline::before { content: ''; position: absolute; left: 21px; top: 24px; bottom: 24px; border-left: 2px dashed #cbd5e1; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-timeline-step { position: relative; display: grid; grid-template-columns: 44px minmax(0,1fr); gap: 16px; margin-bottom: 16px; scroll-margin-top: 16px; }
@@ -23,31 +24,97 @@
 :is(#studyPlannerModal, .study-planner-surface) .sp-step-card > summary > span:first-child { flex: 1; min-width: 0; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-step-eyebrow { display: block; font-size: 12px; font-weight: 400; color: #6c757d; margin-bottom: 4px; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-step-title { font-size: 16px; font-weight: 600; line-height: 1.5; }
-:is(#studyPlannerModal, .study-planner-surface) .sp-guidance { padding-left: 20px; font-size: 14px; font-weight: 400; line-height: 1.5; }
+/* Shared introduction and instructional text for every step. */
+:is(#studyPlannerModal, .study-planner-surface) .sp-step-hint { font-style: italic; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-step-hint-divider { border-bottom: 1px solid #dee2e6; padding-bottom: 8px; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-guidance { margin-top: 0; padding-left: 20px; color: var(--sp-primary-text); font-size: 14px; font-weight: 400; line-height: 21px; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-guidance li + li { margin-top: 4px; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-step-content > :last-child { margin-bottom: 0 !important; }
-:is(#studyPlannerModal, .study-planner-surface) .sp-number { border: 1px solid #dee2e6; border-radius: 50%; width: 28px; height: 28px; flex: 0 0 28px; display: inline-flex; align-items: center; justify-content: center; color: #6c757d; background: #fff; font-size: 14px; font-weight: 500; }
-:is(#studyPlannerModal, .study-planner-surface) .sp-lesson-labels { display: grid; grid-template-columns: minmax(0,1fr) 372px; gap: 16px; padding: 8px 0; border-bottom: 1px solid #dee2e6; align-items: center; font-size: 14px; color: #6c757d; text-align: center; }
+/* One numbering style and 64px number-to-name pitch for tables and flex rows. */
+:is(#studyPlannerModal, .study-planner-surface) :is(.sp-number,.sp-row-number) {
+  color: var(--sp-primary-text) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  font-variant-numeric: tabular-nums;
+  line-height: 21px;
+  text-align: left;
+  white-space: nowrap;
+}
+:is(#studyPlannerModal, .study-planner-surface) :is(.sp-number,.sp-number-heading) {
+  flex: 0 0 calc(var(--sp-number-column-width) - var(--sp-number-gap, 0px));
+  width: calc(var(--sp-number-column-width) - var(--sp-number-gap, 0px));
+}
+:is(#studyPlannerModal, .study-planner-surface) .study-planner-table :is(th,td):first-child {
+  box-sizing: border-box;
+  width: var(--sp-number-column-width) !important;
+  min-width: var(--sp-number-column-width) !important;
+  max-width: var(--sp-number-column-width) !important;
+  text-align: left;
+  vertical-align: middle;
+}
+/* Keep full hierarchical IDs visible within the 64px number-to-name pitch. */
+:is(#studyPlannerModal, .study-planner-surface) .study-planner-table td.sp-row-number {
+  padding-right: 0 !important;
+  overflow: visible;
+}
+:is(#studyPlannerModal, .study-planner-surface) .sp-lesson-labels { display: grid; grid-template-columns: minmax(0,1fr) 432px; gap: 16px; padding: 8px 0; border-bottom: 1px solid #dee2e6; align-items: center; color: #6c757d; text-align: center; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-lesson-labels > :first-child { text-align: left; }
-:is(#studyPlannerModal, .study-planner-surface) .sp-lesson-row { display: grid; grid-template-columns: minmax(0,1fr) 372px; gap: 16px; padding: 12px 0; border-bottom: 1px solid #e9ecef; align-items: center; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-lesson-row { display: grid; grid-template-columns: minmax(0,1fr) 432px; gap: 16px; padding: 12px 0; border-bottom: 1px solid #e9ecef; align-items: center; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-lesson-row:last-child { border-bottom: 0; }
-:is(#studyPlannerModal, .study-planner-surface) .sp-lesson-identity { display: flex; align-items: center; gap: 12px; min-width: 0; }
-:is(#studyPlannerModal, .study-planner-surface) .sp-lesson-actions { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 8px; align-items: center; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-lesson-identity { display: flex; align-items: center; gap: 0; min-width: 0; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-lesson-actions { display: grid; grid-template-columns: var(--sp-activity-columns); gap: 8px; align-items: center; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-unavailable { text-align: center; color: #adb5bd; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-lab-group > summary { display: flex; align-items: center; gap: 8px; padding: 12px 16px; cursor: pointer; background: #f8f9fa; font-size: 14px; font-weight: 600; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-lab-group > summary::before { content: '+'; flex-shrink: 0; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-lab-group[open] > summary::before { content: '−'; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-lab-group > summary > span:first-child { flex: 1; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-lab-tools > div { min-width: 0; max-width: 100%; }
-:is(#studyPlannerModal, .study-planner-surface) .sp-test-row { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid #e9ecef; }
-:is(#studyPlannerModal, .study-planner-surface) .sp-test-row:last-child { border-bottom: 0; }
 :is(#studyPlannerModal, .study-planner-surface) table { min-width: 640px; table-layout: auto; }
 :is(#studyPlannerModal, .study-planner-surface) table thead :is(tr,th) { height: 48px !important; }
-:is(#studyPlannerModal, .study-planner-surface) table th { font-size: 16px !important; font-weight: 600 !important; padding: 8px !important; }
+/* Shared table header typography and vertical alignment (override Bootstrap thead bottom). */
+:is(#studyPlannerModal, .study-planner-surface) :is(.sp-lesson-labels,.study-planner-table thead th) {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: 24px;
+  vertical-align: middle;
+  color: var(--sp-primary-text);
+}
+:is(#studyPlannerModal, .study-planner-surface) .study-planner-table thead th { padding: 8px !important; color: var(--sp-primary-text) !important; background-color:#f8f9fa !important; }
 :is(#studyPlannerModal, .study-planner-surface) table tbody tr { height: auto !important; }
 :is(#studyPlannerModal, .study-planner-surface) table td { padding: 8px !important; font-size: 16px !important; font-weight: 400 !important; }
-:is(#studyPlannerModal, .study-planner-surface) .sp-lab-title { font-size: 16px !important; font-weight: 400 !important; overflow-wrap: anywhere; white-space: normal; }
-:is(#studyPlannerModal, .study-planner-surface) .sp-row-number { font-size: 14px !important; font-weight: 400 !important; }
+/* Activity names share an accessible text-action treatment, not compact button type. */
+:is(#studyPlannerModal, .study-planner-surface) .sp-activity-name {
+  color: var(--sp-primary-text);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+:is(#studyPlannerModal, .study-planner-surface) button.sp-activity-name {
+  appearance: none;
+  display: inline-block;
+  vertical-align: top;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  white-space: normal;
+  text-decoration: none;
+  cursor: pointer;
+}
+:is(#studyPlannerModal, .study-planner-surface) button.sp-activity-name:hover,
+:is(#studyPlannerModal, .study-planner-surface) button.sp-activity-name:focus-visible {
+  color: #0d6efd;
+  text-decoration: none;
+}
+:is(#studyPlannerModal, .study-planner-surface) button.sp-activity-name:focus-visible {
+  outline: 2px solid #0d6efd;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
 :is(#studyPlannerModal, .study-planner-surface) .badge { font-size: 12px !important; font-weight: 400 !important; padding: 3px 6px; }
 :is(#studyPlannerModal, .study-planner-surface) :is(.btn,.form-control,.form-select,.form-label,legend) { font-size: 16px; font-weight: 400; }
 :is(#studyPlannerModal, .study-planner-surface) .btn { border-radius: 4px; }
@@ -58,7 +125,8 @@
 @media (max-width: 991.98px) {
   :is(#studyPlannerModal, .study-planner-surface) .sp-lesson-row { grid-template-columns: 1fr; }
   :is(#studyPlannerModal, .study-planner-surface) .sp-lesson-labels { grid-template-columns:1fr; }
-  :is(#studyPlannerModal, .study-planner-surface) .sp-lesson-actions { margin-left: 40px; }
+  :is(#studyPlannerModal, .study-planner-surface) :is(.sp-lesson-labels,.sp-lesson-row) { min-width:512px; }
+  :is(#studyPlannerModal, .study-planner-surface) .sp-lesson-actions { margin-left: var(--sp-number-column-width); }
 }
 @media (max-width: 575.98px) {
   :is(#studyPlannerModal, .study-planner-surface) .sp-summary-grid { grid-template-columns: 1fr; }
@@ -67,16 +135,14 @@
   :is(#studyPlannerModal, .study-planner-surface) .sp-timeline::before { left: 13px; }
   :is(#studyPlannerModal, .study-planner-surface) .sp-step-card > summary { flex-wrap: wrap; gap: 8px; }
   :is(#studyPlannerModal, .study-planner-surface) .sp-step-card > summary > .sp-secondary { display: none; }
-  :is(#studyPlannerModal, .study-planner-surface) .sp-lesson-actions { margin-left: 0; grid-template-columns: repeat(3,minmax(0,1fr)); }
-  :is(#studyPlannerModal, .study-planner-surface) .sp-test-row { flex-wrap: wrap; gap: 8px; }
-  :is(#studyPlannerModal, .study-planner-surface) .sp-test-row .sp-launch { margin-left: 44px; }
+  :is(#studyPlannerModal, .study-planner-surface) .sp-lesson-actions { margin-left: 0; }
   :is(#studyPlannerModal, .study-planner-surface) .sp-lab-tools > div { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { :is(#studyPlannerModal, .study-planner-surface) * { scroll-behavior: auto !important; } }
 
 :is(#studyPlannerModal, .study-planner-surface) .sp-print-only { display: none; }
-/* Compact repeated lesson actions: retain the approved 16px text-button role. */
-:is(#studyPlannerModal, .study-planner-surface) .sp-lesson-actions .btn {
+/* Compact lesson activity controls, including the Step 4 Labs action. */
+:is(#studyPlannerModal, .study-planner-surface) :is(.sp-lesson-actions .btn,.sp-labs-launch) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -89,20 +155,19 @@
   border-color: #ced4da;
   color: #54595e;
 }
-:is(#studyPlannerModal, .study-planner-surface) .sp-lesson-actions .btn:hover,
-:is(#studyPlannerModal, .study-planner-surface) .sp-lesson-actions .btn:focus-visible {
+:is(#studyPlannerModal, .study-planner-surface) :is(.sp-lesson-actions .btn,.sp-labs-launch):hover,
+:is(#studyPlannerModal, .study-planner-surface) :is(.sp-lesson-actions .btn,.sp-labs-launch):focus-visible {
   color: #0d6efd;
   border-color: #0d6efd;
   background-color: #f0f6ff;
 }
-:is(#studyPlannerModal, .study-planner-surface) .sp-lab-table th:nth-child(1) { width: 84px; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-labs-launch { width:80px; flex-shrink:0; margin-left:auto; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-labs-intro > .sp-secondary { flex:1 1 200px; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-lab-table th:nth-child(3) { width: 80px; }
-:is(#studyPlannerModal, .study-planner-surface) .sp-lab-table th:nth-child(4) { width: 100px; }
-:is(#studyPlannerModal, .study-planner-surface) .sp-lab-table th:nth-child(5) { width: 100px; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-lab-table th:nth-child(4) { width: 112px; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-lab-table th:nth-child(5) { width: 112px; }
 /* Approved Study Planner button-text exception. */
 :is(#studyPlannerModal, .study-planner-surface) .btn:not(.btn-close) { font-size: 14px !important; }
-/* Lab titles remain primary table data even though implemented as action links. */
-:is(#studyPlannerModal, .study-planner-surface) .sp-lab-table .sp-lab-title { font-size: 16px !important; }
 
 /* One desktop toolbar row; persistent accessible labels remain available. */
 :is(#studyPlannerModal, .study-planner-surface) .sp-compact-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
@@ -141,42 +206,46 @@
 
 /* Labs hierarchy: lesson groups are headings; column labels are compact. */
 :is(#studyPlannerModal, .study-planner-surface) .sp-lab-group > summary { font-size:16px; font-weight:600; line-height:1.5; }
-:is(#studyPlannerModal, .study-planner-surface) .sp-lab-table th { font-size:14px !important; font-weight:600 !important; }
 
-/* Read-only plan dates: shared label row aligns values despite wrapping. */
-:is(#studyPlannerModal, .study-planner-surface) .sp-plan-dates { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 16px; margin-top:16px; }
-:is(#studyPlannerModal, .study-planner-surface) .sp-plan-date { display:grid; grid-template-rows:subgrid; grid-row:span 2; min-width:0; }
-:is(#studyPlannerModal, .study-planner-surface) .sp-plan-date .form-label { margin:0; }
-:is(#studyPlannerModal, .study-planner-surface) .sp-plan-date .form-control[readonly] { background:#f8f9fa; color:#212529; cursor:default; }
-@media (max-width:767.98px) {
-  :is(#studyPlannerModal, .study-planner-surface) .sp-plan-dates { grid-template-columns:minmax(0,1fr); row-gap:8px; }
-  :is(#studyPlannerModal, .study-planner-surface) .sp-plan-date + .sp-plan-date { margin-top:8px; }
+/* Step 1: compact label/value rows, with equal-width right-aligned controls. */
+:is(#studyPlannerModal, .study-planner-surface) .sp-plan-fields { --sp-plan-value-width:144px; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-plan-row { display:grid; grid-template-columns:minmax(0,1fr) var(--sp-plan-value-width); align-items:center; gap:16px; min-height:60px; padding:12px; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-plan-row + .sp-plan-row { border-top:1px solid #dee2e6; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-plan-label { font-size:16px; font-weight:600; line-height:24px; color:var(--sp-primary-text); margin:0; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-plan-value { width:100%; min-width:0; min-height:36px; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-plan-value[readonly] { background:#f8f9fa; color:var(--sp-primary-text); border-color:#ced4da; cursor:default; text-align:center; padding:5px 8px; line-height:24px; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-registration .btn { flex:1 1 0; display:flex; align-items:center; justify-content:center; padding:5px 8px; line-height:24px; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-registration .btn:first-of-type { border-radius:4px 0 0 4px; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-registration .btn:last-of-type { border-radius:0 4px 4px 0; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-registration .btn-check:not(:checked) + .btn:not(:hover) { color:var(--sp-primary-text); background:#fff; border-color:#ced4da; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-registration .btn-check:focus-visible + .btn { outline:2px solid #0d6efd; outline-offset:2px; z-index:2; }
+@media (max-width:575.98px) {
+  :is(#studyPlannerModal, .study-planner-surface) .sp-plan-row { grid-template-columns:minmax(0,1fr); gap:8px; }
+  :is(#studyPlannerModal, .study-planner-surface) .sp-plan-value { max-width:var(--sp-plan-value-width); }
 }
 
-:is(#studyPlannerModal, .study-planner-surface) .sp-lesson-column-labels { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; align-items:center; }
-:is(#studyPlannerModal, .study-planner-surface) .sp-lesson-column-labels > span { overflow-wrap:normal; word-break:normal; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-lesson-column-labels { display:grid; grid-template-columns:var(--sp-activity-columns); gap:8px; align-items:center; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-lesson-column-labels > span { overflow-wrap:normal; word-break:normal; justify-self:center; }
 @media (max-width:991.98px) {
-  :is(#studyPlannerModal, .study-planner-surface) .sp-lesson-column-labels { margin-left:40px; }
+  :is(#studyPlannerModal, .study-planner-surface) .sp-lesson-column-labels { margin-left:var(--sp-number-column-width); }
 }
 @media (max-width:575.98px) {
-  :is(#studyPlannerModal, .study-planner-surface) .sp-lesson-column-labels { margin-left:0; font-size:12px; gap:4px; }
-  :is(#studyPlannerModal, .study-planner-surface) .sp-lesson-actions { grid-template-columns:repeat(5,minmax(0,1fr)); }
+  :is(#studyPlannerModal, .study-planner-surface) .sp-lesson-column-labels { margin-left:0; gap:4px; }
+  :is(#studyPlannerModal, .study-planner-surface) .sp-lesson-actions { gap:4px; }
+  :is(#studyPlannerModal, .study-planner-surface) .sp-lessons-frame { overflow-x:auto; }
+  :is(#studyPlannerModal, .study-planner-surface) :is(.sp-lesson-labels,.sp-lesson-row) { min-width:432px; }
   :is(#studyPlannerModal, .study-planner-surface) .sp-lesson-actions .btn { padding-inline:4px; }
 }
 
-/* Shared Lessons/Labs column-header treatment. */
+/* Lessons grid header uses the same table-header typography as native tables. */
 :is(#studyPlannerModal, .study-planner-surface) .sp-lesson-labels {
   min-height:48px;
   padding:8px;
   background:#f8f9fa;
-  color:#212529;
-  font-size:14px;
-  font-weight:600;
-  line-height:1.5;
+  color:var(--sp-primary-text);
   border-bottom:1px solid #dee2e6;
 }
 :is(#studyPlannerModal, .study-planner-surface) .sp-lesson-row { padding-inline:8px; }
-:is(#studyPlannerModal, .study-planner-surface) .sp-lesson-column-labels { font-size:14px; font-weight:600; }
 
 :is(#studyPlannerModal, .study-planner-surface) .sp-assessment-actions { display:flex; align-items:center; justify-content:flex-end; gap:8px; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-assessment-menu-slot { width:32px; flex:0 0 32px; }
@@ -197,8 +266,8 @@
 :is(#studyPlannerModal, .study-planner-surface) .sp-assessment-lines > * { margin:0; font-size:13px; font-weight:400; line-height:1.5; }
 
 /* Assessment row spacing and shared first-line baseline. */
-:is(#studyPlannerModal, .study-planner-surface) .sp-assessment-table tbody td { padding-top:12px !important; padding-bottom:12px !important; vertical-align:middle; }
-:is(#studyPlannerModal, .study-planner-surface) .sp-assessment-table tbody td:nth-child(2) > div:first-child { line-height:24px; }
+:is(#studyPlannerModal, .study-planner-surface) :is(.sp-assessment-table,.sp-practice-table) tbody td { padding-top:12px !important; padding-bottom:12px !important; vertical-align:middle; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-assessment-table tbody td:nth-child(2) > div:first-child { color:var(--sp-primary-text); line-height:24px; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-assessment-table tbody td:nth-child(2) > div:nth-child(2) { min-height:20px; }
 
 /* Planner toolbar: step filter left, pending beside the wide right-hand search. */
@@ -225,16 +294,16 @@
 
 /* Tables share one outer frame; only the main planner scrolls vertically. */
 :is(#studyPlannerModal, .study-planner-surface) .sp-table-frame { border:1px solid #dee2e6; border-radius:4px; }
-:is(#studyPlannerModal, .study-planner-surface) .sp-lessons-frame { overflow:hidden; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-lessons-frame { overflow-x:auto; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-lab-group,
 :is(#studyPlannerModal, .study-planner-surface) .sp-lab-table-wrap { height:auto !important; max-height:none !important; overflow:visible; }
-:is(#studyPlannerModal, .study-planner-surface) .sp-lab-table { width:100%; min-width:0; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-lab-table { width:100%; min-width:0; table-layout:fixed; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-lab-table th,
 :is(#studyPlannerModal, .study-planner-surface) .sp-lab-table td { border-color:#dee2e6; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-lab-table tbody tr:last-child td,
-:is(#studyPlannerModal, .study-planner-surface) .sp-assessment-table tbody tr:last-child td { border-bottom:1px solid #dee2e6 !important; }
-:is(#studyPlannerModal, .study-planner-surface) .sp-assessment-table th,
-:is(#studyPlannerModal, .study-planner-surface) .sp-assessment-table td { border-color:#dee2e6; }
+:is(#studyPlannerModal, .study-planner-surface) :is(.sp-assessment-table,.sp-practice-table) tbody tr:last-child td { border-bottom:1px solid #dee2e6 !important; }
+:is(#studyPlannerModal, .study-planner-surface) :is(.sp-assessment-table,.sp-practice-table) th,
+:is(#studyPlannerModal, .study-planner-surface) :is(.sp-assessment-table,.sp-practice-table) td { border-color:#dee2e6; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-practice-meta { display:flex; align-items:center; flex-wrap:wrap; gap:4px 8px; margin-top:4px; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-practice-meta > * { white-space:nowrap; font-size:13px; font-weight:400; line-height:1.5; }
 @media(max-width:767.98px) {
@@ -268,10 +337,16 @@
 /* Preserve one complete lab-group outline, including the final row. */
 :is(#studyPlannerModal, .study-planner-surface) .sp-lab-group { border:1px solid #dee2e6 !important; border-radius:4px; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-lab-table-wrap { border-radius:0 0 4px 4px; }
+/* Practice tests use the same framed table and primary text as other planner tables. */
+:is(#studyPlannerModal, .study-planner-surface) .sp-practice-wrap { overflow-x:auto; border-radius:4px; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-practice-table { width:100%; min-width:480px; table-layout:fixed; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-practice-title { color:var(--sp-primary-text); font-size:16px; font-weight:400; line-height:24px; overflow-wrap:anywhere; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-practice-table .sp-launch { width:72px; padding-inline:8px !important; }
+:is(#studyPlannerModal, .study-planner-surface) .sp-practice-meta > * { white-space:normal; }
+
 /* Assessment tables expand naturally instead of creating nested vertical scroll. */
 :is(#studyPlannerModal, .study-planner-surface) .sp-assessment-wrap { height:auto !important; max-height:none !important; overflow:visible; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-assessment-table { width:100%; min-width:0; table-layout:fixed; }
-:is(#studyPlannerModal, .study-planner-surface) .sp-assessment-table :is(th,td):first-child { width:48px !important; min-width:48px !important; max-width:48px !important; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-assessment-table td:nth-child(2) { overflow-wrap:anywhere; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-assessment-table td:nth-child(2) > .d-flex { flex-wrap:wrap !important; white-space:normal !important; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-assessment-lines .text-nowrap { white-space:normal !important; }
@@ -318,6 +393,6 @@
 
 /* Draw the closing edge inside the frame so table backgrounds cannot cover it. */
 :is(#studyPlannerModal, .study-planner-surface) .sp-lab-table-wrap,
-:is(#studyPlannerModal, .study-planner-surface) .sp-assessment-wrap { position:relative; }
+:is(#studyPlannerModal, .study-planner-surface) :is(.sp-assessment-wrap,.sp-practice-wrap) { position:relative; }
 :is(#studyPlannerModal, .study-planner-surface) .sp-lab-table-wrap::after,
-:is(#studyPlannerModal, .study-planner-surface) .sp-assessment-wrap::after { content:''; position:absolute; left:0; right:0; bottom:0; height:1px; background:#dee2e6; pointer-events:none; z-index:1; }
+:is(#studyPlannerModal, .study-planner-surface) :is(.sp-assessment-wrap,.sp-practice-wrap)::after { content:''; position:absolute; left:0; right:0; bottom:0; height:1px; background:#dee2e6; pointer-events:none; z-index:1; }
