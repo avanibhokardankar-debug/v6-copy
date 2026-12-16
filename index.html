@@ -1651,6 +1651,7 @@
       margin-left: 8px !important; line-height: 1;
     }
     #rosterTable thead th:nth-child(2) { text-align: center !important; }
+    #assessmentsTable thead .course-sort-label,
     #courseTable thead .course-sort-label {
       display: inline-flex; position: relative; align-items: center; justify-content: center;
       width: max-content; padding-inline: 20px; white-space: nowrap;
@@ -1661,6 +1662,47 @@
     }
     #courseTable thead th:first-child .course-sort-label {
       padding-left: 0; justify-content: flex-start;
+    }
+    /* Interactive Lessons: heavier disclosure chevrons reveal on interaction, not sort indicators. */
+    #assessmentsTable thead .course-activity-menu-trigger,
+    #courseTable thead .course-activity-menu-trigger {
+      padding-block: 0; padding-inline: 22px; border: 0; background: transparent;
+      font-size: 14px !important; font-weight: 400 !important; line-height: 21px;
+      color: var(--bs-secondary-color, #6c757d); text-decoration: none;
+    }
+    /* Practice tests are primary single-row headings, but share the activity disclosure menu. */
+    #assessmentsTable thead .course-activity-menu-trigger,
+    #courseTable[data-activity="practice"] thead .course-activity-menu-trigger {
+      font-size: 16px !important; font-weight: 600 !important; line-height: 24px;
+      color: var(--bs-body-color) !important;
+    }
+    #assessmentsTable thead .course-activity-menu-trigger > .course-activity-chevron,
+    #courseTable thead .course-activity-menu-trigger > .course-activity-chevron {
+      position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+      font-size: 14px; width: 14px; line-height: 1; margin: 0;
+      color: #6c757d; opacity: 0; pointer-events: none;
+    }
+    #assessmentsTable thead .course-activity-chevron::before,
+    #courseTable thead .course-activity-chevron::before {
+      -webkit-text-stroke: .65px currentColor;
+    }
+    #assessmentsTable thead th:is(:hover, :focus-within) .course-activity-chevron,
+    #courseTable thead th:is(:hover, :focus-within) .course-activity-chevron,
+    #assessmentsTable thead .course-activity-menu-trigger[aria-expanded="true"] > .course-activity-chevron,
+    #courseTable thead .course-activity-menu-trigger[aria-expanded="true"] > .course-activity-chevron {
+      opacity: 1;
+    }
+    @media (hover: none) {
+      #assessmentsTable thead .course-activity-chevron,
+      #courseTable thead .course-activity-chevron { opacity: 1; }
+    }
+    #assessmentsTable thead .course-activity-menu-trigger:focus-visible,
+    #courseTable thead .course-activity-menu-trigger:focus-visible {
+      outline: 2px solid var(--bs-primary); outline-offset: 2px;
+    }
+    #assessmentsTable thead .course-activity-menu-trigger[aria-expanded="true"] > .course-activity-chevron,
+    #courseTable thead .course-activity-menu-trigger[aria-expanded="true"] > .course-activity-chevron {
+      transform: translateY(-50%) rotate(180deg);
     }
     svg text.score-dial-value { font-weight: 500 !important; }
     /* Shared primary table-data role; secondary roles retain their own tokens. */
@@ -14908,6 +14950,8 @@
     <!-- ========== ASSESSMENTS PANEL (100% BOOTSTRAP 5.3) ========== -->
     <div id="assessmentsPanel" class="d-none">
 
+      <span class="visually-hidden" id="assessmentScheduleStatus" role="status" aria-live="polite"></span>
+
       <!-- Assessments Table Card with Horizontal Scroll -->
       <div class="card shadow-sm border rounded-1 mb-4 bg-white overflow-hidden">
         <div class="table-responsive">
@@ -15760,6 +15804,48 @@
           <button type="button" class="btn fs-6 btn-outline-primary px-3 m-0 rounded-1" data-bs-dismiss="modal">Close</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Schedule an assessment for an individual learner -->
+  <div class="modal fade ag-modal" id="assignAssessmentModal" tabindex="-1" aria-labelledby="assignAssessmentTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <form class="modal-content shadow border-0 rounded-1" id="assignAssessmentForm" novalidate onsubmit="submitAssessmentSchedule(event)">
+        <div class="modal-header border-bottom rounded-top-1">
+          <h5 class="modal-title text-dark mb-0" id="assignAssessmentTitle">Assign Assessment</h5>
+          <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label" for="assignAssessmentSelect">Assessments</label>
+            <select class="form-select rounded-1" id="assignAssessmentSelect" required onchange="loadAssessmentSchedule()">
+              <option value="">Select an option</option>
+            </select>
+            <div class="invalid-feedback">Select an assessment.</div>
+          </div>
+          <div class="row g-2">
+            <div class="col-12 col-md-4">
+              <label class="form-label" for="assignAssessmentStart">Start Date</label>
+              <input class="form-control rounded-1" type="date" id="assignAssessmentStart" required oninput="validateAssessmentScheduleDates()">
+              <div class="invalid-feedback">Enter a valid start date.</div>
+            </div>
+            <div class="col-12 col-md-4">
+              <label class="form-label" for="assignAssessmentEnd">End Date</label>
+              <input class="form-control rounded-1" type="date" id="assignAssessmentEnd" required oninput="validateAssessmentScheduleDates()">
+              <div class="invalid-feedback">End date must be on or after the start date.</div>
+            </div>
+            <div class="col-12 col-md-4">
+              <label class="form-label" for="assignAssessmentDuration">Time Allowed (in Minutes)</label>
+              <input class="form-control rounded-1" type="number" id="assignAssessmentDuration" min="1" step="1" value="120" required>
+              <div class="invalid-feedback">Enter a positive whole number of minutes.</div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-top justify-content-end rounded-bottom-1">
+          <button type="button" class="btn btn-outline-primary rounded-1 shadow-none" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary rounded-1 shadow-none">Assign</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -18699,13 +18785,20 @@
     window._currentAnalyticsReport = null;
 
     let mergedAnalyticsSubTab = 'section-wise'; // 'section-wise' | 'question-wise'
+    let courseActivityAnalysisContext = null;
 
     function switchMergedAnalyticsSubTab(tab) {
       mergedAnalyticsSubTab = tab;
       renderMergedTestAnalysisReport();
     }
 
-    function selectAnalyticsReport(reportKey) {
+    function selectAnalyticsReport(reportKey, options = {}) {
+      courseActivityAnalysisContext = reportKey === 'test-analysis' && ['Quiz', 'Lab'].includes(options.courseAnalysisActivity) && Number.isInteger(options.courseAnalysisLessonIndex)
+        ? {activity: options.courseAnalysisActivity, lessonIndex: options.courseAnalysisLessonIndex}
+        : reportKey === 'test-analysis' && options.courseAnalysisActivity === 'Practice' && dedicatedPracticeTestsList.some(test => test.id === options.courseAnalysisTestId)
+          ? {activity: 'Practice', testId: options.courseAnalysisTestId}
+          : reportKey === 'test-analysis' && options.courseAnalysisActivity === 'Assessment' && courseAssessmentsList.some(test => test.key === options.courseAnalysisTestId)
+            ? {activity: 'Assessment', testId: options.courseAnalysisTestId} : null;
       if (window._currentAnalyticsReport === 'proctoring' && reportKey !== 'proctoring') {
         stopProctoringCountdownUpdates();
         detachProctoringViewerStreams();
@@ -20725,6 +20818,10 @@
       const container = document.getElementById('analyticsContentArea');
       if (!container) return;
       container.classList.add('test-analysis-report');
+      if (courseActivityAnalysisContext) {
+        renderCourseActivityTestAnalysis(container, courseActivityAnalysisContext.activity, courseActivityAnalysisContext.testId ?? courseActivityAnalysisContext.lessonIndex);
+        return;
+      }
 
       // In deep dive mode on Question Wise?
       if (mergedAnalyticsSubTab === 'question-wise' && testAnalysisState.activeDeepDiveItemId) {
@@ -27347,6 +27444,7 @@
         const totalItems = 29;
         const correctCount = Math.round((val / 100) * totalItems);
         const incorrectCount = 0;
+        const unattemptedCount = totalItems - correctCount - incorrectCount;
 
         const cards = [
           { id: 1, term: 'World Wide Web', status: 'correct' },
@@ -27394,7 +27492,7 @@
 
         let html = `
           <!-- KPI Metrics Row (100% Bootstrap 5.3, Mature Proportions, 4px radius) -->
-          <div class="row g-2 mb-3">
+          <div class="row g-3 mb-3" id="flashcardKpiRow">
             ${flashcardKpis.map(kpi => `
               <div class="col-6 col-sm-3">
                 <div class="card border border-light-subtle rounded-1 bg-white shadow-sm h-100 position-relative overflow-hidden">
@@ -27413,15 +27511,15 @@
             `).join('')}
           </div>
 
-          <!-- Filter Pills with 4px radius -->
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <div class="btn-group btn-group-sm" id="cardFilterButtons" role="group">
-              <button type="button" class="btn btn-primary rounded-1 me-1 shadow-none fs-6" id="cardFilter_all" onclick="filterDrilldownCards('all')">All</button>
-              <button type="button" class="btn btn-outline-secondary bg-white text-secondary rounded-1 me-1 shadow-none fs-6" id="cardFilter_correct" onclick="filterDrilldownCards('correct')"><i class="bi bi-check2 me-1"></i>Correct</button>
-              <button type="button" class="btn btn-outline-secondary bg-white text-secondary rounded-1 me-1 shadow-none fs-6" id="cardFilter_incorrect" onclick="filterDrilldownCards('incorrect')"><i class="bi bi-x me-1"></i>Incorrect</button>
-              <button type="button" class="btn btn-outline-secondary bg-white text-secondary rounded-1 shadow-none fs-6" id="cardFilter_unattempted" onclick="filterDrilldownCards('unattempted')">Unattempted</button>
+          <!-- Independent filter buttons with 8px spacing -->
+          <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+            <div class="d-flex flex-wrap gap-2" id="cardFilterButtons" role="group" aria-label="Filter flashcards">
+              <button type="button" class="btn btn-sm btn-primary rounded-1 shadow-none fs-6 text-nowrap" id="cardFilter_all" onclick="filterDrilldownCards('all')">All (${totalItems})</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary bg-white text-secondary rounded-1 shadow-none fs-6 text-nowrap" id="cardFilter_correct" onclick="filterDrilldownCards('correct')"><i class="bi bi-check2 me-1" aria-hidden="true"></i>Correct (${correctCount})</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary bg-white text-secondary rounded-1 shadow-none fs-6 text-nowrap" id="cardFilter_incorrect" onclick="filterDrilldownCards('incorrect')"><i class="bi bi-x me-1" aria-hidden="true"></i>Incorrect (${incorrectCount})</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary bg-white text-secondary rounded-1 shadow-none fs-6 text-nowrap" id="cardFilter_unattempted" onclick="filterDrilldownCards('unattempted')"><i class="bi bi-eye-slash me-1" aria-hidden="true"></i>Unattempted (${unattemptedCount})</button>
             </div>
-            <span class="text-secondary small"><i class="bi bi-bookmark text-primary fs-5"></i></span>
+            <span class="text-secondary small flex-shrink-0"><i class="bi bi-bookmark text-primary fs-5"></i></span>
           </div>
 
           <!-- Cards List directly matching reference screenshot with 4px radius -->
@@ -27502,12 +27600,12 @@
                           <i class="bi bi-three-dots-vertical"></i>
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end shadow border rounded-1 p-1 small">
-                          <li><button type="button" class="dropdown-item fs-6 rounded-1 py-2 px-2" onclick="alert('Result preview is not connected yet.')">Result</button></li>
-                          <li><button type="button" class="dropdown-item fs-6 disabled rounded-1 py-2 px-2" disabled aria-disabled="true">Review &amp; Feedback</button></li>
+                          <li><button type="button" class="dropdown-item fs-6 rounded-1 py-2 px-2" onclick="alert('Result preview is not connected yet.')"><i class="bi bi-bar-chart-line me-2 text-secondary" aria-hidden="true"></i>Result</button></li>
+                          <li><button type="button" class="dropdown-item fs-6 rounded-1 py-2 px-2" onclick="alert('Proctoring results are not available for this attempt in the preview.')"><i class="bi bi-shield-check me-2 text-secondary" aria-hidden="true"></i>Proctoring Result</button></li>
                           <li><hr class="dropdown-divider my-1"></li>
-                          <li><button type="button" class="dropdown-item fs-6 rounded-1 py-2 px-2" onclick="alert('Review preview is not connected yet.')">Review</button></li>
+                          <li><button type="button" class="dropdown-item fs-6 rounded-1 py-2 px-2" onclick="alert('Review preview is not connected yet.')"><i class="bi bi-eye me-2 text-secondary" aria-hidden="true"></i>Review</button></li>
                           <li><hr class="dropdown-divider my-1"></li>
-                          <li><button type="button" class="dropdown-item fs-6 rounded-1 py-2 px-2" onclick="alert('Preview only: deleting a test requires a connected service. No test has been deleted.')">Delete Test</button></li>
+                          <li><button type="button" class="dropdown-item fs-6 rounded-1 py-2 px-2" onclick="alert('Preview only: deleting a test requires a connected service. No test has been deleted.')"><i class="bi bi-trash me-2 text-secondary" aria-hidden="true"></i>Delete Test</button></li>
                         </ul>
                       </div>
                     </div>
@@ -27531,12 +27629,12 @@
                           <i class="bi bi-three-dots-vertical"></i>
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end shadow border rounded-1 p-1 small">
-                          <li><button type="button" class="dropdown-item fs-6 rounded-1 py-2 px-2" onclick="alert('Result preview is not connected yet.')">Result</button></li>
-                          <li><button type="button" class="dropdown-item fs-6 disabled rounded-1 py-2 px-2" disabled aria-disabled="true">Review &amp; Feedback</button></li>
+                          <li><button type="button" class="dropdown-item fs-6 rounded-1 py-2 px-2" onclick="alert('Result preview is not connected yet.')"><i class="bi bi-bar-chart-line me-2 text-secondary" aria-hidden="true"></i>Result</button></li>
+                          <li><button type="button" class="dropdown-item fs-6 rounded-1 py-2 px-2" onclick="alert('Proctoring results are not available for this attempt in the preview.')"><i class="bi bi-shield-check me-2 text-secondary" aria-hidden="true"></i>Proctoring Result</button></li>
                           <li><hr class="dropdown-divider my-1"></li>
-                          <li><button type="button" class="dropdown-item fs-6 rounded-1 py-2 px-2" onclick="alert('Review preview is not connected yet.')">Review</button></li>
+                          <li><button type="button" class="dropdown-item fs-6 rounded-1 py-2 px-2" onclick="alert('Review preview is not connected yet.')"><i class="bi bi-eye me-2 text-secondary" aria-hidden="true"></i>Review</button></li>
                           <li><hr class="dropdown-divider my-1"></li>
-                          <li><button type="button" class="dropdown-item fs-6 rounded-1 py-2 px-2" onclick="alert('Preview only: deleting a test requires a connected service. No test has been deleted.')">Delete Test</button></li>
+                          <li><button type="button" class="dropdown-item fs-6 rounded-1 py-2 px-2" onclick="alert('Preview only: deleting a test requires a connected service. No test has been deleted.')"><i class="bi bi-trash me-2 text-secondary" aria-hidden="true"></i>Delete Test</button></li>
                         </ul>
                       </div>
                     </div>
@@ -28770,17 +28868,13 @@
       // Standard Practice Tests Sub-Columns (Clean Single Header Line)
       standardTests.forEach((test, idx) => {
         const sepCls = idx === 0 ? 'border-start' : '';
-        h1 += `<th class="py-2 px-2 text-center bg-body-secondary border-bottom ${sepCls}" role="button" onclick="sortPracticeStudents('${test.id}')" title="Click to sort roster by ${test.shortTitle}">
-          <div class="fw-semibold text-dark text-nowrap" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="${test.fullTitle}">${test.shortTitle}</div>
-        </th>`;
+        h1 += renderPracticeTestHeader(test, sepCls);
       });
 
       // Customized Tests Sub-Columns (Clean Single Header Line)
       customTests.forEach((test, idx) => {
         const sepCls = idx === 0 ? 'border-start' : '';
-        h1 += `<th class="py-2 px-2 text-center bg-body-secondary border-bottom ${sepCls}" role="button" onclick="sortPracticeStudents('${test.id}')" title="Click to sort roster by ${test.shortTitle}">
-          <div class="fw-semibold text-dark text-nowrap" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="${test.fullTitle}">${test.shortTitle}</div>
-        </th>`;
+        h1 += renderPracticeTestHeader(test, sepCls);
       });
 
       h1 += `<th class="py-2 text-center pe-3 align-middle border-start border-bottom bg-body-secondary"></th></tr>`;
@@ -28884,6 +28978,9 @@
 
       tbody.innerHTML = bodyHTML;
       syncCourseTablePresentation();
+      document.querySelectorAll('#courseTableHead .course-activity-menu-trigger').forEach(el => {
+        new bootstrap.Dropdown(el, { popperConfig: { strategy: 'fixed' } });
+      });
 
       // Re-initialize all tooltips
       const tooltipTriggerList = [].slice.call(document.querySelectorAll('#courseTable [data-bs-toggle="tooltip"]'));
@@ -29546,6 +29643,154 @@
       });
     }
 
+    const courseActivityMenuTypes = ['Read', 'Card', 'Quiz', 'Checks', 'Lab'];
+
+    function courseActivityMenuId(subType, lessonIndex) {
+      return 'course-activity-menu-' + (lessonIndex === -1 ? 'overall' : lessonIndex) + '-' + subType.toLowerCase();
+    }
+
+    function renderCourseActivityHeader(subType, lessonIndex, separatorClass = '', type = 'lesson') {
+      const label = subColLabels[subType] || subType;
+      const classes = 'py-2 px-2 text-center bg-body-secondary ' + separatorClass;
+      if (type !== 'lesson' || !courseActivityMenuTypes.includes(subType)) {
+        return `<th class="${classes}" role="button" onclick="sortCourseActivity('${subType}', ${lessonIndex})" title="Sort by ${lessonIndex === -1 ? 'overall ' : ''}${label}">
+          <div class="text-secondary small fw-normal text-nowrap">${label}</div>
+        </th>`;
+      }
+      const id = courseActivityMenuId(subType, lessonIndex);
+      const context = lessonIndex === -1 ? 'Overall' : courseActivityLabels.lesson[lessonIndex];
+      const displayLabel = subType === 'Read' ? 'Read' : label;
+      const sortState = tableSortAria({key: courseSortCol, dir: courseSortDir}, 'activity:' + lessonIndex + ':' + subType);
+      return renderCourseHeaderMenu({
+        id, label: displayLabel, context: context + ' — ' + displayLabel, classes, sortState,
+        rankAction: "rankCourseActivity('" + subType + "', " + lessonIndex + ")",
+        analysisAction: ['Quiz', 'Lab'].includes(subType) ? "openCourseActivityTestAnalysis('" + subType + "', " + lessonIndex + ")" : null
+      });
+    }
+
+    function renderCourseHeaderMenu({id, label, context, classes, sortState, rankAction, analysisAction, fullTitle}) {
+      return `<th class="${classes}" aria-sort="${sortState}">
+        <div class="dropdown d-inline-block">
+          <button type="button" id="${id}" class="btn btn-link course-sort-label course-activity-menu-trigger text-secondary shadow-none" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="${escapeHtml(context + ' actions')}"${fullTitle ? ' title="' + escapeHtml(fullTitle) + '"' : ''}>
+            <span>${escapeHtml(label)}</span><i class="bi bi-chevron-down course-activity-chevron" aria-hidden="true"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end p-0 shadow-lg border rounded-1 overflow-hidden" aria-labelledby="${id}">
+            <li><button type="button" class="dropdown-item py-2 px-3" onclick="${escapeHtml(rankAction)}"><i class="bi bi-sort-down me-2 text-secondary" aria-hidden="true"></i>Rank</button></li>
+            ${analysisAction ? `<li><button type="button" class="dropdown-item py-2 px-3" onclick="${escapeHtml(analysisAction)}"><i class="bi bi-bar-chart-line me-2 text-secondary" aria-hidden="true"></i>Test Analysis</button></li>` : ''}
+          </ul>
+        </div>
+      </th>`;
+    }
+
+    function practiceTestMenuId(testId) {
+      return 'course-practice-menu-' + testId;
+    }
+
+    function renderPracticeTestHeader(test, separatorClass = '') {
+      return renderCourseHeaderMenu({
+        id: practiceTestMenuId(test.id), label: test.shortTitle, context: test.fullTitle, fullTitle: test.fullTitle,
+        classes: 'py-2 px-2 text-center bg-body-secondary border-bottom ' + separatorClass,
+        sortState: tableSortAria({key: currentPracticeSortCol, dir: currentPracticeSortDir}, test.id),
+        rankAction: "rankPracticeTest('" + test.id + "')",
+        analysisAction: "openPracticeTestAnalysis('" + test.id + "')"
+      });
+    }
+
+    function rankPracticeTest(testId) {
+      if (!dedicatedPracticeTestsList.some(test => test.id === testId)) return;
+      const trigger = document.getElementById(practiceTestMenuId(testId));
+      if (trigger) bootstrap.Dropdown.getInstance(trigger)?.hide();
+      currentPracticeSortCol = testId;
+      currentPracticeSortDir = 'desc';
+      renderSortedCourseRows(renderPracticeMatrixTable);
+      document.getElementById(practiceTestMenuId(testId))?.focus({preventScroll:true});
+    }
+
+    function openPracticeTestAnalysis(testId) {
+      if (!dedicatedPracticeTestsList.some(test => test.id === testId)) return;
+      const trigger = document.getElementById(practiceTestMenuId(testId));
+      if (trigger) bootstrap.Dropdown.getInstance(trigger)?.hide();
+      selectAnalyticsReport('test-analysis', {courseAnalysisActivity: 'Practice', courseAnalysisTestId: testId});
+    }
+
+    function isCourseLessonIndex(lessonIndex) {
+      return Number.isInteger(lessonIndex) && lessonIndex >= -1 && lessonIndex < courseActivityLabels.lesson.length;
+    }
+
+    function closeCourseActivityMenu(subType, lessonIndex) {
+      const trigger = document.getElementById(courseActivityMenuId(subType, lessonIndex));
+      if (trigger) bootstrap.Dropdown.getInstance(trigger)?.hide();
+    }
+
+    function rankCourseActivity(subType, lessonIndex) {
+      if (!courseActivityMenuTypes.includes(subType) || !isCourseLessonIndex(lessonIndex)) return;
+      closeCourseActivityMenu(subType, lessonIndex);
+      courseSortCol = 'activity:' + lessonIndex + ':' + subType;
+      courseSortDir = 'desc';
+      renderSortedCourseRows(() => renderCourseTable('lesson'));
+      document.getElementById(courseActivityMenuId(subType, lessonIndex))?.focus({preventScroll:true});
+    }
+
+    function openCourseActivityTestAnalysis(subType, lessonIndex) {
+      if (!['Quiz', 'Lab'].includes(subType) || !isCourseLessonIndex(lessonIndex)) return;
+      closeCourseActivityMenu(subType, lessonIndex);
+      // Course lessons and the standalone 33-lesson Analytics sample are different datasets.
+      selectAnalyticsReport('test-analysis', {courseAnalysisActivity: subType, courseAnalysisLessonIndex: lessonIndex});
+    }
+
+    function getCourseActivityAnalysisRows(subType, lessonIndex) {
+      if (!['Quiz', 'Lab'].includes(subType) || !isCourseLessonIndex(lessonIndex)) return [];
+      const indexes = lessonIndex === -1 ? courseActivityLabels.lesson.map((_, index) => index) : [lessonIndex];
+      return indexes.map(index => {
+        const scores = courseStudents.map(student => getCourseSortValue(student, 'activity:' + index + ':' + subType)).filter(score => score !== null);
+        return {
+          lessonIndex: index,
+          lesson: courseActivityLabels.lesson[index],
+          learners: courseStudents.length,
+          attempted: scores.length,
+          average: scores.length ? Math.round(scores.reduce((sum, score) => sum + score, 0) / scores.length) : null
+        };
+      });
+    }
+
+    function renderCourseActivityTestAnalysis(container, subType, lessonIndex) {
+      const isPractice = subType === 'Practice';
+      const isAssessment = subType === 'Assessment';
+      const isTest = isPractice || isAssessment;
+      const practiceTest = isPractice ? dedicatedPracticeTestsList.find(test => test.id === lessonIndex) : null;
+      const assessment = isAssessment ? courseAssessmentsList.find(test => test.key === lessonIndex) : null;
+      const practiceStats = practiceTest ? getPracticeTestClassAvg(practiceTest.id) : null;
+      const assessmentStats = assessment ? getClassAverageStat(courseStudents.map(stu => getStudentAssessmentScore(stu, assessment.key))) : null;
+      const rows = isAssessment
+        ? (assessment ? [{lesson: assessment.title, learners: courseStudents.length, attempted: assessmentStats.count, average: assessmentStats.average}] : [])
+        : isPractice
+          ? (practiceTest ? [{lesson: practiceTest.shortTitle, learners: practiceStats.total, attempted: practiceStats.count, average: practiceStats.count ? practiceStats.avg : null}] : [])
+          : getCourseActivityAnalysisRows(subType, lessonIndex);
+      const activityLabel = isAssessment ? 'Assessment' : isPractice ? 'Practice Test' : subType === 'Lab' ? 'Labs' : 'Interactive Quiz';
+      const scoreLabel = isAssessment ? 'assessment' : isPractice ? 'practice test' : subType === 'Lab' ? 'lab' : 'quiz';
+      const detailLabel = isAssessment ? 'Question-level assessment results' : isPractice ? 'Question-level practice test results' : subType === 'Lab' ? 'Item-level lab results' : 'Question-level quiz results';
+      const scope = isTest ? (assessment?.title || practiceTest?.fullTitle || 'Selected test') : lessonIndex === -1 ? 'Overall — All lessons' : (rows[0]?.lesson || 'Selected lesson');
+      container.innerHTML = `
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+          <div><h4 class="fs-5 fw-semibold text-dark mb-0">Test Analysis</h4><p class="text-secondary small mb-0 mt-1">${activityLabel} · Course</p></div>
+          <button type="button" class="btn btn-outline-primary rounded-1 px-3" onclick="switchMainTab('${isAssessment ? 'assessments' : 'course'}')">Back to ${isAssessment ? 'Assessments' : 'Course'}</button>
+        </div>
+        <div class="card border rounded-1 p-3 mb-3 bg-white">
+          <div class="text-secondary small mb-1">${isTest ? 'Test' : 'Item / Lesson'}</div>
+          <div class="text-dark fw-semibold">${escapeHtml(scope)}</div>
+        </div>
+        <div class="card border rounded-1 bg-white mb-3 overflow-hidden">
+          <div class="table-responsive">
+            <table class="table course-report-table align-middle mb-0">
+              <caption class="visually-hidden">${activityLabel} scores for the current Course roster</caption>
+              <thead class="table-light"><tr><th scope="col" class="py-2 px-3">${isTest ? 'Test' : 'Lesson'}</th><th scope="col" class="text-center py-2 px-3">Learners attempted</th><th scope="col" class="text-center py-2 px-3">Average score</th></tr></thead>
+              <tbody>${rows.map(row => `<tr><td class="py-2 px-3">${escapeHtml(row.lesson)}</td><td class="text-center py-2 px-3">${row.attempted} / ${row.learners}</td><td class="text-center py-2 px-3">${row.average === null ? '<span class="text-secondary">Not attempted</span>' : makeMetricDonut(row.average)}</td></tr>`).join('')}</tbody>
+            </table>
+          </div>
+        </div>
+        <div class="alert alert-info mb-3" role="status">${detailLabel} are not available for this Course in the preview. The summary uses the same ${scoreLabel} scores and learners as the ${isAssessment ? "Assessments" : "Course"} report.</div>`;
+    }
+
     function renderCourseTable(type) {
       type = type || currentActivity;
       const courseTable = document.getElementById('courseTable');
@@ -29632,18 +29877,15 @@
       labels.forEach((label, lessonIndex) => {
         subCols.forEach((s, si) => {
           const sepCls = si === 0 ? 'border-start' : '';
-          h2 += `<th class="py-2 px-2 text-center bg-body-secondary ${sepCls}" role="button" onclick="sortCourseActivity('${s}', ${lessonIndex})" title="Sort by ${subColLabels[s] || s}">
-            <div class="text-secondary small fw-normal text-nowrap">${subColLabels[s] || s}</div>
-          </th>`;
+          h2 += renderCourseActivityHeader(s, lessonIndex, sepCls, type);
         });
       });
       subCols.forEach((s, si) => {
         const sepCls = si === 0 ? 'border-start' : '';
-        h2 += `<th class="py-2 px-2 text-center bg-body-secondary ${sepCls}" role="button" onclick="sortCourseActivity('${s}', -1)" title="Sort by overall ${subColLabels[s] || s}">
-          <div class="text-secondary small fw-normal text-nowrap">${subColLabels[s] || s}</div>
-        </th>`;
+        h2 += renderCourseActivityHeader(s, -1, sepCls, type);
       });
-      h2 += `</tr>`;
+      // Keep the dedicated actions track separate from the final Overall activity.
+      h2 += `<th class="py-2 text-center align-middle border-start bg-body-secondary" aria-label="Actions" style="border-top: 0 !important;"></th></tr>`;
 
       thead.innerHTML = h1 + h2;
 
@@ -30681,8 +30923,8 @@
 
       const selected = new Set(Array.from(tbody.querySelectorAll('.assessment-row-check:checked')).map(cb => cb.value));
       thead.className = 'table-light text-secondary border-bottom';
-      document.getElementById('assessmentsTableColumns').innerHTML = '<col class="ag-identity-col">' + '<col class="ag-metric-col">'.repeat(courseAssessmentsList.length);
-      document.getElementById('assessmentsTable').style.minWidth = (300 + courseAssessmentsList.length * 160) + 'px';
+      document.getElementById('assessmentsTableColumns').innerHTML = '<col class="ag-identity-col">' + '<col class="ag-metric-col">'.repeat(courseAssessmentsList.length) + '<col class="ag-actions-col">';
+      document.getElementById('assessmentsTable').style.minWidth = (300 + courseAssessmentsList.length * 192 + 48) + 'px';
 
       // Table Header: Master Checkbox + Name, followed by Assessment columns
       let headHTML = `<tr>
@@ -30725,25 +30967,16 @@
         </th>`;
 
       courseAssessmentsList.forEach(test => {
-        headHTML += `
-          <th aria-sort="${assessmentActiveSort?.key===test.key?(assessmentActiveSort.dir==='asc'?'ascending':'descending'):'none'}" class="py-2 px-3 text-center align-middle bg-body-secondary border-start fw-semibold text-dark text-nowrap">
-            <div class="dropdown d-inline-block">
-              <button class="btn btn-link text-dark fw-semibold text-decoration-none p-0 shadow-none d-inline-flex align-items-center gap-2 fs-6 ag-sort-button" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                <span class="ag-column-title" title="${escapeHtml(test.title)}">${escapeHtml(test.title)}</span>
-                ${tableSortIcon(assessmentActiveSort,test.key)}
-              </button>
-              <ul class="dropdown-menu shadow border rounded-1 p-1 small">
-                <li><h6 class="dropdown-header small text-uppercase fw-bold text-secondary">${test.title}</h6></li>
-                <li><a class="dropdown-item py-1 rounded-1" href="javascript:void(0)" onclick="sortAssessmentsByColumn('${test.key}', 'desc')"><i class="bi bi-sort-down me-2 text-secondary"></i>Sort Highest First</a></li>
-                <li><a class="dropdown-item py-1 rounded-1" href="javascript:void(0)" onclick="sortAssessmentsByColumn('${test.key}', 'asc')"><i class="bi bi-sort-up me-2 text-secondary"></i>Sort Lowest First</a></li>
-                <li><hr class="dropdown-divider my-1"></li>
-                <li><a class="dropdown-item py-1 rounded-1" href="javascript:void(0)" onclick="alert('Exporting CSV for ${test.title}...')"><i class="bi bi-file-earmark-arrow-down me-2 text-secondary"></i>Export Assessment CSV</a></li>
-              </ul>
-            </div>
-          </th>`;
+        headHTML += renderCourseHeaderMenu({
+          id: 'assessment-test-menu-' + test.key, label: test.title, context: test.title, fullTitle: test.title,
+          classes: 'py-2 px-2 text-center align-middle bg-body-secondary border-start fw-semibold text-dark text-nowrap',
+          sortState: tableSortAria(assessmentActiveSort, test.key),
+          rankAction: "rankAssessment('" + test.key + "')",
+          analysisAction: "openAssessmentTestAnalysis('" + test.key + "')"
+        });
       });
 
-      headHTML += `</tr>`;
+      headHTML += `<th class="ag-actions-cell border-start" scope="col" aria-label="Actions"></th></tr>`;
       thead.innerHTML = headHTML;
 
       // Class average row, calculated only from learners with a submitted score.
@@ -30758,7 +30991,7 @@
         const scores = courseStudents.map(stu => getStudentAssessmentScore(stu, test.key));
         bodyHTML += renderClassAverageMetricCell(scores, 'py-2 px-3 text-center border-start');
       });
-      bodyHTML += `</tr>`;
+      bodyHTML += `<td class="ag-actions-cell border-start"></td></tr>`;
 
       // Learner rows
       getSortedLearnerRows(assessmentActiveSort?.key, assessmentActiveSort?.dir, (stu,key) => key === 'name' ? stu.name : displaySortScore(getStudentAssessmentScore(stu,key))).forEach(({stu, si}, rowIndex) => {
@@ -30797,7 +31030,20 @@
             </td>`;
         });
 
-        row += `</tr>`;
+        row += `<td class="ag-actions-cell text-center border-start align-middle">
+          <div class="dropdown">
+            <button class="btn btn-sm btn-link text-secondary p-1 text-decoration-none border-0 lh-1 shadow-none"
+              id="assessment-row-menu-${si}" type="button" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}'
+              aria-expanded="false" aria-label="Assessment actions for ${escapeHtml(stu.name)}" title="Assessment options">
+              <i class="bi bi-three-dots-vertical" aria-hidden="true"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end p-0 shadow-lg border rounded-1 overflow-hidden" aria-labelledby="assessment-row-menu-${si}">
+              <li><button type="button" class="dropdown-item py-2 px-3" onclick="openAssignAssessmentModal(${si})">
+                <i class="bi bi-calendar-event me-2 text-secondary" aria-hidden="true"></i>Schedule Assessment
+              </button></li>
+            </ul>
+          </div>
+        </td></tr>`;
         bodyHTML += row;
       });
 
@@ -30852,6 +31098,21 @@
     function sortAssessmentsByColumn(key, dir) {
       assessmentActiveSort = {key,dir};
       renderAssessmentsTable();
+    }
+
+    function rankAssessment(key) {
+      if (!courseAssessmentsList.some(test => test.key === key)) return;
+      const trigger = document.getElementById('assessment-test-menu-' + key);
+      if (trigger) bootstrap.Dropdown.getInstance(trigger)?.hide();
+      sortAssessmentsByColumn(key, 'desc');
+      document.getElementById('assessment-test-menu-' + key)?.focus({preventScroll:true});
+    }
+
+    function openAssessmentTestAnalysis(key) {
+      if (!courseAssessmentsList.some(test => test.key === key)) return;
+      const trigger = document.getElementById('assessment-test-menu-' + key);
+      if (trigger) bootstrap.Dropdown.getInstance(trigger)?.hide();
+      selectAnalyticsReport('test-analysis', {courseAnalysisActivity:'Assessment', courseAnalysisTestId:key});
     }
 
     // Safely initialize roster table and course table after all constants are declared

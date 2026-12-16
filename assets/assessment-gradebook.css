@@ -46,10 +46,10 @@
 
 /* Explicit column geometry prevents content-driven expansion. */
 #assessmentsTable,#gradebookTable { table-layout:fixed; width:100%; }
-#assessmentsTable { min-width:1260px; }
+#assessmentsTable { min-width:1500px; }
 #gradebookTable { min-width:2020px; }
 #assessmentsTable col.ag-identity-col,#gradebookTable col.ag-identity-col { width:300px; }
-#assessmentsTable col.ag-metric-col { width:160px; }
+#assessmentsTable col.ag-metric-col { width:192px; }
 #gradebookTable col.ag-total-col { width:120px; }
 #gradebookTable col.ag-metric-col { width:100px; }
 :is(#assessmentsTable,#gradebookTable) tbody > tr { height:60px; }
@@ -111,3 +111,17 @@
 #assessmentsTable thead th:not(:first-child) { padding-inline:4px !important; }
 #assessmentsTable thead th:not(:first-child) > .dropdown { max-width:100%; }
 #assessmentsTable thead th:not(:first-child) .ag-sort-button { max-width:100%; }
+
+/* Match the shared 48px row-action track without reducing any assessment score column. */
+#assessmentsTable col.ag-actions-col { width:48px; }
+#assessmentsTable :is(th,td).ag-actions-cell {
+  width:48px !important; min-width:48px !important; max-width:48px !important;
+  padding-inline:4px !important; text-align:center;
+}
+#assignAssessmentModal .modal-header { align-items:flex-start; }
+#assignAssessmentModal .modal-header .btn-close { margin-top:4px; margin-left:auto !important; }
+#assignAssessmentModal .modal-title { overflow-wrap:anywhere; min-width:0; padding-right:16px; }
+
+/* The same primary heading disclosure as Practice, reserving balanced icon slots. */
+#assessmentsTable .course-activity-menu-trigger { max-width:100%; }
+#assessmentsTable .course-activity-menu-trigger > span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }

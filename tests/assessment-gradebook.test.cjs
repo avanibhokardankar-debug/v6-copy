@@ -1,7 +1,7 @@
 const fs = require('fs'), vm = require('vm'), assert = require('node:assert/strict');
 const source = fs.readFileSync('index.html','utf8'), elements = new Map();
 const get = id => {
-  if (!elements.has(id)) elements.set(id,{style:{},innerHTML:'',querySelectorAll:()=>[]});
+  if (!elements.has(id)) elements.set(id,{style:{},innerHTML:'',querySelectorAll:()=>[],focus(){} });
   return elements.get(id);
 };
 const sortKeys = [...Array.from({length:6},(_, i)=>['lesson_'+i+'_card','lesson_'+i+'_quiz']).flat(),'post','testprep_A','testprep_B','testprep_C'];
@@ -17,7 +17,7 @@ const context = {
   clearReportPanelEmptyState(){}, refreshEmptyStatePreviewForActiveReport(){}, setReportPanelEmptyState(){},
   escapeHtml:value=>String(value), getStudentAssessmentScore:stu=>stu.score,
   makeMetricDonut:score=>`<span data-score="${score}"></span>`, renderClassAverageMetricCell:()=>'<td>Average</td>',
-  bootstrap:{Tooltip:{getOrCreateInstance(){}}},
+  bootstrap:{Tooltip:{getOrCreateInstance(){}},Dropdown:{getInstance:()=>({hide(){}})}},
   getStudentGradebookData:stu=>({items:Object.fromEntries(sortKeys.map(k=>[k,stu.score])),earnedPts:stu.score??0,maxPts:1600,pct:6,letter:'F'}),
   getClassAverageStat:()=>({count:1,average:100}),makeGradebookCell:(score,type,label,si)=>`<span data-test-index="${si}">${score}</span>`,
   bindBootstrapTooltipsWithin(){},updateGradebookKPICards(){},applyGradebookFilter(){}
@@ -27,6 +27,7 @@ const part=(start,end)=>source.slice(source.indexOf(start),source.indexOf(end,so
 vm.runInContext([
   part('    function compareTableSortValues(', '    function applyAdvanceFilters('),
   part('    function getGradebookSortValue(', '    function filterGradebookStatus('),
+  part('    function renderCourseHeaderMenu(', '    function practiceTestMenuId('),
   part('    function renderAssessmentsTable(', '    // Safely initialize roster')
 ].join('\n'), context);
 const rowNames=id=>[...get(id).innerHTML.matchAll(/<tr class="student-row" data-student="([^"]+)"/g)].map(m=>m[1]);
@@ -34,14 +35,16 @@ const initial=students.map(s=>s.name);
 const asc=['Zero Learner','High Learner','Missing Learner'], desc=['High Learner','Zero Learner','Missing Learner'];
 
 context.renderAssessmentsTable();
-assert.equal((get('assessmentsTableHead').innerHTML.match(/bi-caret-down-fill table-sort-icon/g)||[]).length,2);
-assert.match(get('assessmentsTableHead').innerHTML,/Sort Highest First/);
-assert.match(get('assessmentsTableHead').innerHTML,/Sort Lowest First/);
-assert.match(get('assessmentsTableHead').innerHTML,/Export Assessment CSV/);
+assert.equal((get('assessmentsTableHead').innerHTML.match(/bi-caret-down-fill table-sort-icon/g)||[]).length,1);
+assert.match(get('assessmentsTableHead').innerHTML,/bi-chevron-down course-activity-chevron/);
+assert.match(get('assessmentsTableHead').innerHTML,/>Rank<\/button>/);
+assert.match(get('assessmentsTableHead').innerHTML,/>Test Analysis<\/button>/);
+assert.doesNotMatch(get('assessmentsTableHead').innerHTML,/Sort Highest First|Sort Lowest First|Export Assessment CSV/);
 context.sortAssessmentsByColumn('exam','asc');
 assert.deepEqual(rowNames('assessmentsTableBody'),asc);
-assert.match(get('assessmentsTableHead').innerHTML,/bi-caret-up-fill table-sort-icon is-active-sort/);
-context.sortAssessmentsByColumn('exam','desc');
+assert.match(get('assessmentsTableHead').innerHTML,/aria-sort="ascending"/);
+context.rankAssessment('exam');
+context.rankAssessment('exam');
 assert.deepEqual(rowNames('assessmentsTableBody'),desc);
 assert.match(get('assessmentsTableBody').innerHTML, /data-student="High Learner"[\s\S]*?openAssessmentReport\(2, 'exam'\)/);
 context.sortAssessmentsByName();
@@ -74,7 +77,12 @@ assert.ok(get('gradebookTableBody').innerHTML.includes('ag-name'));
 assert.ok(get('gradebookTableBody').innerHTML.includes('ag-total'));
 assert.equal((get('gradebookTableColumns').innerHTML.match(/ag-metric-col/g)||[]).length,16);
 assert.equal((get('assessmentsTableColumns').innerHTML.match(/ag-metric-col/g)||[]).length,1);
-assert.equal(get('assessmentsTable').style.minWidth,'460px');
+assert.equal(get('assessmentsTable').style.minWidth,'540px');
+assert.equal((get('assessmentsTableColumns').innerHTML.match(/ag-actions-col/g)||[]).length,1);
+assert.match(get('assessmentsTableHead').innerHTML,/class="ag-actions-cell border-start" scope="col" aria-label="Actions"/);
+assert.equal((get('assessmentsTableBody').innerHTML.match(/>Schedule Assessment/g)||[]).length,students.length);
+assert.equal((get('assessmentsTableBody').innerHTML.match(/class="ag-actions-cell/g)||[]).length,students.length+1);
+assert.match(get('assessmentsTableBody').innerHTML,/data-student="High Learner"[\s\S]*?openAssignAssessmentModal\(2\)/);
 
 // Roster values must reflect the displayed dial/date, not stale data attributes.
 const cell=text=>({querySelector:()=>({textContent:text}),textContent:text});

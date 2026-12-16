@@ -14,3 +14,10 @@ for(const script of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi))
  if(!/\bsrc\s*=/.test(script[1]) && script[2].trim()) new vm.Script(script[2]);
 }
 console.log('Passed: shared Quiz modal wiring, assessment context, course context reset, empty state and script boundaries.');
+
+for (const [label,icon] of [['Result','bi-bar-chart-line'],['Proctoring Result','bi-shield-check'],['Review','bi-eye'],['Delete Test','bi-trash']]) {
+  const markup='<i class="bi '+icon+' me-2 text-secondary" aria-hidden="true"></i>'+label+'</button>';
+  assert.equal(html.split(markup).length-1,2,label+' has the same icon in both attempt menus');
+}
+assert.match(html,/onclick="alert\('Proctoring results are not available for this attempt in the preview\.'\)"><i class="bi bi-shield-check/);
+assert.doesNotMatch(html,/>Review &amp; Feedback<\/button>/);
