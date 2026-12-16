@@ -164,9 +164,9 @@
     #courseTable thead tr:nth-child(2)>th:first-child,
     #gradebookTable thead tr:first-child>th:first-child,
     #assessmentsTable thead tr:first-child>th:first-child {
-      width: 300px !important;
-      min-width: 300px !important;
-      max-width: 300px !important;
+      width: var(--learner-identity-width) !important;
+      min-width: var(--learner-identity-width) !important;
+      max-width: var(--learner-identity-width) !important;
       background-color: var(--bs-secondary-bg, #f8f9fa) !important;
       position: sticky;
       left: 0;
@@ -235,8 +235,8 @@
     #courseTable tbody td:first-child,
     #gradebookTable tbody td:first-child,
     #assessmentsTable tbody td:first-child {
-      width: 300px;
-      min-width: 300px;
+      width: var(--learner-identity-width);
+      min-width: var(--learner-identity-width);
       background-color: var(--bs-body-bg) !important;
       position: sticky;
       left: 0;
@@ -455,8 +455,8 @@
     #rosterTable thead>tr>th:first-child,
     #rosterTable tbody>tr>td:first-child:not([colspan]) {
       box-sizing: border-box;
-      width: 25% !important;
-      min-width: 250px !important;
+      width: var(--learner-identity-width) !important;
+      min-width: var(--learner-identity-width) !important;
       text-align: left !important;
       padding-left: 1rem !important;
       padding-right: 1rem !important;
@@ -1484,7 +1484,7 @@
     }
 
     /* Approved Roster roles, including dialogs opened from this screen. */
-    #rosterTable { min-width: 1240px; }
+    #rosterTable { min-width: 1300px; }
     #rosterTable thead th { font-size: 16px; font-weight: 600; }
     #rosterTable .badge.rounded-pill { font-weight: 400; }
     #rosterPanel .gb-kpi-card:focus-visible {
@@ -1586,14 +1586,14 @@
     }
     /* Standard individual checkbox appearance. Never target radios or toggle switches. */
     input.form-check-input[type="checkbox"]:not([role="switch"]):not(.form-switch input) {
-      width: 13px; height: 13px; flex-shrink: 0; border-width: 1px; border-radius: 2px;
+      width: var(--square-checkbox-size); height: var(--square-checkbox-size); box-sizing: border-box; flex: 0 0 auto; border-width: 1px; border-radius: 2px;
     }
     input.form-check-input[type="checkbox"]:not([role="switch"]):not(.form-switch input):not(:checked):not(:indeterminate) {
       border-color: #6c757d; background-color: var(--bs-white);
     }
     /* Learner header selection only: compact split checkbox and bulk-menu button. */
     .learner-bulk-control .learner-bulk-select {
-      width: 24px; height: 22px; cursor: pointer;
+      width: var(--learner-bulk-select-width); height: 22px; cursor: pointer;
     }
     .learner-bulk-control .learner-bulk-select > .form-check-input { cursor: pointer; }
     .learner-bulk-control .learner-bulk-trigger {
@@ -1617,7 +1617,7 @@
       width: auto !important;
     }
     #courseTable tbody td:first-child:not([colspan]) {
-      width: 300px !important; min-width: 300px !important; max-width: 300px !important;
+      width: var(--learner-identity-width) !important; min-width: var(--learner-identity-width) !important; max-width: var(--learner-identity-width) !important;
       box-sizing: border-box;
     }
     #courseTable tbody td:first-child > div > div { min-width: 0; overflow: hidden; }
@@ -1795,6 +1795,7 @@
   <link rel="stylesheet" href="assets/learner-activities.css">
   <link rel="stylesheet" href="assets/search-inputs.css">
   <link rel="stylesheet" href="assets/assessment-gradebook.css">
+  <link rel="stylesheet" href="assets/learner-identity.css">
   <link rel="stylesheet" href="assets/shared-menus.css">
   <link rel="stylesheet" href="assets/account-validation.css">
 </head>
@@ -2135,7 +2136,7 @@
                 <!-- 1. Checkbox + Caret + Learner name (Combined Single Sticky Column matching Course & Assessments) -->
                 <th
                   class="py-2 text-start ps-3 align-middle user-select-none position-sticky start-0 bg-body-secondary border-end z-2 shadow-sm text-nowrap fw-semibold text-dark"
-                  style="width: 25%; min-width: 250px;">
+                  style="width: var(--learner-identity-width); min-width: var(--learner-identity-width);">
                   <div class="d-flex align-items-center gap-2" style="height: 24px; min-height: 24px;">
                     <div class="learner-bulk-control d-inline-flex align-items-center flex-shrink-0 border border-secondary-subtle rounded-1 bg-white">
                       <label class="learner-bulk-select d-flex align-items-center justify-content-center m-0">
@@ -2272,19 +2273,23 @@
                 data-test-mode="no">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">1</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">JZ</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="jackie.zhang@example.com">
-                        Jackie Zhang
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">1</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">JZ</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="jackie.zhang@example.com">
+                          Jackie Zhang
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
 
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -2382,21 +2387,25 @@
                 data-test-mode="no">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">2</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">MS</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="maria.schneider@example.com">
-                        Maria Schneider
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
-                        <span
-                          class="badge bg-danger-subtle text-danger-emphasis border border-danger-subtle rounded-1 fw-normal p-1">At
-                          Risk</span>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">2</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">MS</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="maria.schneider@example.com">
+                          Maria Schneider
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                          <span
+                            class="badge bg-danger-subtle text-danger-emphasis border border-danger-subtle rounded-1 fw-normal p-1">At
+                            Risk</span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -2495,20 +2504,24 @@
                 data-login-date="2026-09-15" data-test-mode="no">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">3</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">TP</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="tim.paul@example.com">
-                        Tim Paul
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">3</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">TP</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="tim.paul@example.com">
+                          Tim Paul
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
 
 
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -2606,21 +2619,25 @@
                 data-login-date="2026-07-22" data-test-mode="yes">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">4</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">PC</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="prashant.c@example.com">
-                        Prashant Chaudhary
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">4</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">PC</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="prashant.c@example.com">
+                          Prashant Chaudhary
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
 
-                        <span
-                          class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle rounded-1 fw-normal p-1">Honors</span>
+                          <span
+                            class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle rounded-1 fw-normal p-1">Honors</span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -2719,22 +2736,26 @@
                 data-login-date="2026-09-15" data-test-mode="no">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">5</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">SJ</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="sarah.j@example.com">
-                        Sarah Jenkins
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
-                        <span
-                          class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-1 fw-normal p-1">Behind
-                          Schedule</span>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">5</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">SJ</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="sarah.j@example.com">
+                          Sarah Jenkins
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                          <span
+                            class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-1 fw-normal p-1">Behind
+                            Schedule</span>
 
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -2832,21 +2853,25 @@
                 data-test-mode="no">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">6</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">DK</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="david.kim@example.com">
-                        David Kim
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
-                        <span
-                          class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-1 fw-normal p-1">Fast
-                          Track</span>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">6</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">DK</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="david.kim@example.com">
+                          David Kim
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                          <span
+                            class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-1 fw-normal p-1">Fast
+                            Track</span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -2944,20 +2969,24 @@
                 data-test-mode="no">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">7</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">EW</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="emily.watson@example.com">
-                        Emily Watson
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
-                        <span
-                          class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle rounded-1 fw-normal p-1">Honors</span>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">7</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">EW</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="emily.watson@example.com">
+                          Emily Watson
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                          <span
+                            class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle rounded-1 fw-normal p-1">Honors</span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -3055,21 +3084,25 @@
                 data-login-date="2026-08-10" data-test-mode="no">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">8</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">MV</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="marcus.v@example.com">
-                        Marcus Vance
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
-                        <span
-                          class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-1 fw-normal p-1">Behind
-                          Schedule</span>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">8</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">MV</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="marcus.v@example.com">
+                          Marcus Vance
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                          <span
+                            class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-1 fw-normal p-1">Behind
+                            Schedule</span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -3167,20 +3200,24 @@
                 data-login-date="2026-09-15" data-test-mode="no">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">9</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">AP</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="aisha.patel@example.com">
-                        Aisha Patel
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">9</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">AP</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="aisha.patel@example.com">
+                          Aisha Patel
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
 
 
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -3278,19 +3315,23 @@
                 data-test-mode="no">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">10</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">CM</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="carlos.m@example.com">
-                        Carlos Mendez
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">10</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">CM</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="carlos.m@example.com">
+                          Carlos Mendez
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
 
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -3388,21 +3429,25 @@
                 data-test-mode="no">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">11</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">CD</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="chloe.dubois@example.com">
-                        Chloe Dubois
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
-                        <span
-                          class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-1 fw-normal p-1">Fast
-                          Track</span>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">11</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">CD</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="chloe.dubois@example.com">
+                          Chloe Dubois
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                          <span
+                            class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-1 fw-normal p-1">Fast
+                            Track</span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -3500,21 +3545,25 @@
                 data-test-mode="no">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">12</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">BT</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="brandon.t@example.com">
-                        Brandon Taylor
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
-                        <span
-                          class="badge bg-danger-subtle text-danger-emphasis border border-danger-subtle rounded-1 fw-normal p-1">At
-                          Risk</span>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">12</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">BT</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="brandon.t@example.com">
+                          Brandon Taylor
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                          <span
+                            class="badge bg-danger-subtle text-danger-emphasis border border-danger-subtle rounded-1 fw-normal p-1">At
+                            Risk</span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -3612,19 +3661,23 @@
                 data-test-mode="no">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">13</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">OB</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="olivia.b@example.com">
-                        Olivia Brooks
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">13</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">OB</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="olivia.b@example.com">
+                          Olivia Brooks
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
 
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -3722,19 +3775,23 @@
                 data-test-mode="no">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">14</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">NR</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="nathan.r@example.com">
-                        Nathan Rivera
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">14</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">NR</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="nathan.r@example.com">
+                          Nathan Rivera
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
 
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -3832,21 +3889,25 @@
                 data-login-date="2026-09-15" data-test-mode="no">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">15</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">SC</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="sophia.chen@example.com">
-                        Sophia Chen
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">15</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">SC</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="sophia.chen@example.com">
+                          Sophia Chen
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
 
-                        <span
-                          class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle rounded-1 fw-normal p-1">Honors</span>
+                          <span
+                            class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle rounded-1 fw-normal p-1">Honors</span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -3944,21 +4005,25 @@
                 data-estimated-date="2027-02-18" data-login-date="" data-test-mode="no">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">16</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">LO</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="liam.oc@example.com">
-                        Liam O'Connor
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
-                        <span
-                          class="badge bg-danger-subtle text-danger-emphasis border border-danger-subtle rounded-1 fw-normal p-1">At
-                          Risk</span>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">16</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">LO</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="liam.oc@example.com">
+                          Liam O'Connor
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                          <span
+                            class="badge bg-danger-subtle text-danger-emphasis border border-danger-subtle rounded-1 fw-normal p-1">At
+                            Risk</span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -4054,21 +4119,25 @@
                 data-test-mode="no">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">17</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">ML</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="maya.lin@example.com">
-                        Maya Lin
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
-                        <span
-                          class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-1 fw-normal p-1">Fast
-                          Track</span>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">17</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">ML</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="maya.lin@example.com">
+                          Maya Lin
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                          <span
+                            class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-1 fw-normal p-1">Fast
+                            Track</span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -4166,19 +4235,23 @@
                 data-test-mode="no">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">18</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">AH</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="alex.hayes@example.com">
-                        Alexander Hayes
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">18</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">AH</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="alex.hayes@example.com">
+                          Alexander Hayes
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
 
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -4277,19 +4350,23 @@
                 data-test-mode="no">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">19</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">FA</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="fatima.m@example.com">
-                        Fatima Al-Mansoor
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">19</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">FA</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="fatima.m@example.com">
+                          Fatima Al-Mansoor
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
 
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -4388,21 +4465,25 @@
                 data-login-date="2026-09-02" data-test-mode="no">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">20</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">EM</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="ethan.m@example.com">
-                        Ethan Morales
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
-                        <span
-                          class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-1 fw-normal p-1">Behind
-                          Schedule</span>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">20</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">EM</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="ethan.m@example.com">
+                          Ethan Morales
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                          <span
+                            class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-1 fw-normal p-1">Behind
+                            Schedule</span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -4500,20 +4581,24 @@
                 data-login-date="2026-09-15" data-test-mode="no">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">21</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">GK</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="grace.kelly@example.com">
-                        Grace Kelly
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">21</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">GK</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="grace.kelly@example.com">
+                          Grace Kelly
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
 
 
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -4611,19 +4696,23 @@
                 data-test-mode="no">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">22</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">LS</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="lucas.silva@example.com">
-                        Lucas Silva
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">22</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">LS</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="lucas.silva@example.com">
+                          Lucas Silva
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
 
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -4721,20 +4810,24 @@
                 data-test-mode="no">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">23</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">HS</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="hannah.scott@example.com">
-                        Hannah Scott
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
-                        <span
-                          class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle rounded-1 fw-normal p-1">Honors</span>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">23</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">HS</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="hannah.scott@example.com">
+                          Hannah Scott
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                          <span
+                            class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle rounded-1 fw-normal p-1">Honors</span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -4832,21 +4925,25 @@
                 data-test-mode="no">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">24</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">DV</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="daniel.v@example.com">
-                        Daniel Verma
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
-                        <span
-                          class="badge bg-danger-subtle text-danger-emphasis border border-danger-subtle rounded-1 fw-normal p-1">At
-                          Risk</span>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">24</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">DV</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="daniel.v@example.com">
+                          Daniel Verma
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                          <span
+                            class="badge bg-danger-subtle text-danger-emphasis border border-danger-subtle rounded-1 fw-normal p-1">At
+                            Risk</span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -4944,19 +5041,23 @@
                 data-test-mode="no">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">25</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">ZK</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="zoe.kravitz@example.com">
-                        Zoe Kravitz
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">25</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">ZK</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="zoe.kravitz@example.com">
+                          Zoe Kravitz
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
 
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -5054,21 +5155,25 @@
                 data-test-mode="no">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">26</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">KZ</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="kevin.zhao@example.com">
-                        Kevin Zhao
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
-                        <span
-                          class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-1 fw-normal p-1">Fast
-                          Track</span>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">26</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">KZ</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="kevin.zhao@example.com">
+                          Kevin Zhao
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                          <span
+                            class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-1 fw-normal p-1">Fast
+                            Track</span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -5166,21 +5271,25 @@
                 data-login-date="2026-09-15" data-test-mode="no">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">27</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">RA</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="rachel.a@example.com">
-                        Rachel Adams
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">27</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">RA</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="rachel.a@example.com">
+                          Rachel Adams
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
 
-                        <span
-                          class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle rounded-1 fw-normal p-1">Honors</span>
+                          <span
+                            class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle rounded-1 fw-normal p-1">Honors</span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -5278,21 +5387,25 @@
                 data-estimated-date="2027-01-18" data-login-date="" data-test-mode="no">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">28</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">ST</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="sam.thorne@example.com">
-                        Samuel Thorne
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
-                        <span
-                          class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-1 fw-normal p-1">Behind
-                          Schedule</span>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">28</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">ST</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="sam.thorne@example.com">
+                          Samuel Thorne
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                          <span
+                            class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-1 fw-normal p-1">Behind
+                            Schedule</span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -5389,19 +5502,23 @@
                 data-test-mode="no">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">29</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">IR</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="isabella.r@example.com">
-                        Isabella Rossi
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">29</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">IR</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="isabella.r@example.com">
+                          Isabella Rossi
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
 
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -5499,19 +5616,23 @@
                 data-test-mode="no">
                 <!-- Sticky Combined Identity Column matching Course & Assessments -->
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input row-checkbox m-0">
-                    <span class="text-secondary row-number fw-normal">30</span>
-                    <span
-                      class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">JM</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="jason.miller@example.com">
-                        Jason Miller
-                      </a>
-                      <div class="d-flex align-items-center gap-1 mt-1 badges-container">
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input row-checkbox m-0">
+                      <span class="text-secondary row-number fw-normal">30</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="roster-avatar rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center ">JM</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="jason.miller@example.com">
+                          Jason Miller
+                        </a>
+                        <div class="d-flex align-items-center gap-1 mt-1 badges-container">
 
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -6365,20 +6486,24 @@
               <tr class="student-row" data-student="Prashant Chaudhary" data-email="prashant.c@example.com">
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm"
                   onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Prashant Chaudhary"
-                      onchange="updateCourseSelectionCount()">
-                    <span class="text-secondary small row-number fw-normal">1</span>
-                    <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">PC</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top"
-                        data-bs-title="Prashant Chaudhary &lt;prashant.c@example.com&gt;"
-                        onclick="event.stopPropagation();openStudentDrawer('Prashant Chaudhary',51,'09/01/26','09/01/26','10/16/26','10/14/26','On Schedule','09/13/26 (2 days ago)','PC','bg-primary-subtle text-primary-emphasis border-primary-subtle')">
-                        Prashant Chaudhary
-                      </a>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Prashant Chaudhary"
+                        onchange="updateCourseSelectionCount()">
+                      <span class="text-secondary small row-number fw-normal">1</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">PC</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top"
+                          data-bs-title="Prashant Chaudhary &lt;prashant.c@example.com&gt;"
+                          onclick="event.stopPropagation();openStudentDrawer('Prashant Chaudhary',51,'09/01/26','09/01/26','10/16/26','10/14/26','On Schedule','09/13/26 (2 days ago)','PC','bg-primary-subtle text-primary-emphasis border-primary-subtle')">
+                          Prashant Chaudhary
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </td>
@@ -6866,20 +6991,24 @@
               <tr class="student-row" data-student="Megan Madheshiya" data-email="megan.m@example.com">
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm"
                   onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Megan Madheshiya"
-                      onchange="updateCourseSelectionCount()">
-                    <span class="text-secondary small row-number fw-normal">2</span>
-                    <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">MM</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top"
-                        data-bs-title="Megan Madheshiya &lt;megan.m@example.com&gt;"
-                        onclick="event.stopPropagation();openStudentDrawer('Megan Madheshiya',30,'09/05/26','09/05/26','10/16/26','10/24/26','Behind','09/12/26 (3 days ago)','MM','bg-dark-subtle text-dark border-dark-subtle')">
-                        Megan Madheshiya
-                      </a>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Megan Madheshiya"
+                        onchange="updateCourseSelectionCount()">
+                      <span class="text-secondary small row-number fw-normal">2</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">MM</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top"
+                          data-bs-title="Megan Madheshiya &lt;megan.m@example.com&gt;"
+                          onclick="event.stopPropagation();openStudentDrawer('Megan Madheshiya',30,'09/05/26','09/05/26','10/16/26','10/24/26','Behind','09/12/26 (3 days ago)','MM','bg-dark-subtle text-dark border-dark-subtle')">
+                          Megan Madheshiya
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </td>
@@ -7277,20 +7406,24 @@
               <tr class="student-row" data-student="Vijit Rawal" data-email="vijit.rawal@example.com">
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm"
                   onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Vijit Rawal"
-                      onchange="updateCourseSelectionCount()">
-                    <span class="text-secondary small row-number fw-normal">3</span>
-                    <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">VR</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top"
-                        data-bs-title="Vijit Rawal &lt;vijit.rawal@example.com&gt;"
-                        onclick="event.stopPropagation();openStudentDrawer('Vijit Rawal',30,'09/08/26','09/08/26','10/16/26','10/25/26','Behind','09/10/26 (5 days ago)','VR','bg-warning-subtle text-warning-emphasis border-warning-subtle')">
-                        Vijit Rawal
-                      </a>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Vijit Rawal"
+                        onchange="updateCourseSelectionCount()">
+                      <span class="text-secondary small row-number fw-normal">3</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">VR</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top"
+                          data-bs-title="Vijit Rawal &lt;vijit.rawal@example.com&gt;"
+                          onclick="event.stopPropagation();openStudentDrawer('Vijit Rawal',30,'09/08/26','09/08/26','10/16/26','10/25/26','Behind','09/10/26 (5 days ago)','VR','bg-warning-subtle text-warning-emphasis border-warning-subtle')">
+                          Vijit Rawal
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </td>
@@ -7688,20 +7821,24 @@
               <tr class="student-row" data-student="Jackie Zhang" data-email="jackie.zhang@example.com">
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm"
                   onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Jackie Zhang"
-                      onchange="updateCourseSelectionCount()">
-                    <span class="text-secondary small row-number fw-normal">4</span>
-                    <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">JZ</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top"
-                        data-bs-title="Jackie Zhang &lt;jackie.zhang@example.com&gt;"
-                        onclick="event.stopPropagation();openStudentDrawer('Jackie Zhang',50,'09/06/26','09/06/26','10/16/26','10/16/26','On Schedule','09/11/26 (4 days ago)','JZ','bg-info-subtle text-info-emphasis border-info-subtle')">
-                        Jackie Zhang
-                      </a>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Jackie Zhang"
+                        onchange="updateCourseSelectionCount()">
+                      <span class="text-secondary small row-number fw-normal">4</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">JZ</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top"
+                          data-bs-title="Jackie Zhang &lt;jackie.zhang@example.com&gt;"
+                          onclick="event.stopPropagation();openStudentDrawer('Jackie Zhang',50,'09/06/26','09/06/26','10/16/26','10/16/26','On Schedule','09/11/26 (4 days ago)','JZ','bg-info-subtle text-info-emphasis border-info-subtle')">
+                          Jackie Zhang
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </td>
@@ -8189,20 +8326,24 @@
               <tr class="student-row" data-student="Maria Schneider" data-email="maria.schneider@example.com">
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm"
                   onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Maria Schneider"
-                      onchange="updateCourseSelectionCount()">
-                    <span class="text-secondary small row-number fw-normal">5</span>
-                    <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">MS</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top"
-                        data-bs-title="Maria Schneider &lt;maria.schneider@example.com&gt;"
-                        onclick="event.stopPropagation();openStudentDrawer('Maria Schneider',78,'09/05/26','09/05/26','10/16/26','10/12/26','Ahead','09/14/26 (1 day ago)','MS','bg-success-subtle text-success-emphasis border-success-subtle')">
-                        Maria Schneider
-                      </a>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Maria Schneider"
+                        onchange="updateCourseSelectionCount()">
+                      <span class="text-secondary small row-number fw-normal">5</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">MS</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top"
+                          data-bs-title="Maria Schneider &lt;maria.schneider@example.com&gt;"
+                          onclick="event.stopPropagation();openStudentDrawer('Maria Schneider',78,'09/05/26','09/05/26','10/16/26','10/12/26','Ahead','09/14/26 (1 day ago)','MS','bg-success-subtle text-success-emphasis border-success-subtle')">
+                          Maria Schneider
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </td>
@@ -8735,20 +8876,24 @@
               <tr class="student-row" data-student="Tim Paul" data-email="tim.paul@example.com">
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm"
                   onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Tim Paul"
-                      onchange="updateCourseSelectionCount()">
-                    <span class="text-secondary small row-number fw-normal">6</span>
-                    <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">TP</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top"
-                        data-bs-title="Tim Paul &lt;tim.paul@example.com&gt;"
-                        onclick="event.stopPropagation();openStudentDrawer('Tim Paul',42,'09/08/26','09/08/26','10/16/26','10/22/26','Behind','09/10/26 (5 days ago)','TP','bg-warning-subtle text-warning-emphasis border-warning-subtle')">
-                        Tim Paul
-                      </a>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Tim Paul"
+                        onchange="updateCourseSelectionCount()">
+                      <span class="text-secondary small row-number fw-normal">6</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">TP</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top"
+                          data-bs-title="Tim Paul &lt;tim.paul@example.com&gt;"
+                          onclick="event.stopPropagation();openStudentDrawer('Tim Paul',42,'09/08/26','09/08/26','10/16/26','10/22/26','Behind','09/10/26 (5 days ago)','TP','bg-warning-subtle text-warning-emphasis border-warning-subtle')">
+                          Tim Paul
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </td>
@@ -9191,20 +9336,24 @@
               <tr class="student-row" data-student="Sarah Jenkins" data-email="sarah.jenkins@example.com">
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm"
                   onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Sarah Jenkins"
-                      onchange="updateCourseSelectionCount()">
-                    <span class="text-secondary small row-number fw-normal">7</span>
-                    <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">SJ</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top"
-                        data-bs-title="Sarah Jenkins &lt;sarah.jenkins@example.com&gt;"
-                        onclick="event.stopPropagation();openStudentDrawer('Sarah Jenkins',88,'09/04/26','09/04/26','10/16/26','10/10/26','Ahead','09/14/26 (today)','SJ','bg-primary-subtle text-primary-emphasis border-primary-subtle')">
-                        Sarah Jenkins
-                      </a>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Sarah Jenkins"
+                        onchange="updateCourseSelectionCount()">
+                      <span class="text-secondary small row-number fw-normal">7</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">SJ</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top"
+                          data-bs-title="Sarah Jenkins &lt;sarah.jenkins@example.com&gt;"
+                          onclick="event.stopPropagation();openStudentDrawer('Sarah Jenkins',88,'09/04/26','09/04/26','10/16/26','10/10/26','Ahead','09/14/26 (today)','SJ','bg-primary-subtle text-primary-emphasis border-primary-subtle')">
+                          Sarah Jenkins
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </td>
@@ -9782,20 +9931,24 @@
               <tr class="student-row" data-student="David Kim" data-email="david.kim@example.com">
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm"
                   onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="David Kim"
-                      onchange="updateCourseSelectionCount()">
-                    <span class="text-secondary small row-number fw-normal">8</span>
-                    <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">DK</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top"
-                        data-bs-title="David Kim &lt;david.kim@example.com&gt;"
-                        onclick="event.stopPropagation();openStudentDrawer('David Kim',55,'09/07/26','09/07/26','10/16/26','10/18/26','Slightly Behind','09/12/26 (3 days ago)','DK','bg-secondary-subtle text-secondary-emphasis border-secondary-subtle')">
-                        David Kim
-                      </a>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="David Kim"
+                        onchange="updateCourseSelectionCount()">
+                      <span class="text-secondary small row-number fw-normal">8</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">DK</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top"
+                          data-bs-title="David Kim &lt;david.kim@example.com&gt;"
+                          onclick="event.stopPropagation();openStudentDrawer('David Kim',55,'09/07/26','09/07/26','10/16/26','10/18/26','Slightly Behind','09/12/26 (3 days ago)','DK','bg-secondary-subtle text-secondary-emphasis border-secondary-subtle')">
+                          David Kim
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </td>
@@ -10283,20 +10436,24 @@
               <tr class="student-row" data-student="Emily Watson" data-email="emily.watson@example.com">
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm"
                   onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Emily Watson"
-                      onchange="updateCourseSelectionCount()">
-                    <span class="text-secondary small row-number fw-normal">9</span>
-                    <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">EW</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top"
-                        data-bs-title="Emily Watson &lt;emily.watson@example.com&gt;"
-                        onclick="event.stopPropagation();openStudentDrawer('Emily Watson',72,'09/03/26','09/03/26','10/16/26','10/15/26','On Schedule','09/13/26 (2 days ago)','EW','bg-info-subtle text-info-emphasis border-info-subtle')">
-                        Emily Watson
-                      </a>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Emily Watson"
+                        onchange="updateCourseSelectionCount()">
+                      <span class="text-secondary small row-number fw-normal">9</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">EW</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top"
+                          data-bs-title="Emily Watson &lt;emily.watson@example.com&gt;"
+                          onclick="event.stopPropagation();openStudentDrawer('Emily Watson',72,'09/03/26','09/03/26','10/16/26','10/15/26','On Schedule','09/13/26 (2 days ago)','EW','bg-info-subtle text-info-emphasis border-info-subtle')">
+                          Emily Watson
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </td>
@@ -10829,20 +10986,24 @@
               <tr class="student-row" data-student="Marcus Vance" data-email="marcus.vance@example.com">
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm"
                   onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Marcus Vance"
-                      onchange="updateCourseSelectionCount()">
-                    <span class="text-secondary small row-number fw-normal">10</span>
-                    <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">MV</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top"
-                        data-bs-title="Marcus Vance &lt;marcus.vance@example.com&gt;"
-                        onclick="event.stopPropagation();openStudentDrawer('Marcus Vance',80,'09/02/26','09/02/26','10/16/26','10/11/26','Ahead','09/14/26 (today)','MV','bg-success-subtle text-success-emphasis border-success-subtle')">
-                        Marcus Vance
-                      </a>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Marcus Vance"
+                        onchange="updateCourseSelectionCount()">
+                      <span class="text-secondary small row-number fw-normal">10</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">MV</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top"
+                          data-bs-title="Marcus Vance &lt;marcus.vance@example.com&gt;"
+                          onclick="event.stopPropagation();openStudentDrawer('Marcus Vance',80,'09/02/26','09/02/26','10/16/26','10/11/26','Ahead','09/14/26 (today)','MV','bg-success-subtle text-success-emphasis border-success-subtle')">
+                          Marcus Vance
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </td>
@@ -11375,20 +11536,24 @@
               <tr class="student-row" data-student="Aisha Patel" data-email="aisha.patel@example.com">
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm"
                   onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Aisha Patel"
-                      onchange="updateCourseSelectionCount()">
-                    <span class="text-secondary small row-number fw-normal">11</span>
-                    <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">AP</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top"
-                        data-bs-title="Aisha Patel &lt;aisha.patel@example.com&gt;"
-                        onclick="event.stopPropagation();openStudentDrawer('Aisha Patel',48,'09/09/26','09/09/26','10/16/26','10/24/26','Behind','09/09/26 (6 days ago)','AP','bg-warning-subtle text-warning-emphasis border-warning-subtle')">
-                        Aisha Patel
-                      </a>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Aisha Patel"
+                        onchange="updateCourseSelectionCount()">
+                      <span class="text-secondary small row-number fw-normal">11</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">AP</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top"
+                          data-bs-title="Aisha Patel &lt;aisha.patel@example.com&gt;"
+                          onclick="event.stopPropagation();openStudentDrawer('Aisha Patel',48,'09/09/26','09/09/26','10/16/26','10/24/26','Behind','09/09/26 (6 days ago)','AP','bg-warning-subtle text-warning-emphasis border-warning-subtle')">
+                          Aisha Patel
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </td>
@@ -11786,20 +11951,24 @@
               <tr class="student-row" data-student="Carlos Mendez" data-email="carlos.mendez@example.com">
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm"
                   onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Carlos Mendez"
-                      onchange="updateCourseSelectionCount()">
-                    <span class="text-secondary small row-number fw-normal">12</span>
-                    <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">CM</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top"
-                        data-bs-title="Carlos Mendez &lt;carlos.mendez@example.com&gt;"
-                        onclick="event.stopPropagation();openStudentDrawer('Carlos Mendez',63,'09/06/26','09/06/26','10/16/26','10/16/26','On Schedule','09/12/26 (3 days ago)','CM','bg-primary-subtle text-primary-emphasis border-primary-subtle')">
-                        Carlos Mendez
-                      </a>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Carlos Mendez"
+                        onchange="updateCourseSelectionCount()">
+                      <span class="text-secondary small row-number fw-normal">12</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">CM</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top"
+                          data-bs-title="Carlos Mendez &lt;carlos.mendez@example.com&gt;"
+                          onclick="event.stopPropagation();openStudentDrawer('Carlos Mendez',63,'09/06/26','09/06/26','10/16/26','10/16/26','On Schedule','09/12/26 (3 days ago)','CM','bg-primary-subtle text-primary-emphasis border-primary-subtle')">
+                          Carlos Mendez
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </td>
@@ -12287,20 +12456,24 @@
               <tr class="student-row" data-student="Chloe Dubois" data-email="chloe.dubois@example.com">
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm"
                   onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Chloe Dubois"
-                      onchange="updateCourseSelectionCount()">
-                    <span class="text-secondary small row-number fw-normal">13</span>
-                    <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">CD</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top"
-                        data-bs-title="Chloe Dubois &lt;chloe.dubois@example.com&gt;"
-                        onclick="event.stopPropagation();openStudentDrawer('Chloe Dubois',91,'09/01/26','09/01/26','10/16/26','10/08/26','Ahead','09/14/26 (today)','CD','bg-danger-subtle text-danger-emphasis border-danger-subtle')">
-                        Chloe Dubois
-                      </a>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Chloe Dubois"
+                        onchange="updateCourseSelectionCount()">
+                      <span class="text-secondary small row-number fw-normal">13</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">CD</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top"
+                          data-bs-title="Chloe Dubois &lt;chloe.dubois@example.com&gt;"
+                          onclick="event.stopPropagation();openStudentDrawer('Chloe Dubois',91,'09/01/26','09/01/26','10/16/26','10/08/26','Ahead','09/14/26 (today)','CD','bg-danger-subtle text-danger-emphasis border-danger-subtle')">
+                          Chloe Dubois
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </td>
@@ -12878,20 +13051,24 @@
               <tr class="student-row" data-student="Brandon Taylor" data-email="brandon.taylor@example.com">
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm"
                   onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Brandon Taylor"
-                      onchange="updateCourseSelectionCount()">
-                    <span class="text-secondary small row-number fw-normal">14</span>
-                    <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">BT</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top"
-                        data-bs-title="Brandon Taylor &lt;brandon.taylor@example.com&gt;"
-                        onclick="event.stopPropagation();openStudentDrawer('Brandon Taylor',58,'09/05/26','09/05/26','10/16/26','10/20/26','Slightly Behind','09/11/26 (4 days ago)','BT','bg-info-subtle text-info-emphasis border-info-subtle')">
-                        Brandon Taylor
-                      </a>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Brandon Taylor"
+                        onchange="updateCourseSelectionCount()">
+                      <span class="text-secondary small row-number fw-normal">14</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">BT</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top"
+                          data-bs-title="Brandon Taylor &lt;brandon.taylor@example.com&gt;"
+                          onclick="event.stopPropagation();openStudentDrawer('Brandon Taylor',58,'09/05/26','09/05/26','10/16/26','10/20/26','Slightly Behind','09/11/26 (4 days ago)','BT','bg-info-subtle text-info-emphasis border-info-subtle')">
+                          Brandon Taylor
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </td>
@@ -13334,20 +13511,24 @@
               <tr class="student-row" data-student="Olivia Brooks" data-email="olivia.brooks@example.com">
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm"
                   onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Olivia Brooks"
-                      onchange="updateCourseSelectionCount()">
-                    <span class="text-secondary small row-number fw-normal">15</span>
-                    <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">OB</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top"
-                        data-bs-title="Olivia Brooks &lt;olivia.brooks@example.com&gt;"
-                        onclick="event.stopPropagation();openStudentDrawer('Olivia Brooks',76,'09/03/26','09/03/26','10/16/26','10/14/26','On Schedule','09/13/26 (2 days ago)','OB','bg-success-subtle text-success-emphasis border-success-subtle')">
-                        Olivia Brooks
-                      </a>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Olivia Brooks"
+                        onchange="updateCourseSelectionCount()">
+                      <span class="text-secondary small row-number fw-normal">15</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">OB</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top"
+                          data-bs-title="Olivia Brooks &lt;olivia.brooks@example.com&gt;"
+                          onclick="event.stopPropagation();openStudentDrawer('Olivia Brooks',76,'09/03/26','09/03/26','10/16/26','10/14/26','On Schedule','09/13/26 (2 days ago)','OB','bg-success-subtle text-success-emphasis border-success-subtle')">
+                          Olivia Brooks
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </td>
@@ -13880,20 +14061,24 @@
               <tr class="student-row" data-student="Nathan Rivera" data-email="nathan.rivera@example.com">
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm"
                   onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Nathan Rivera"
-                      onchange="updateCourseSelectionCount()">
-                    <span class="text-secondary small row-number fw-normal">16</span>
-                    <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">NR</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top"
-                        data-bs-title="Nathan Rivera &lt;nathan.rivera@example.com&gt;"
-                        onclick="event.stopPropagation();openStudentDrawer('Nathan Rivera',39,'09/10/26','09/10/26','10/16/26','10/28/26','Behind','09/10/26 (5 days ago)','NR','bg-warning-subtle text-warning-emphasis border-warning-subtle')">
-                        Nathan Rivera
-                      </a>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Nathan Rivera"
+                        onchange="updateCourseSelectionCount()">
+                      <span class="text-secondary small row-number fw-normal">16</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">NR</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top"
+                          data-bs-title="Nathan Rivera &lt;nathan.rivera@example.com&gt;"
+                          onclick="event.stopPropagation();openStudentDrawer('Nathan Rivera',39,'09/10/26','09/10/26','10/16/26','10/28/26','Behind','09/10/26 (5 days ago)','NR','bg-warning-subtle text-warning-emphasis border-warning-subtle')">
+                          Nathan Rivera
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </td>
@@ -14291,20 +14476,24 @@
               <tr class="student-row" data-student="Sophia Chen" data-email="sophia.chen@example.com">
                 <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm"
                   onclick="event.stopPropagation();">
-                  <div class="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Sophia Chen"
-                      onchange="updateCourseSelectionCount()">
-                    <span class="text-secondary small row-number fw-normal">17</span>
-                    <span
-                      class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">SC</span>
-                    <div>
-                      <a href="javascript:void(0)"
-                        class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
-                        data-bs-toggle="tooltip" data-bs-placement="top"
-                        data-bs-title="Sophia Chen &lt;sophia.chen@example.com&gt;"
-                        onclick="event.stopPropagation();openStudentDrawer('Sophia Chen',83,'09/02/26','09/02/26','10/16/26','10/11/26','Ahead','09/14/26 (today)','SC','bg-primary-subtle text-primary-emphasis border-primary-subtle')">
-                        Sophia Chen
-                      </a>
+                  <div class="learner-identity-layout">
+                    <div class="learner-selection-track">
+                      <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="Sophia Chen"
+                        onchange="updateCourseSelectionCount()">
+                      <span class="text-secondary small row-number fw-normal">17</span>
+                    </div>
+                    <div class="learner-profile-track">
+                      <span
+                        class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">SC</span>
+                      <div>
+                        <a href="javascript:void(0)"
+                          class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
+                          data-bs-toggle="tooltip" data-bs-placement="top"
+                          data-bs-title="Sophia Chen &lt;sophia.chen@example.com&gt;"
+                          onclick="event.stopPropagation();openStudentDrawer('Sophia Chen',83,'09/02/26','09/02/26','10/16/26','10/11/26','Ahead','09/14/26 (today)','SC','bg-primary-subtle text-primary-emphasis border-primary-subtle')">
+                          Sophia Chen
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </td>
@@ -17892,21 +18081,20 @@
 
         <!-- Main Two-Column Layout: Left Sidebar for Learners, Right Content for Selected View -->
         <div class="row g-3 align-items-start">
-          
+
           <!-- Left Sidebar (Learner Selection List) -->
           <div class="col-12 col-md-auto" style="width: 250px; min-width: 230px;">
-            <div class="d-flex flex-column gap-1">
+            <div class="list-group rounded-1" id="learnerSelectionList" role="group" aria-label="Learners">
               ${learnerStudyPlannerRoster.map(stu => {
         const isActive = stu.name === curr.name;
         return `
-                  <div class="px-3 py-2 rounded-1 cursor-pointer transition-all ${isActive ? 'bg-primary text-white fw-semibold shadow-xs' : 'bg-white text-dark border border-secondary-subtle'}" 
-                       role="button"
-                       tabindex="0"
-                       onclick="selectLearnerInDetail('${escapeHtml(stu.name)}')"
-                       onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); selectLearnerInDetail('${escapeHtml(stu.name)}');}"
-                       style="cursor: pointer; font-size: 14px; user-select: none;">
+                  <button type="button"
+                          class="list-group-item list-group-item-action text-start px-3 py-2 fs-6 fw-normal ${isActive ? 'active' : 'text-dark'}"
+                          data-learner-name="${escapeHtml(stu.name)}"
+                          aria-current="${isActive ? 'true' : 'false'}"
+                          onclick="selectLearnerInDetail(this.dataset.learnerName)">
                     ${escapeHtml(stu.name)}
-                  </div>
+                  </button>
                 `;
       }).join('')}
             </div>
@@ -17970,7 +18158,7 @@
 
         <!-- Conversation Logs -->
         <h6 class="fw-bold text-dark mb-3">Recent AI Tutor Conversations</h6>
-        
+
         <div class="d-flex flex-column gap-3">
           <!-- Item 1 -->
           <div class="border rounded-1 p-3 bg-white shadow-xs">
@@ -23834,7 +24022,7 @@
                   </th>
                   <th class="py-2 text-center align-middle border-start user-select-none bg-body-secondary" 
                       rowspan="2" 
-                      
+
                       role="button" 
                       onclick="toggleAttendanceSortOrder()" tabindex="0" aria-sort="${attendanceState.sortOrder==='asc'?'ascending':'descending'}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"
                       title="Sort by Attendance Rate (${attendanceState.sortOrder === 'desc' ? 'Highest First' : 'Lowest First'})">
@@ -24458,7 +24646,7 @@
         <!-- 3. Focused Clean Table: Progress Dials with Duration Left to Complete -->
         <div class="card shadow-sm border rounded-1 mb-4 bg-white overflow-hidden">
           <div class="table-responsive">
-          <table class="table table-hover align-middle mb-0 text-center text-nowrap w-100" id="videoTable">
+          <table class="table table-hover align-middle mb-0 text-center text-nowrap w-100" id="videoTable" style="min-width:${360 + 180 + (isSingleChapter ? 1 : courseVideoChapters.length) * 125 + 180 + 48}px">
               <thead class="table-light border-bottom text-secondary small">
                 ${isSingleChapter ? `
                   <!-- State A: Single Item Selected (1 Video) -->
@@ -26071,16 +26259,20 @@
 
         rowsHTML += `<tr class="student-row" data-student="${stu.name}" data-email="${stu.email}">
           <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm" onclick="event.stopPropagation();">
-            <div class="d-flex align-items-center gap-2 text-nowrap">
-              <span class="text-secondary small fw-normal">${si + 1}</span>
-              <span class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">${stu.initials}</span>
-              <div>
-                <a href="javascript:void(0)"
-                   class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
-                   data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="${stu.name} &lt;${stu.email}&gt;"
-                   onclick="event.stopPropagation();openStudentDrawer('${stu.name}',${stu.readiness},'${stu.enrolled}','${stu.start}','${stu.target}','${stu.projected}','${stu.pace}','${stu.lastLogin}','${stu.initials}','${stu.bg}')">
-                  ${stu.name}
-                </a>
+            <div class="learner-identity-layout">
+              <div class="learner-selection-track">
+                <span class="text-secondary small row-number fw-normal">${si + 1}</span>
+              </div>
+              <div class="learner-profile-track">
+                <span class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">${stu.initials}</span>
+                <div>
+                  <a href="javascript:void(0)"
+                     class="fw-semibold text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
+                     data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="${stu.name} &lt;${stu.email}&gt;"
+                     onclick="event.stopPropagation();openStudentDrawer('${stu.name}',${stu.readiness},'${stu.enrolled}','${stu.start}','${stu.target}','${stu.projected}','${stu.pace}','${stu.lastLogin}','${stu.initials}','${stu.bg}')">
+                    ${stu.name}
+                  </a>
+                </div>
               </div>
             </div>
           </td>
@@ -26152,7 +26344,7 @@
         <!-- Synchronized Data Table Card -->
         <div class="card shadow-sm border rounded-1 mb-4 bg-white overflow-hidden">
           <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0 text-center w-100" id="analyticsSubReportTable">
+            <table class="table table-hover align-middle mb-0 text-center w-100" id="analyticsSubReportTable" style="min-width:${360 + data.columns.length * 125 + 48}px">
               <thead class="table-light border-bottom text-secondary small">
                 <tr>
                   <th class="py-2 text-start ps-3 align-middle position-sticky start-0 bg-body-secondary border-end z-2 border-bottom text-nowrap shadow-sm">
@@ -28923,17 +29115,21 @@
         let row = `<tr class="student-row" data-student="${stu.name}" data-email="${stu.email}">
           <!-- Synchronized Sticky Name Column matching Roster table -->
           <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm" onclick="event.stopPropagation();">
-            <div class="d-flex align-items-center gap-2 text-nowrap">
-              <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="${stu.name}" onchange="updateCourseSelectionCount()">
-              <span class="text-secondary small row-number fw-normal">${rowIndex + 1}</span>
-              <span class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">${stu.initials}</span>
-              <div>
-                <a href="javascript:void(0)"
-                   class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
-                   data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="${stu.name} &lt;${stu.email}&gt;"
-                   onclick="event.stopPropagation();openStudentDrawer('${stu.name}',${stu.readiness},'${stu.enrolled}','${stu.start}','${stu.target}','${stu.projected}','${stu.pace}','${stu.lastLogin}','${stu.initials}','${stu.bg}')">
-                  ${stu.name}
-                </a>
+            <div class="learner-identity-layout">
+              <div class="learner-selection-track">
+                <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="${stu.name}" onchange="updateCourseSelectionCount()">
+                <span class="text-secondary small row-number fw-normal">${rowIndex + 1}</span>
+              </div>
+              <div class="learner-profile-track">
+                <span class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">${stu.initials}</span>
+                <div>
+                  <a href="javascript:void(0)"
+                     class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
+                     data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="${stu.name} &lt;${stu.email}&gt;"
+                     onclick="event.stopPropagation();openStudentDrawer('${stu.name}',${stu.readiness},'${stu.enrolled}','${stu.start}','${stu.target}','${stu.projected}','${stu.pace}','${stu.lastLogin}','${stu.initials}','${stu.bg}')">
+                    ${stu.name}
+                  </a>
+                </div>
               </div>
             </div>
           </td>`;
@@ -29100,17 +29296,21 @@
 
         let row = `<tr class="student-row" data-student="${stu.name}" data-email="${stu.email}">
           <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm" onclick="event.stopPropagation();">
-            <div class="d-flex align-items-center gap-2 text-nowrap">
-              <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="${stu.name}" onchange="updateCourseSelectionCount()">
-              <span class="text-secondary small row-number fw-normal">${rowIndex + 1}</span>
-              <span class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">${stu.initials}</span>
-              <div>
-                <a href="javascript:void(0)"
-                   class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
-                   data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="${stu.name} &lt;${stu.email}&gt;"
-                   onclick="event.stopPropagation();openStudentDrawer('${stu.name}',${stu.readiness},'${stu.enrolled}','${stu.start}','${stu.target}','${stu.projected}','${stu.pace}','${stu.lastLogin}','${stu.initials}','${stu.bg}')">
-                  ${stu.name}
-                </a>
+            <div class="learner-identity-layout">
+              <div class="learner-selection-track">
+                <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="${stu.name}" onchange="updateCourseSelectionCount()">
+                <span class="text-secondary small row-number fw-normal">${rowIndex + 1}</span>
+              </div>
+              <div class="learner-profile-track">
+                <span class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">${stu.initials}</span>
+                <div>
+                  <a href="javascript:void(0)"
+                     class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
+                     data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="${stu.name} &lt;${stu.email}&gt;"
+                     onclick="event.stopPropagation();openStudentDrawer('${stu.name}',${stu.readiness},'${stu.enrolled}','${stu.start}','${stu.target}','${stu.projected}','${stu.pace}','${stu.lastLogin}','${stu.initials}','${stu.bg}')">
+                    ${stu.name}
+                  </a>
+                </div>
               </div>
             </div>
           </td>
@@ -29499,17 +29699,21 @@
 
         let row = `<tr class="student-row" data-student="${stu.name}" data-email="${stu.email}">
           <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm align-middle" onclick="event.stopPropagation();">
-            <div class="d-flex align-items-center gap-2 text-nowrap">
-              <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="${stu.name}" onchange="updateCourseSelectionCount()">
-              <span class="text-secondary small row-number fw-normal">${rowIndex + 1}</span>
-              <span class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">${stu.initials}</span>
-              <div>
-                <a href="javascript:void(0)"
-                   class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
-                   data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="${stu.name} &lt;${stu.email}&gt;"
-                   onclick="event.stopPropagation();openStudentDrawer('${stu.name}',${stu.readiness},'${stu.enrolled}','${stu.start}','${stu.target}','${stu.projected}','${stu.pace}','${stu.lastLogin}','${stu.initials}','${stu.bg}')">
-                  ${stu.name}
-                </a>
+            <div class="learner-identity-layout">
+              <div class="learner-selection-track">
+                <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="${stu.name}" onchange="updateCourseSelectionCount()">
+                <span class="text-secondary small row-number fw-normal">${rowIndex + 1}</span>
+              </div>
+              <div class="learner-profile-track">
+                <span class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">${stu.initials}</span>
+                <div>
+                  <a href="javascript:void(0)"
+                     class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
+                     data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="${stu.name} &lt;${stu.email}&gt;"
+                     onclick="event.stopPropagation();openStudentDrawer('${stu.name}',${stu.readiness},'${stu.enrolled}','${stu.start}','${stu.target}','${stu.projected}','${stu.pace}','${stu.lastLogin}','${stu.initials}','${stu.bg}')">
+                    ${stu.name}
+                  </a>
+                </div>
               </div>
             </div>
           </td>
@@ -29624,7 +29828,7 @@
         const columns = document.createElement('colgroup');
         for (let index = 0; index < count; index++) {
           const column = document.createElement('col');
-          if (index === 0) column.style.width = '300px';
+          if (index === 0) column.style.width = 'var(--learner-identity-width)';
           else if (hasActions && index === count - 1) column.style.width = '48px';
           columns.appendChild(column);
         }
@@ -29634,7 +29838,7 @@
           .filter(label => !label.closest('th')?.matches(':first-child'))
           .map(label => Math.ceil(label.scrollWidth) + 32);
         const activityWidth = Math.max(100, ...headerWidths);
-        table.style.minWidth = (300 + (count - 1 - Number(hasActions)) * activityWidth + (hasActions ? 48 : 0)) + 'px';
+        table.style.minWidth = (360 + (count - 1 - Number(hasActions)) * activityWidth + (hasActions ? 48 : 0)) + 'px';
       }
       document.querySelectorAll('#courseTableHead tr:first-child th[colspan] > div').forEach(heading => {
         heading.title = heading.textContent.trim();
@@ -29956,17 +30160,21 @@
 
         let row = `<tr class="student-row" data-student="${stu.name}" data-email="${stu.email}">
           <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 shadow-sm" onclick="event.stopPropagation();">
-            <div class="d-flex align-items-center gap-2 text-nowrap">
-              <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="${stu.name}" onchange="updateCourseSelectionCount()">
-              <span class="text-secondary small row-number fw-normal">${rowIndex + 1}</span>
-              <span class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">${stu.initials}</span>
-              <div>
-                <a href="javascript:void(0)"
-                   class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
-                   data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="${stu.name} &lt;${stu.email}&gt;"
-                   onclick="event.stopPropagation();openStudentDrawer('${stu.name}',${stu.readiness},'${stu.enrolled}','${stu.start}','${stu.target}','${stu.projected}','${stu.pace}','${stu.lastLogin}','${stu.initials}','${stu.bg}')">
-                  ${stu.name}
-                </a>
+            <div class="learner-identity-layout">
+              <div class="learner-selection-track">
+                <input type="checkbox" class="form-check-input course-row-checkbox m-0" value="${stu.name}" onchange="updateCourseSelectionCount()">
+                <span class="text-secondary small row-number fw-normal">${rowIndex + 1}</span>
+              </div>
+              <div class="learner-profile-track">
+                <span class="badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">${stu.initials}</span>
+                <div>
+                  <a href="javascript:void(0)"
+                     class="fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
+                     data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="${stu.name} &lt;${stu.email}&gt;"
+                     onclick="event.stopPropagation();openStudentDrawer('${stu.name}',${stu.readiness},'${stu.enrolled}','${stu.start}','${stu.target}','${stu.projected}','${stu.pace}','${stu.lastLogin}','${stu.initials}','${stu.bg}')">
+                    ${stu.name}
+                  </a>
+                </div>
               </div>
             </div>
           </td>`;
@@ -30302,14 +30510,13 @@
       </div>`;
     }
 
-    function getGradebookSortValue(stu, key) {
-      if (key === 'name') return stu.name;
-      const gb = getStudentGradebookData(stu);
-      return key === 'total' ? gb.earnedPts : displaySortScore(gb.items[key]);
+    function getGradebookSortValue(stu) {
+      return stu.name;
     }
 
     function sortGradebookByColumn(key) {
-      window._gradebookActiveSort = nextTableSort(window._gradebookActiveSort, key, key === 'name' ? 'asc' : 'desc');
+      if (key !== 'name') return;
+      window._gradebookActiveSort = nextTableSort(window._gradebookActiveSort, 'name', 'asc');
       renderGradebookTable();
     }
 
@@ -30327,51 +30534,54 @@
       const tbody = document.getElementById('gradebookTableBody');
       if (!thead || !tbody) return;
 
+      const selected = new Set(Array.from(tbody.querySelectorAll('.gradebook-row-check:checked')).map(cb => cb.value));
       thead.className = 'table-light text-secondary border-bottom small';
       document.getElementById('gradebookTableColumns').innerHTML = '<col class="ag-identity-col"><col class="ag-total-col">' + '<col class="ag-metric-col">'.repeat(courseLessonFullTitles.length * 2 + 4);
 
-      const sortState = window._gradebookActiveSort;
-      const sortControl = (label, key, title = label) => `<button type="button" class="btn btn-link p-0 border-0 shadow-none text-reset text-decoration-none ag-gradebook-sort-button" onclick="sortGradebookByColumn('${key}')" title="Sort by ${escapeHtml(title)}"><span>${label}</span>${tableSortIcon(sortState,key)}</button>`;
-      const sortAria = key => tableSortAria(sortState,key);
+      const sortState = window._gradebookActiveSort?.key === 'name' ? window._gradebookActiveSort : null;
+      const nameSortControl = `<button type="button" class="btn btn-link p-0 border-0 shadow-none text-reset text-decoration-none ag-gradebook-sort-button" onclick="sortGradebookByColumn('name')" title="Sort by Learner name"><span>Learner name</span>${tableSortIcon(sortState,'name')}</button>`;
 
       // Tier 1 and Tier 2 Header Rows (Matching Activities Table Style)
       // Tier 1: Lesson groups with border-start separating each lesson
       let h1 = `<tr>
-        <th class="py-2 text-start ps-3 align-middle position-sticky start-0 bg-body-secondary border-end z-3 shadow-sm text-nowrap fw-semibold text-dark" style="z-index: 5;" rowspan="2" aria-sort="${sortAria('name')}">
-          <div class="d-flex align-items-center gap-2 text-dark">
-            ${sortControl('Learner name','name')}
+        <th class="py-2 text-start ps-3 align-middle position-sticky start-0 bg-body-secondary border-end z-3 shadow-sm text-nowrap fw-semibold text-dark" style="z-index: 5;" rowspan="2" aria-sort="${tableSortAria(sortState,'name')}">
+          <div class="learner-identity-layout text-dark">
+            <div class="learner-selection-track">
+              <input class="form-check-input m-0 shadow-none" type="checkbox" id="masterGradebookCheck" onchange="toggleAllGradebookCheck(this.checked)" title="Select all visible learners" aria-label="Select all visible learners">
+            </div>
+            ${nameSortControl}
           </div>
         </th>
-        <th class="py-2 px-3 text-center align-middle bg-body-secondary border-start fw-semibold text-dark text-nowrap" rowspan="2" aria-sort="${sortAria('total')}">
-          <div>${sortControl('Total','total','Total points')}</div>
+        <th class="py-2 px-3 text-center align-middle bg-body-secondary border-start fw-semibold text-dark text-nowrap" rowspan="2">
+          <div>Total</div>
           <div class="ag-secondary text-secondary fw-normal">(1,600 pts)</div>
         </th>
         ${courseLessonFullTitles.map(title => `
           <th class="py-2 px-3 text-center border-start border-bottom bg-body-secondary fw-semibold text-dark text-nowrap" colspan="2"><span class="ag-column-title" title="${escapeHtml(title)}">${escapeHtml(title)}</span></th>
         `).join('')}
-        <th class="py-2 px-3 text-center align-middle border-start bg-body-secondary fw-semibold text-dark text-nowrap" rowspan="2" aria-sort="${sortAria('post')}">
-          ${sortControl('Post','post','Post-Assessment')}
+        <th class="py-2 px-3 text-center align-middle border-start bg-body-secondary fw-semibold text-dark text-nowrap" rowspan="2">
+          Post
         </th>
         <th class="py-2 px-2 text-center border-start border-bottom bg-body-secondary fw-semibold text-dark text-nowrap" colspan="3">Test Prep</th>
       </tr>`;
 
       // Tier 2: Subheaders (CARDS, QUIZ, etc.) wrapped identically in text-secondary fw-normal text-nowrap
       let h2 = `<tr>
-        <th class="py-2 px-2 text-center border-start bg-body-secondary" aria-sort="${sortAria('lesson_0_card')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('Cards','lesson_0_card','Lesson 1 Cards')}</div></th>
-        <th class="py-2 px-2 text-center bg-body-secondary" aria-sort="${sortAria('lesson_0_quiz')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('Quiz','lesson_0_quiz','Lesson 1 Quiz')}</div></th>
-        <th class="py-2 px-2 text-center border-start bg-body-secondary" aria-sort="${sortAria('lesson_1_card')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('Cards','lesson_1_card','Lesson 2 Cards')}</div></th>
-        <th class="py-2 px-2 text-center bg-body-secondary" aria-sort="${sortAria('lesson_1_quiz')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('Quiz','lesson_1_quiz','Lesson 2 Quiz')}</div></th>
-        <th class="py-2 px-2 text-center border-start bg-body-secondary" aria-sort="${sortAria('lesson_2_card')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('Cards','lesson_2_card','Lesson 3 Cards')}</div></th>
-        <th class="py-2 px-2 text-center bg-body-secondary" aria-sort="${sortAria('lesson_2_quiz')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('Quiz','lesson_2_quiz','Lesson 3 Quiz')}</div></th>
-        <th class="py-2 px-2 text-center border-start bg-body-secondary" aria-sort="${sortAria('lesson_3_card')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('Cards','lesson_3_card','Lesson 4 Cards')}</div></th>
-        <th class="py-2 px-2 text-center bg-body-secondary" aria-sort="${sortAria('lesson_3_quiz')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('Quiz','lesson_3_quiz','Lesson 4 Quiz')}</div></th>
-        <th class="py-2 px-2 text-center border-start bg-body-secondary" aria-sort="${sortAria('lesson_4_card')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('Cards','lesson_4_card','Lesson 5 Cards')}</div></th>
-        <th class="py-2 px-2 text-center bg-body-secondary" aria-sort="${sortAria('lesson_4_quiz')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('Quiz','lesson_4_quiz','Lesson 5 Quiz')}</div></th>
-        <th class="py-2 px-2 text-center border-start bg-body-secondary" aria-sort="${sortAria('lesson_5_card')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('Cards','lesson_5_card','Lesson 6 Cards')}</div></th>
-        <th class="py-2 px-2 text-center bg-body-secondary" aria-sort="${sortAria('lesson_5_quiz')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('Quiz','lesson_5_quiz','Lesson 6 Quiz')}</div></th>
-        <th class="py-2 px-2 text-center border-start bg-body-secondary" aria-sort="${sortAria('testprep_A')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('A','testprep_A','Test Prep A')}</div></th>
-        <th class="py-2 px-2 text-center bg-body-secondary" aria-sort="${sortAria('testprep_B')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('B','testprep_B','Test Prep B')}</div></th>
-        <th class="py-2 px-2 text-center bg-body-secondary" aria-sort="${sortAria('testprep_C')}"><div class="text-secondary fw-normal text-nowrap">${sortControl('C','testprep_C','Test Prep C')}</div></th>
+        <th class="py-2 px-2 text-center border-start bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">Cards</div></th>
+        <th class="py-2 px-2 text-center bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">Quiz</div></th>
+        <th class="py-2 px-2 text-center border-start bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">Cards</div></th>
+        <th class="py-2 px-2 text-center bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">Quiz</div></th>
+        <th class="py-2 px-2 text-center border-start bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">Cards</div></th>
+        <th class="py-2 px-2 text-center bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">Quiz</div></th>
+        <th class="py-2 px-2 text-center border-start bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">Cards</div></th>
+        <th class="py-2 px-2 text-center bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">Quiz</div></th>
+        <th class="py-2 px-2 text-center border-start bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">Cards</div></th>
+        <th class="py-2 px-2 text-center bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">Quiz</div></th>
+        <th class="py-2 px-2 text-center border-start bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">Cards</div></th>
+        <th class="py-2 px-2 text-center bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">Quiz</div></th>
+        <th class="py-2 px-2 text-center border-start bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">A</div></th>
+        <th class="py-2 px-2 text-center bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">B</div></th>
+        <th class="py-2 px-2 text-center bg-body-secondary"><div class="text-secondary fw-normal text-nowrap">C</div></th>
       </tr>`;
 
       thead.innerHTML = h1 + h2;
@@ -30412,16 +30622,21 @@
         let row = `<tr class="student-row" data-student="${stu.name}" data-student-index="${si}">
           <!-- Sticky # Name Column -->
           <td class="py-2 text-start position-sticky start-0 bg-white border-end z-2 ps-3 pe-4 shadow-sm align-middle text-nowrap" style="z-index: 3;" onclick="event.stopPropagation();">
-            <div class="d-flex align-items-center gap-2 text-nowrap">
-              <span class="ag-number text-secondary fw-normal">${rowIndex + 1}</span>
-              <span class="ag-avatar badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">${stu.initials}</span>
-              <div>
-                <a href="javascript:void(0)"
-                   class="ag-name fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
-                   title="${escapeHtml(stu.name)}"
-                   onclick="event.stopPropagation();openStudentDrawer('${stu.name}',${stu.readiness},'${stu.enrolled}','${stu.start}','${stu.target}','${stu.projected}','${stu.pace}','${stu.lastLogin}','${stu.initials}','${stu.bg}')">
-                  ${stu.name}
-                </a>
+            <div class="learner-identity-layout">
+              <div class="learner-selection-track">
+                <input class="form-check-input m-0 shadow-none gradebook-row-check" type="checkbox" value="${escapeHtml(stu.email || stu.name)}" aria-label="Select ${escapeHtml(stu.name)}" ${selected.has(stu.email || stu.name) ? 'checked' : ''} onchange="updateGradebookMasterCheck()">
+                <span class="ag-number text-secondary fw-normal">${rowIndex + 1}</span>
+              </div>
+              <div class="learner-profile-track">
+                <span class="ag-avatar badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">${stu.initials}</span>
+                <div>
+                  <a href="javascript:void(0)"
+                     class="ag-name fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
+                     title="${escapeHtml(stu.name)}"
+                     onclick="event.stopPropagation();openStudentDrawer('${stu.name}',${stu.readiness},'${stu.enrolled}','${stu.start}','${stu.target}','${stu.projected}','${stu.pace}','${stu.lastLogin}','${stu.initials}','${stu.bg}')">
+                    ${stu.name}
+                  </a>
+                </div>
               </div>
             </div>
           </td>
@@ -30486,6 +30701,25 @@
 
       updateGradebookKPICards();
       applyGradebookFilter();
+    }
+
+    function getVisibleGradebookChecks() {
+      return Array.from(document.querySelectorAll('#gradebookTableBody tr.student-row:not(.d-none) .gradebook-row-check'));
+    }
+
+    function toggleAllGradebookCheck(checked) {
+      getVisibleGradebookChecks().forEach(cb => cb.checked = checked);
+      updateGradebookMasterCheck();
+    }
+
+    function updateGradebookMasterCheck() {
+      const master = document.getElementById('masterGradebookCheck');
+      if (!master) return;
+      const all = getVisibleGradebookChecks();
+      const checked = all.filter(cb => cb.checked).length;
+      master.checked = all.length > 0 && checked === all.length;
+      master.indeterminate = checked > 0 && checked < all.length;
+      master.disabled = all.length === 0;
     }
 
     window._activeGradebookFilter = '';
@@ -30598,6 +30832,7 @@
           row.classList.add('d-none');
         }
       });
+      updateGradebookMasterCheck();
     }
 
     function openGradebookOverrideModal(studentIdx, targetKey) {
@@ -30924,7 +31159,7 @@
       const selected = new Set(Array.from(tbody.querySelectorAll('.assessment-row-check:checked')).map(cb => cb.value));
       thead.className = 'table-light text-secondary border-bottom';
       document.getElementById('assessmentsTableColumns').innerHTML = '<col class="ag-identity-col">' + '<col class="ag-metric-col">'.repeat(courseAssessmentsList.length) + '<col class="ag-actions-col">';
-      document.getElementById('assessmentsTable').style.minWidth = (300 + courseAssessmentsList.length * 192 + 48) + 'px';
+      document.getElementById('assessmentsTable').style.minWidth = (360 + courseAssessmentsList.length * 192 + 48) + 'px';
 
       // Table Header: Master Checkbox + Name, followed by Assessment columns
       let headHTML = `<tr>
@@ -30998,17 +31233,21 @@
         let row = `<tr class="student-row" data-student="${stu.name}">
           <!-- Sticky Learner Identity Column (Matching Roster & Activities exactly) -->
           <td class="py-2 text-start position-sticky start-0 bg-white border-end z-1 ps-3 pe-4 shadow-sm align-middle text-nowrap" onclick="event.stopPropagation();">
-            <div class="d-flex align-items-center gap-2 text-nowrap">
-              <input class="form-check-input m-0 shadow-none assessment-row-check" type="checkbox" value="${stu.name}" ${selected.has(stu.name) ? 'checked' : ''} onchange="updateAssessmentsMasterCheck()">
-              <span class="ag-number text-secondary row-number fw-normal">${rowIndex + 1}</span>
-              <span class="ag-avatar badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">${stu.initials}</span>
-              <div>
-                <a href="javascript:void(0)"
-                   class="ag-name fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
-                   title="${escapeHtml(stu.name)}"
-                   onclick="event.stopPropagation();openStudentDrawer('${stu.name}',${stu.readiness},'${stu.enrolled}','${stu.start}','${stu.target}','${stu.projected}','${stu.pace}','${stu.lastLogin}','${stu.initials}','${stu.bg}')">
-                  ${stu.name}
-                </a>
+            <div class="learner-identity-layout">
+              <div class="learner-selection-track">
+                <input class="form-check-input m-0 shadow-none assessment-row-check" type="checkbox" value="${stu.name}" ${selected.has(stu.name) ? 'checked' : ''} onchange="updateAssessmentsMasterCheck()">
+                <span class="ag-number text-secondary row-number fw-normal">${rowIndex + 1}</span>
+              </div>
+              <div class="learner-profile-track">
+                <span class="ag-avatar badge rounded-circle bg-light text-secondary border fw-medium d-inline-flex align-items-center justify-content-center small p-2">${stu.initials}</span>
+                <div>
+                  <a href="javascript:void(0)"
+                     class="ag-name fw-medium text-dark link-primary link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover text-decoration-none small text-truncate d-block"
+                     title="${escapeHtml(stu.name)}"
+                     onclick="event.stopPropagation();openStudentDrawer('${stu.name}',${stu.readiness},'${stu.enrolled}','${stu.start}','${stu.target}','${stu.projected}','${stu.pace}','${stu.lastLogin}','${stu.initials}','${stu.bg}')">
+                    ${stu.name}
+                  </a>
+                </div>
               </div>
             </div>
           </td>`;

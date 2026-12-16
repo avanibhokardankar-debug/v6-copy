@@ -1,0 +1,151 @@
+/* Shared frozen learner identity: selection/number 60px + avatar/name 300px. */
+:root {
+  --learner-selection-width: 60px;
+  --learner-profile-width: 300px;
+  --square-checkbox-size: 13px;
+  --learner-bulk-inset: 8px;
+  --learner-bulk-select-width: 24px;
+  /* Match the checkbox centered inside the bordered header split control. */
+  --learner-checkbox-inset: calc(var(--learner-bulk-inset) + 1px + (var(--learner-bulk-select-width) - var(--square-checkbox-size)) / 2);
+  --learner-identity-width: calc(var(--learner-selection-width) + var(--learner-profile-width));
+}
+:is(#rosterTable,#courseTable,#assessmentsTable,#gradebookTable,#analyticsSubReportTable) :is(thead > tr:first-child > th:first-child, tbody > tr > td:first-child:not([colspan])),
+#courseTable thead > tr:nth-child(2) > th:first-child {
+  box-sizing: border-box;
+  width: var(--learner-identity-width) !important;
+  min-width: var(--learner-identity-width) !important;
+  max-width: var(--learner-identity-width) !important;
+  padding-inline: 0 !important;
+}
+.learner-identity-layout {
+  display: grid;
+  grid-template-columns: var(--learner-selection-width) minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+.learner-selection-track, .learner-profile-track {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.learner-selection-track { padding-inline: 8px; gap: 4px; }
+.learner-selection-track:has(> input[type="checkbox"]) { padding-inline-start: var(--learner-checkbox-inset); }
+.learner-selection-track > input[type="checkbox"] { flex: 0 0 auto; margin: 0 !important; }
+.learner-selection-track > :is(.row-number,.ag-number) {
+  flex: 1 1 auto; min-width: 0; text-align: center;
+  font-size: 14px !important; font-weight: 400 !important; font-variant-numeric: tabular-nums;
+}
+.learner-profile-track { gap: 8px; padding-right: 16px; }
+:is(#rosterTable,#courseTable,#assessmentsTable,#gradebookTable,#analyticsSubReportTable) .learner-profile-track > :is(.roster-avatar,.ag-avatar,.badge.rounded-circle) {
+  flex: 0 0 36px; width: 36px; height: 36px; min-width: 36px;
+  padding: 0 !important; font-size: 13px !important; font-weight: 500 !important; line-height: 1 !important;
+}
+.learner-profile-track > div { flex: 1 1 auto; min-width: 0; overflow: hidden; }
+.learner-profile-track a {
+  display: block; max-width: 100% !important; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; font-size: 16px !important; font-weight: 500 !important;
+}
+/* The same left track for bulk actions, headings, and benchmark rows. */
+:is(#rosterTable,#courseTable,#assessmentsTable) thead > tr:first-child > th:first-child > div:has(> .learner-bulk-control) {
+  display: grid !important;
+  grid-template-columns: var(--learner-selection-width) minmax(0, 1fr);
+  align-items: center;
+  gap: 0 !important;
+}
+:is(#rosterTable,#courseTable,#assessmentsTable) thead .learner-bulk-control { justify-self: start; margin-left: var(--learner-bulk-inset); }
+/* Anchor the learner label at the beginning of the 300px profile track.
+   Do not let a stretched grid item center the Assessment sort label. */
+:is(#rosterTable,#courseTable,#assessmentsTable) thead > tr:first-child > th:first-child > div:has(> .learner-bulk-control) > :not(.learner-bulk-control) {
+  justify-self: start;
+  text-align: left;
+}
+#assessmentsTable thead > tr:first-child > th:first-child .ag-sort-button {
+  justify-content: flex-start;
+  text-align: left;
+}
+#assessmentsTable thead > tr:first-child > th:first-child .ag-sort-button .ag-column-title { margin-inline: 0; }
+
+/* Gradebook's learner header spans two tiers. Align its text with the first
+   lesson-heading row, rather than vertically centering across both tiers. */
+#gradebookTable thead > tr:first-child > th:first-child {
+  vertical-align: top !important;
+  text-align: left !important;
+  padding-top: 11px !important;
+}
+#gradebookTable thead > tr:first-child > th:first-child > .learner-identity-layout {
+  display: grid !important;
+  height: auto !important;
+  align-items: center !important;
+  gap: 0 !important;
+}
+#gradebookTable thead > tr:first-child > th:first-child .ag-gradebook-sort-button {
+  justify-self: start;
+  justify-content: flex-start;
+  text-align: left;
+}
+#analyticsSubReportTable thead > tr:first-child > th:first-child,
+:is(#courseTable,#assessmentsTable,#gradebookTable) tbody > tr.table-primary > td:first-child {
+  padding-left: var(--learner-selection-width) !important;
+  padding-right: 16px !important;
+}
+:is(#courseTable,#assessmentsTable) tbody > tr.table-primary > td:first-child > div > span[aria-hidden="true"] { display: none !important; }
+
+/* Analytics reports already have separate index and learner cells; keep these
+   native table columns, with the same widths and sticky offset. */
+:is(#attendanceTable,#videoTable,#certificationReportTable,#competencyLearnerRecordsTable,#deepDiveStudentsTable) {
+  --analytics-index-width: var(--learner-selection-width);
+  table-layout: fixed !important;
+  width: 100%;
+}
+:is(#attendanceTable,#videoTable,#certificationReportTable,#competencyLearnerRecordsTable,#deepDiveStudentsTable) :is(thead > tr:first-child > th:first-child,tbody > tr > td:first-child:not([colspan])) {
+  width: var(--learner-selection-width) !important;
+  min-width: var(--learner-selection-width) !important;
+  max-width: var(--learner-selection-width) !important;
+}
+:is(#attendanceTable,#videoTable,#certificationReportTable,#competencyLearnerRecordsTable,#deepDiveStudentsTable) :is(thead > tr:first-child > th:nth-child(2),tbody > tr > td:nth-child(2)) {
+  box-sizing: border-box;
+  width: var(--learner-profile-width) !important;
+  min-width: var(--learner-profile-width) !important;
+  max-width: var(--learner-profile-width) !important;
+  left: var(--learner-selection-width);
+  padding-left: 0 !important;
+  padding-right: 16px !important;
+}
+:is(#attendanceTable,#videoTable,#certificationReportTable,#competencyLearnerRecordsTable,#deepDiveStudentsTable) tbody > tr > td:nth-child(2) > div { min-width: 0; }
+:is(#attendanceTable,#videoTable,#certificationReportTable,#competencyLearnerRecordsTable,#deepDiveStudentsTable) tbody > tr > td:nth-child(2) .badge.rounded-circle {
+  flex: 0 0 36px; width: 36px; height: 36px; min-width: 36px; padding: 0 !important;
+  font-size: 13px !important; font-weight: 500 !important;
+}
+:is(#attendanceTable,#videoTable,#certificationReportTable,#competencyLearnerRecordsTable,#deepDiveStudentsTable) tbody > tr > td:nth-child(2) a {
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+#attendanceTable { min-width: 842px !important; }
+#attendanceTable > colgroup > col:nth-child(2) { width: var(--learner-profile-width) !important; min-width: var(--learner-profile-width) !important; max-width: var(--learner-profile-width) !important; }
+#attendanceTable > colgroup > col:nth-child(n+3):nth-child(-n+9) { width: auto !important; }
+#videoTable thead > tr:first-child > th:nth-child(3) { width: 180px; }
+#videoTable thead > tr:first-child > th:nth-last-child(2) { width: 180px; }
+#certificationReportTable { min-width: 1000px; }
+#competencyLearnerRecordsTable { min-width: 860px; }
+#deepDiveStudentsTable { min-width: 920px; }
+#analyticsSubReportTable { table-layout: fixed; }
+#assignmentSampleTable { table-layout: fixed; min-width: 900px; }
+#assignmentSampleTable :is(thead > tr:first-child > th:first-child,tbody > tr > td:first-child:not([colspan])) {
+  width: var(--learner-profile-width); min-width: var(--learner-profile-width); max-width: var(--learner-profile-width);
+}
+
+/* Rank is a semantic value with tie indicators, not a row number. Keep that
+   column intact; standardize only its learner-name track. */
+#classRankingTable { min-width: 820px; }
+#classRankingTable :is(th,td):nth-child(2) {
+  width: var(--learner-profile-width) !important;
+  min-width: var(--learner-profile-width) !important;
+  max-width: var(--learner-profile-width) !important;
+}
+#classRankingTable :is(th,td):nth-child(3) { width: auto !important; }
+#assignmentSampleTable tbody > tr > td:first-child .badge.rounded-circle {
+  flex: 0 0 36px; width: 36px; height: 36px; min-width: 36px; padding: 0 !important;
+  font-size: 13px !important; font-weight: 500 !important;
+}
+#classRankingTable tbody > tr > td:nth-child(2) a { max-width: 100%; }

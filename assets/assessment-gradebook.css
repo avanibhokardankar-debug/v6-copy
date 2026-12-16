@@ -5,7 +5,7 @@
 #gradebookTable thead > tr { height:46px !important; }
 #gradebookTable thead tr:nth-child(2) :is(th,div) { font-size:14px !important; font-weight:400 !important; line-height:21px; letter-spacing:normal; text-transform:none !important; }
 :is(#assessmentsTable,#gradebookTable) td { padding:12px 8px !important; font-size:16px !important; font-weight:400; }
-:is(#assessmentsTable,#gradebookTable) :is(th,td):first-child { width:300px !important; min-width:300px !important; max-width:300px !important; padding-left:16px !important; padding-right:16px !important; }
+:is(#assessmentsTable,#gradebookTable) :is(thead > tr:first-child > th:first-child,tbody > tr > td:first-child:not([colspan])) { width:var(--learner-identity-width) !important; min-width:var(--learner-identity-width) !important; max-width:var(--learner-identity-width) !important; padding-left:16px !important; padding-right:16px !important; }
 :is(#assessmentsTable,#gradebookTable) .ag-name { max-width:190px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:16px !important; font-weight:500 !important; line-height:24px; }
 #assessmentsTable .ag-name { max-width:160px; }
 :is(#assessmentsTable,#gradebookTable) .ag-avatar { width:36px; height:36px; min-width:36px; padding:0 !important; font-size:13px !important; font-weight:500; flex-shrink:0; }
@@ -46,17 +46,18 @@
 
 /* Explicit column geometry prevents content-driven expansion. */
 #assessmentsTable,#gradebookTable { table-layout:fixed; width:100%; }
-#assessmentsTable { min-width:1500px; }
-#gradebookTable { min-width:2020px; }
-#assessmentsTable col.ag-identity-col,#gradebookTable col.ag-identity-col { width:300px; }
-#assessmentsTable col.ag-metric-col { width:192px; }
+#assessmentsTable { min-width:1560px; }
+#gradebookTable { min-width:2080px; }
+#assessmentsTable col.ag-identity-col,#gradebookTable col.ag-identity-col { width:var(--learner-identity-width); }
+/* Metric tracks share surplus space; table minimums preserve their 192px/100px baselines. */
+#assessmentsTable col.ag-metric-col { width:auto; }
 #gradebookTable col.ag-total-col { width:120px; }
-#gradebookTable col.ag-metric-col { width:100px; }
+#gradebookTable col.ag-metric-col { width:auto; }
 :is(#assessmentsTable,#gradebookTable) tbody > tr { height:60px; }
 :is(#assessmentsTable,#gradebookTable) tbody > tr > td { height:60px; padding:8px !important; vertical-align:middle; }
 :is(#assessmentsTable,#gradebookTable) tbody > tr > td:first-child { padding-left:16px !important; padding-right:16px !important; }
 :is(#assessmentsTable,#gradebookTable) tbody > tr.table-primary { height:60px; }
-:is(#assessmentsTable,#gradebookTable) :is(th,td):first-child { box-shadow:none !important; border-right:1px solid #dee2e6 !important; }
+:is(#assessmentsTable,#gradebookTable) :is(thead > tr:first-child > th:first-child,tbody > tr > td:first-child:not([colspan])) { box-shadow:none !important; border-right:1px solid #dee2e6 !important; }
 :is(#assessmentsTable,#gradebookTable) :is(th,td) { border-color:#dee2e6; }
 :is(#assessmentsTable,#gradebookTable) .ag-column-title { max-width:100%; }
 #assessmentsTable .ag-sort-button { max-width:100%; }

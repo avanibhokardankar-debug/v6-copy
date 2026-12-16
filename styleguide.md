@@ -156,7 +156,7 @@ No activity is an independent inactivity metric, so it can overlap Need attentio
 | Header background | Bootstrap secondary background | `bg-body-secondary` |
 | Sort affordance | Filled12px triangle; neutral down on hover/focus, active blue up/down | Shared sort-indicator specification in section16; Enter/Space |
 | Identity column | Sticky left, white background, border at right | `position-sticky start-0 bg-white border-end z-1` |
-| Identity width | 25%, minimum 250px; horizontal padding 16px | Existing first-column CSS |
+| Identity width | 360px fixed: checkbox/number 60px + avatar/name 300px | Existing first-column CSS |
 | Body rows | Content-driven height; no new fixed height approved | `py-2` cell padding |
 | Learner name | **16px / 500** | `fw-medium`; scoped name rule overrides global table weight |
 | Row number | **14px / 400** | `.row-number`; old inline 16px removed |
@@ -356,7 +356,7 @@ Applies to every native square checkbox, including learner row and master select
 | Checked / indeterminate | Existing Bootstrap primary-blue fill and border with white check/dash; retain native state behavior |
 | Disabled and focus | Existing Bootstrap disabled opacity and focus behavior; retain component-specific focus indicators |
 
-Implementation: `input.form-check-input[type="checkbox"]:not([role="switch"]):not(.form-switch input)` in `index.html` is the shared checkbox selector. Preserve existing markup, handlers, labels and spacing; no per-component dimension or border overrides.
+Implementation: `input.form-check-input[type="checkbox"]:not([role="switch"]):not(.form-switch input)` in `index.html` is the shared checkbox selector. The shared `--square-checkbox-size` token is 13px. Flex items use an automatic basis with no growth or shrinkage so their width cannot diverge from their height. Preserve markup and handlers; no per-component dimension or border overrides.
 
 ### Learner-header split checkbox and bulk menu — approved / implemented
 
@@ -369,7 +369,7 @@ Applies only to the master selection control next to **Learner name** in Roster,
 | Dropdown icon | `bi bi-chevron-down`, 12px, secondary color |
 | Keyboard focus | 2px primary-blue outline, 1px offset |
 
-Implementation: `.learner-bulk-control` scopes the split-container styles to the existing master selection control. Keep checkbox selection, indeterminate state, menu options, sorting, learner-name typography and table geometry unchanged. The left segment toggles selection independently; the right segment opens the original bulk menu. Do not use the split-menu container for individual checkboxes elsewhere.
+Implementation: `.learner-bulk-control` scopes the split-container styles to the existing master selection control. Keep checkbox selection, indeterminate state, menu options, sorting, learner-name typography and table geometry unchanged. The left segment toggles selection independently; the right segment opens the original bulk menu. Do not use the split-menu container for individual checkboxes elsewhere. Align row and plain master checkboxes to the exact horizontal centerline of the split-control checkbox: their left inset is calculated from the common 8px outer inset, 1px border, 24px label and 13px checkbox. All sit vertically centered in their row or header tier.
 
 ### Shared search input — all tabs, reports, modals and popovers
 
@@ -578,7 +578,7 @@ Combine with `rounded-circle d-inline-flex align-items-center justify-content-ce
 - [ ] Shared primary table text16/400; circular dial values500; learner names16/500.
 - [ ] Sort direction correct on every click; active blue filled triangle remains visible; inactive gray triangles appear on header hover or keyboard focus without shifting text.
 - [ ] Learner-name sort indicator remains inside its column with8px gap.
-- [ ] Course learner column300px in all four views; Practice/Play single-row header48px; Lessons/Labs46px per row.
+- [ ] Course learner column360px in all four views; Practice/Play single-row header48px; Lessons/Labs46px per row.
 - [ ] Play Time and all progress circles are display-only; sortable headers remain functional.
 - [ ] KPI heading16/500, description13/400, value29.4/600; 74px height without overflow.
 - [ ] KPI counts and filtered rows use exactly the same documented definitions.
@@ -623,9 +623,9 @@ These Course specifications reuse shared Roster typography. The approved Course 
 | Learner name | **16px/500** | Same identity typography as Roster; scoped rule overrides report-wide sizing |
 | Row number | **14px/400** | `.row-number` |
 | Avatar | **36×36px**, circle; initials **13px/500**, line-height1 | Same dimensions as Roster; fixed flex basis; no content-driven padding |
-| Class average label | **16px/600** | `class-average-label`;16px left cell inset; score columns centered |
+| Class average label | **16px/600** | `class-average-label`;60px left track; score columns centered |
 | Primary cell data |16px/400 | Course-scoped cell role |
-| Table grid |100px minimum activity columns,300px frozen identity column | Existing horizontal-scroll table; sticky learner column retained |
+| Table grid |100px minimum activity columns,360px frozen identity column | Existing horizontal-scroll table; sticky learner column retained |
 | Sub-tabs to table |16px | Existing `mb-3` |
 
 ### Course modals and expanded states
@@ -653,10 +653,10 @@ Course sub-tabs now match the general16px tab baseline (inactive400/active600). 
 | Single-row header: Practice/Play |48px baseline;8px vertical padding;16px/600; centered vertically |
 | Two-row header: Lessons/Labs |46px per row |
 | Roster header |71px retained |
-| Frozen learner column |300px fixed across all four Course views; native full-name tooltip |
+| Frozen learner column |360px fixed across all four Course views; native full-name tooltip |
 | Activity-column baseline |100px minimum; lower bound, not a forced final width |
 | Content-based sizing |Widest sortable label, balanced icon slots and32px cell padding can increase the baseline; overflow scrolls horizontally |
-| Width implementation |Fixed-layout table, explicit300px learner col, flexible activity cols; action col48px. Matching-specificity overrides prevent legacy100px header widths from expanding the learner col |
+| Width implementation |Fixed-layout table, explicit360px learner col, flexible activity cols; action col48px. Matching-specificity overrides prevent legacy100px header widths from expanding the learner col |
 
 ### Shared table sort indicator
 
@@ -672,7 +672,7 @@ Course sub-tabs now match the general16px tab baseline (inactive400/active600). 
 | Other Roster headings |Filled triangle 8px after title with anchored positioning; Readiness title/sub-text/dial share column center |
 | Menu controls |Bulk-action, filter and dropdown-menu triggers keep their existing disclosure icons. Assessment test headers use the same disclosure chevron and Rank / Test Analysis dropdown as Quiz and Practice. |
 
-Apply `.table-sort-icon` to sortable column controls only. Roster: Learner name, Readiness, Enrolled On, Start, Target, Estimated, Last Login. Assessments: Learner name only; assessment score headers use action menus. Gradebook: Learner name, Total, individual lesson Cards/Quiz columns, Post, and Test Prep A/B/C. Gradebook group headings are labels, not additional metrics. Analytics: Test Analysis (Section Wise) sortable headings, Class Performance sortable headings and distribution ranges, Class Ranking Performance & Score, Attendance Weekly Rate, and Video Videos Watched plus Overall Rate/Completion Rate. No sort icons in Certification, Proctoring, or non-sortable columns. See the Course interaction matrix for Course sub-tabs.
+Apply `.table-sort-icon` to sortable column controls only. Roster: Learner name, Readiness, Enrolled On, Start, Target, Estimated, Last Login. Assessments: Learner name only; assessment score headers use action menus. Gradebook: Learner name only. Total, lesson groups, Cards/Quiz, Post and Test Prep A/B/C are non-interactive labels without sort icons or triggers. Analytics: Test Analysis (Section Wise) sortable headings, Class Performance sortable headings and distribution ranges, Class Ranking Performance & Score, Attendance Weekly Rate, and Video Videos Watched plus Overall Rate/Completion Rate. No sort icons in Certification, Proctoring, or non-sortable columns. See the Course interaction matrix for Course sub-tabs.
 
 ### Course interaction matrix
 
@@ -744,7 +744,7 @@ See the shared typography table in section1 for circular score weight500. This a
 
 - Implementation scope: `assets/assessment-gradebook.css` plus both report renderers and the three dedicated Gradebook modals. Shared search/menu rules continue to apply.
 - Primary table data16px/400; learner names16px/500; row numbers14px/400; secondary text13px/400; text badges12px/400. Identity avatars36×36px,initials13px/500. Icon-only LMS status markers retain14px dimensions and role-specific icons.
-- Sticky learner column300px,16px horizontal inset. Truncate names with full-title tooltips; preserve horizontal scrolling for metric columns. Assessment header48px; Gradebook grouped header rows retain46px each. Lesson/assessment headings16px/600,centred,controlled240px title width and full-title tooltip. Gradebook subheaders Cards/Quiz14px/400,sentence case,normal letter-spacing.
+- Sticky learner column360px, with 60px for checkbox/number and 300px for avatar/name (including padding). Truncate names with full-title tooltips; preserve horizontal scrolling for metric columns. Assessment header48px; Gradebook grouped header rows retain46px each. Lesson/assessment headings16px/600,centred,controlled240px title width and full-title tooltip. Gradebook subheaders Cards/Quiz14px/400,sentence case,normal letter-spacing.
 - Class-average row: blue tint,1px separators,label16px/600,centred metric values. Gradebook total-points primary value16px/400; points annotation13px/400. Shared score dial renderer and500-weight values retained.
 - Assessments learner-name sort affordance: semantic keyboard button, filled triangle, 8px title gap, reserved 12px icon space. Neutral gray downward triangle appears on hover/focus (always visible on non-hover devices); active triangle is primary blue and reflects direction, with `aria-sort` reporting ascending/descending. Bulk-action disclosure retains its existing chevron; assessment test headers use the shared Rank / Test Analysis menu with a 14px hover chevron and 16px/600 title. Rank sorts highest first with missing results last. Test Analysis uses that assessment’s actual roster scores and attempted count, and returns to Assessments.
 - Grade Breakdown & Overrides, Define Gradebook Schema and LMS Grade Synchronization use `.ag-modal`: white header/body/footer,16px padding,4px shell radius,title20px/600,header metadata14px/400,section labels14px/600,field labels/inputs/actions16px/400,metadata13px/400,badges12px/400. Inputs have visible labels or accessible names; footer actions wrap on mobile with8px gaps.
@@ -753,8 +753,8 @@ See the shared typography table in section1 for circular score weight500. This a
 
 ### Assessments / Gradebook geometry correction
 
-- Both reports use explicit colgroups and fixed table layout: learner identity300px; Assessment metric columns192px each to accommodate the full title and balanced chevron slots, plus a dedicated48px row-actions column; Gradebook Total120px and activity columns100px each. Horizontal scrolling preserves these widths on narrow screens. Content cannot expand the identity column.
-- Body and class-average rows share60px minimum height and8px vertical padding; retain natural growth for enlarged text. Identity inset16px. Assessments single header48px; Gradebook grouped rows46px each.
+- Both reports use explicit colgroups and fixed table layout: learner identity360px; Assessment metric columns192px minimum each to accommodate the full title and balanced chevron slots, plus a dedicated48px row-actions column; Gradebook Total120px and activity columns100px minimum each. Horizontal scrolling preserves these widths on narrow screens. Content cannot expand the identity column.
+- Body and class-average rows share60px minimum height and8px vertical padding; retain natural growth for enlarged text. Identity track insets: 8px selection, 16px profile right. Assessments single header48px; Gradebook grouped rows46px each.
 - Headers and scores share the column centre. Truncated titles fill available width with full-title tooltip. Sticky identity cells have one1px neutral boundary,no extra shadow. Gradebook LMS status markers sit in a symmetric7px score wrapper so overlays do not shift the score centre.
 
 ### Assessment scheduling
@@ -768,3 +768,11 @@ See the shared typography table in section1 for circular score weight500. This a
 - Keep the shared Attempts history, Date & Time, Detail, Items, Performance and Actions table, existing three-dot menus, Re-test / New assessment tabs, dates, duration and Close footer.
 - Bind learner, assessment title and score to the clicked circle. Unattempted assessments show an empty history and disable Re-test; course quizzes retain their own context.
 - Shared modal title20px/600, learner metadata14px/400, table headers14px/600, content16px/400, secondary text13px/400 and buttons16px/400. Close is top-aligned inside the header inset. Assignment choices use one naming system: **Re-test** and **New test**. Their tabs use the underlined account-tab treatment: 16px labels, 600 active weight, 3px blue underline, 24px gap, and one shared bottom rule. The primary New test CTA stays on one line.
+
+### Shared learner identity tracks
+
+All learner roster matrices use a frozen 360px identity area: 60px for selection and numbering, and 300px for the 36px avatar and learner name. The profile starts at the same horizontal position across reports; learner headers are left-aligned at the profile-track start and aligned vertically to the top header tier (Gradebook’s spanning learner header is not centered across both tiers). names truncate with existing full-name tooltips. Gradebook uses a plain select-all checkbox in the header and one checkbox per learner in the 60px selection track; the master checkbox selects visible learners and reflects partial selection, while checked learners remain selected during sorting and filtering. Number-only reports reserve the same 60px track without adding selection controls. Analytics tables with separate index and learner columns use the same 60px and 300px widths and sticky offset. Rank and section metadata retain their own column semantics; learner-only tables use the 300px profile width.
+
+### Learner selection list
+
+Use a Bootstrap list group with one shared 4px-radius outer border and single dividers between adjacent rows; no spacing or individually bordered cards. Rows use 16px text, 16px horizontal and 8px vertical padding. The current learner uses the native Bootstrap list-group active state: solid primary blue background, white regular-weight text, and matching primary border; other rows use normal dark text. Native buttons retain click and keyboard activation; the existing up/down navigation remains.
